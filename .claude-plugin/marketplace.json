@@ -1,0 +1,12 @@
+{
+  "name": "slooth",
+  "description": "Slooth: genealogy research skills for Claude, built on professional evidence standards.",
+  "owner": { "name": "Jeff Morrill" },
+  "plugins": [
+    {
+      "name": "slooth",
+      "source": "./",
+      "description": "Genealogy research skills: evidence grading and research-gap scoring."
+    }
+  ]
+}

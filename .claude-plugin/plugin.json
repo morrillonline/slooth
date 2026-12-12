@@ -1,0 +1,11 @@
+{
+  "name": "slooth",
+  "displayName": "Slooth",
+  "version": "0.1.0",
+  "description": "A family sleuth for Claude: grades genealogical evidence and scores research gaps by professional standards.",
+  "author": { "name": "Jeff Morrill" },
+  "homepage": "https://github.com/morrillonline/slooth",
+  "repository": "https://github.com/morrillonline/slooth",
+  "license": "MIT",
+  "keywords": ["genealogy", "family-history", "evidence", "genealogical-proof-standard"]
+}
