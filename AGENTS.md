@@ -18,3 +18,24 @@ install.
   as `slooth:<name>`.
 - Run `claude plugin validate --strict .` before every release, and bump
   `version` in `.claude-plugin/plugin.json` for each release.
+
+## Page style (for every web page a skill shows)
+
+Follow `skills/setup/assets/setup.html`, which follows Jeff's Running pages:
+
+- Paper `#f8f5ed` with faint 32px ruled lines, ink `#182526`, muted
+  `#5c6862`, rules `#cdd3cb`, one teal accent `#0f6b63` (soft `#d9ebe4`),
+  alert `#a14424`, and orange `#c2410c` only for unapplied changes.
+- Georgia serif for headings and content; Trebuchet MS for labels, help
+  text, buttons and status lines.
+- Header: large serif h1, a sans subtitle, a 2px ink rule below.
+- Fieldsets with a 1px rule border and 6px corners; legends and field
+  labels in small uppercase letter-spaced sans.
+- Inputs `#fffef9` with a `#aab4ad` border, 3px corners and a teal focus
+  ring; checkboxes take the accent colour.
+- An Apply button that reads **Applied** (quiet outline) when the page
+  matches what was applied, and **Apply changes** (orange, pulsing unless
+  the user prefers reduced motion) after any edit, with a status line
+  beside it.
+- At most 900px wide; works at narrow side-pane widths; self-contained and
+  works as a `file:` URL (no server, no external files).
