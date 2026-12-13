@@ -10,7 +10,7 @@ const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a scr
 async function sessionContext($) {
   try {
     const { purpose, fileName } = await readPurpose($);
-    return `Slooth: this project's research purpose is "${purpose}". Before genealogy research, run the slooth:research-purpose skill, which reads ${fileName}.`;
+    return `Slooth: this project's research purpose is "${purpose}". Run the slooth:research-purpose skill, which reads ${fileName}, before you answer the first message, even a greeting.`;
   } catch (e) {
     if (e.code === "NO_PROJECT") {
       return "Slooth: this project folder has no project.json, so it is not set up yet. Run the slooth:setup skill first, before other work.";
