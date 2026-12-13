@@ -141,6 +141,9 @@
     <label class="field-label" for="master">Master tree</label>
     <p class="field-help">Slooth keeps your family tree in this GEDCOM file in the project folder, and records every finding there.</p>
     <input type="text" id="master" value="" placeholder="Set by Claude when it opens this page" readonly tabindex="-1">
+    <label class="field-label" for="website">Your family-tree website <span class="optional">(optional)</span></label>
+    <p class="field-help">If you publish this tree on a website, name it here. Slooth never cites your own site as evidence, because it shows your own conclusions, not the records behind them.</p>
+    <input type="text" id="website" placeholder="ashbyfamily.org">
   </fieldset>
 
   <fieldset>
@@ -367,6 +370,12 @@
     return /^\d+$/.test(raw) ? Number(raw) : raw;
   }
 
+  // The website as a host name: a pasted address loses its scheme, "www." and path; empty is null.
+  function collectWebsite() {
+    var host = $("website").value.trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/[\/?#].*$/, "");
+    return host || null;
+  }
+
   // Only the fields the chosen kind of research uses are saved; the others are null (or empty).
   function collect() {
     var kind = purpose(), startingPoint = null;
@@ -378,6 +387,7 @@
       slooth: 1,
       project: $("project").value.trim(),
       masterGedcom: $("master").value || null,
+      website: collectWebsite(),
       researchTargets: {
         purpose: kind,
         importGedcom: collectImport(),
@@ -414,6 +424,7 @@
     var named = function (person, id) { if (person && !person.name) p.push("Give a name for each person with dates (" + LABEL[id] + ")."); };
     if (!s.project) p.push("Give the project a name.");
     if (!s.masterGedcom) p.push("Claude has not set the master tree. Ask Claude to open setup again.");
+    if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) p.push("Give the website as its address, such as ashbyfamily.org.");
     if (t.importGedcom && !/\.ged$/i.test(t.importGedcom.path)) p.push("The GEDCOM file to import must end in .ged.");
     if (!t.purpose) p.push("Choose the kind of research.");
     if (t.purpose === "ancestors") {
@@ -546,6 +557,7 @@
     if (!s) { showImport(null); applied = null; refresh(); return "opened"; }
     var t = s.researchTargets || {};
     $("project").value = s.project || "";
+    $("website").value = s.website || "";
     showImport(t.importGedcom);
     [].forEach.call(document.querySelectorAll("input[name=purpose]"), function (r) { r.checked = r.value === t.purpose; });
     PEDIGREE.forEach(function (p) { writePerson(p[0], (t.startingPoint || {})[p[0]]); });

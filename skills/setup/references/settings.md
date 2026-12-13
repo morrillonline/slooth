@@ -12,6 +12,7 @@ Never rename or move either file, and never look for them anywhere else.
   "slooth": 1,
   "project": "The Ashby family of Essex County",
   "masterGedcom": "C:\\Genealogy\\Ashby project\\master.ged",
+  "website": "ashbyfamily.org",
   "researchTargets": {
     "purpose": "ancestors",
     "importGedcom": {
@@ -57,6 +58,7 @@ A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required str
 | `slooth` | number | Always `1`, the version of this format. |
 | `project` | string | Required, not empty. |
 | `masterGedcom` | string | Required. Full path of `master.ged` in the project folder, set by setup (the user cannot edit it). |
+| `website` | string or `null` | The host name of the website where the user publishes this tree (for example `ashbyfamily.org`), or `null`. Slooth never cites it as evidence, because it shows the user's own conclusions, not the records behind them. |
 | `researchTargets` | object | Always has every key below. A key the purpose does not use is `null` (`surnames` is `[]`). |
 | `researchTargets.purpose` | string | The kind of research, which decides who Slooth looks for and what counts as done. One of the purposes in the next table. |
 | `researchTargets.importGedcom` | object or `null` | A GEDCOM file imported into `master.ged` one time, for any purpose. `null` when there is none. Afterwards Slooth works only in `master.ged` and does not pick up later changes to this file. Slooth reads this file and never writes to it. |

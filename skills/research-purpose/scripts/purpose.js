@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // purpose.js — names the one purpose file to load for a project's kind of research.
 //
-//   node purpose.js [--project <path of project.json>]
+//   node purpose.js
 //
-// Reads project.json (by default in the current folder, the project root), checks its researchTargets.purpose, and prints
-// one line:
+// Run from the project root. Reads project.json there, checks its researchTargets.purpose, and prints one line:
 //   <purpose> <absolute path of references/<file>.md>
 // Exits 3 when project.json does not exist yet (run the setup skill), and 2 when it is unreadable or its purpose is unknown.
 "use strict";
@@ -35,15 +34,12 @@ function purposeFile(projectPath) {
 }
 
 function main() {
-  const args = process.argv.slice(2);
-  const i = args.indexOf("--project");
-  const projectPath = i >= 0 ? args[i + 1] : "project.json";
-  if (!projectPath) {
-    console.error("usage: purpose.js [--project <path of project.json>]");
+  if (process.argv.length > 2) {
+    console.error("usage: purpose.js (run from the project root, where project.json is)");
     process.exit(2);
   }
   try {
-    const { purpose, file } = purposeFile(projectPath);
+    const { purpose, file } = purposeFile(path.resolve("project.json"));
     console.log(`${purpose} ${file}`);
   } catch (e) {
     console.error(e.message);
