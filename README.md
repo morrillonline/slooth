@@ -45,9 +45,9 @@ Then paste a record and ask:
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Today only the surname study runs as a full research campaign; the other kinds say what they need and offer casework. |
 | `slooth:evidence-grading` | Classifies a source (original, image copy, derivative, authored), its information (primary, secondary, undetermined) and the evidence (direct, indirect, negative); maps the result to GEDCOM `QUAY`; resolves conflicting records. |
 | `slooth:scoring` | Scores a research gap — a missing parent, spouse or child, an inexact date or place — or a cited biographical detail, so you can choose what to pursue. |
+| `slooth:gedcom-editing` | Creates, validates, converts and edits your family-tree file safely through GedFire: drafts each change as a changeset from cited findings, validates it, shows it to you, and applies only what you approve. Never edits the file by hand. |
 
-More skills — record searching, identity matching, proof arguments and
-reviewed changes to your GEDCOM — will follow.
+More skills — record searching, identity matching and proof arguments — will follow.
 
 ## Update
 
