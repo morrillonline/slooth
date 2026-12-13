@@ -85,6 +85,7 @@
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   .secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 6px; }
   .secondary:hover, .secondary:focus { background: var(--accent-soft); outline: 0; }
+  #discard { margin-top: 0; }
 
   .account { align-items: flex-start; background: #fffef9; border: 1px solid var(--line); border-radius: 6px; display: flex; gap: 12px; list-style: none; margin: 10px 0 0; padding: 12px 14px; }
   .account label { cursor: pointer; font: 1rem/1.45 var(--font-sans); }
@@ -152,6 +153,7 @@
       <label class="purpose"><input type="radio" name="purpose" value="lineage"><span><b>Lineage proof</b><small>Prove each link from a living person to one ancestor.</small></span></label>
       <label class="purpose"><input type="radio" name="purpose" value="question"><span><b>One question</b><small>One person or problem, such as who someone's parents were.</small></span></label>
     </div>
+    <p class="help">You can change this at any time, even after research has begun. Slooth keeps what you entered for every kind, so switching back finds it as you left it.</p>
 
     <div class="block" data-for="ancestors" hidden>
       <h3>Starting person</h3>
@@ -245,6 +247,12 @@
       <li style="display: contents"><input type="checkbox" id="familySearch"><label for="familySearch"><b>I have a FamilySearch account</b><small>Free, and strongly recommended: birth, marriage, death, census, immigration, military and probate records. You sign in yourself; Slooth never sees your password. <a href="https://www.familysearch.org/" target="_blank" rel="noopener">Create a free account at familysearch.org</a></small></label></li>
     </ul>
 
+    <h3>Your own websites <span class="optional">(optional)</span></h3>
+    <p class="help">Know a site Slooth should search, such as a county archive, a local library or a society? Add it here. If it needs your login, you sign in to it yourself in Claude's browser.</p>
+    <div class="names-head" id="addedHead" hidden><span class="colhead">Website name</span><span class="colhead">Address</span><span></span></div>
+    <div id="addedSites"></div>
+    <button type="button" class="secondary" id="addSite">Add a website</button>
+
     <details>
       <summary>Slooth also searches 8 free sites — see the list</summary>
       <h3>Works with Slooth</h3>
@@ -287,6 +295,7 @@
   <div class="actions">
     <p class="summary" id="summary" aria-live="polite"></p>
     <button type="button" id="apply">Apply</button>
+    <button type="button" class="secondary" id="discard" hidden>Discard changes</button>
     <span id="status" class="status" role="status" aria-live="polite"></span>
     <div class="done" id="done" hidden><strong>You're all set.</strong> Go back to Claude and type <kbd>done</kbd>.</div>
   </div>
@@ -309,6 +318,42 @@
     row.querySelector(".spellings").value = (spellings || []).join(", ");
     row.querySelector(".remove").onclick = function () { row.remove(); refresh(); };
     $("surnames").appendChild(row);
+  }
+
+  // Websites the user adds: rows of name and address, saved after the page's own sites.
+  var siteRows = 0;
+  function addSite(name, url) {
+    var id = "site-" + siteRows++;
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<input type="text" class="site-name" aria-label="Website name"><input type="text" class="site-url" aria-label="Website address"><button type="button" class="remove" title="Remove this website" aria-label="Remove this website">&times;</button>';
+    row.querySelector(".site-name").id = id + "-name";
+    row.querySelector(".site-name").value = name || "";
+    row.querySelector(".site-url").id = id + "-url";
+    row.querySelector(".site-url").value = url || "";
+    row.querySelector(".remove").onclick = function () { row.remove(); refresh(); };
+    $("addedSites").appendChild(row);
+  }
+
+  // An address without a scheme is read as https. Text that is not a web address is kept as typed so problems() can name it.
+  function siteAddress(text) {
+    var t = text.trim();
+    return t && !/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? "https://" + t : t;
+  }
+
+  function siteHost(address) {
+    try {
+      var u = new URL(address);
+      return /^https?:$/.test(u.protocol) && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname) ? u.hostname.replace(/^www\./, "") : null;
+    } catch (e) { return null; }
+  }
+
+  // The added rows that have anything in them, with the ids of their fields; an empty row is ignored.
+  function addedRows() {
+    return [].map.call($("addedSites").querySelectorAll(".row"), function (row) {
+      var name = row.querySelector(".site-name"), url = row.querySelector(".site-url");
+      return { nameId: name.id, urlId: url.id, name: name.value.trim().replace(/\s+/g, " "), url: siteAddress(url.value) };
+    }).filter(function (r) { return r.name || r.url; });
   }
 
   function showRemoveButtons() {
@@ -493,44 +538,52 @@
     return host || null;
   }
 
-  // Only the fields the chosen kind of research uses are saved; the others are null (or empty).
+  // Every field is saved, whatever the kind of research, so switching kinds and back loses nothing; the kind
+  // decides which of them Slooth uses. Two inputs on the page can hold the same field, so they are kept in step
+  // (see mirror): the first person of a surname study is startingPoint.person, and the ancestor of a lineage
+  // proof is the ancestor of a descendants study.
   function collect() {
-    var kind = purpose(), startingPoint = null;
-    if (kind === "ancestors") {
-      startingPoint = {};
-      PEDIGREE.forEach(function (p) { startingPoint[p[0]] = readPerson(p[0]); });
-    }
-    var seed = kind === "surnameStudy" ? readPerson("s-person") : null;
-    if (seed) {
-      startingPoint = {};
-      PEDIGREE.forEach(function (p) { startingPoint[p[0]] = p[0] === "person" ? seed : null; });
-    }
+    var startingPoint = {};
+    PEDIGREE.forEach(function (p) { startingPoint[p[0]] = readPerson(p[0]); });
     return {
       slooth: 1,
       project: $("project").value.trim(),
       masterGedcom: masterPath || null,
       website: collectWebsite(),
       researchTargets: {
-        purpose: kind,
+        purpose: purpose(),
         importGedcom: collectImport(),
         startingPoint: startingPoint,
-        ancestor: kind === "descendants" ? readPerson("d-ancestor") : (kind === "lineage" ? readPerson("l-ancestor") : null),
-        spouse: kind === "descendants" ? readPerson("d-spouse") : null,
-        applicant: kind === "lineage" ? readPerson("l-applicant") : null,
-        line: kind === "lineage" ? collectLine() : [],
-        question: kind === "question" ? { about: readPerson("q-about"), text: $("questionText").value.trim() || null } : null,
-        generations: uses("ancestors descendants") ? collectGenerations() : null,
-        surnames: uses("ancestors descendants surnameStudy") ? collectSurnames() : [],
-        region: kind === "surnameStudy" ? $("region").value.trim() || null : null,
-        society: kind === "lineage" ? $("society").value.trim().replace(/\s+/g, " ") || null : null
+        ancestor: readPerson("d-ancestor"),
+        spouse: readPerson("d-spouse"),
+        applicant: readPerson("l-applicant"),
+        line: collectLine(),
+        question: { about: readPerson("q-about"), text: $("questionText").value.trim() || null },
+        generations: collectGenerations(),
+        surnames: collectSurnames(),
+        region: $("region").value.trim() || null,
+        society: $("society").value.trim().replace(/\s+/g, " ") || null
       },
       webResources: collectSites()
     };
   }
 
-  // Every site on the page, in page order: its group, and whether Slooth may search it. A free site that works is always
-  // available; a site that requires an account is available when the user ticks it; the rest are not.
+  var TWINS = [["person", "s-person"], ["d-ancestor", "l-ancestor"]];
+  function mirror(input) {
+    TWINS.forEach(function (twin) {
+      FIELDS.forEach(function (f) {
+        for (var i = 0; i < 2; i++) {
+          if (input.id === twin[i] + "-" + f) $(twin[1 - i] + "-" + f).value = input.value;
+        }
+      });
+    });
+  }
+
+  // Every site on the page, in page order, then the sites the user added: its group, and whether Slooth may search it.
+  // A free site that works is always available; a site that requires an account is available when the user ticks it;
+  // an added site is always available; the rest are not.
   function collectSites() {
+    var added = addedRows().map(function (r) { return { name: r.name, url: r.url, group: "added", available: true }; });
     return [].map.call(document.querySelectorAll("[data-group] li"), function (li) {
       var group = li.parentNode.getAttribute("data-group");
       var box = li.querySelector("input");
@@ -540,7 +593,7 @@
         group: group,
         available: group === "free" || (group === "account" && box.checked)
       };
-    });
+    }).concat(added);
   }
 
   // What stops Apply, each tied to the field it is about: [{ at: element id, msg }].
@@ -566,8 +619,8 @@
     }
     if (t.purpose === "surnameStudy" && !t.surnames.length) add("surnames", "Add at least one surname to study.");
     if (t.purpose === "surnameStudy") {
-      if (!t.startingPoint && needsSeed()) add("s-person-name", "Name one person to start the tree with.");
-      if (t.startingPoint) named(t.startingPoint.person, "s-person");
+      if (!t.startingPoint.person && needsSeed()) add("s-person-name", "Name one person to start the tree with.");
+      named(t.startingPoint.person, "s-person");
     }
     if (t.purpose === "lineage") {
       if (!t.applicant) add("l-applicant-name", "Name the applicant.");
@@ -586,10 +639,20 @@
       if (!t.question.about) add("q-about-name", "Name the person the question is about.");
       if (!t.question.text) add("questionText", "Write your question.");
     }
-    if (t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) add("generations", "Use a whole number from 1 to 30, or leave it empty.");
+    if (uses("ancestors descendants") && t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) add("generations", "Use a whole number from 1 to 30, or leave it empty.");
     if (t.importGedcom && !/\.ged$/i.test(t.importGedcom.path)) add("importGedcom", "The file name must end in .ged.");
     if (!s.project) add("project", "Give the project a name.");
     if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) add("website", "Give the site's address, such as ashbyfamily.org.");
+    var known = s.webResources.filter(function (w) { return w.group !== "added"; }).map(function (w) { return { name: w.name, host: siteHost(w.url) }; });
+    addedRows().forEach(function (r) {
+      if (!r.name) add(r.nameId, "Name the website.");
+      if (!r.url) { add(r.urlId, "Give the address of " + (r.name || "the website") + "."); return; }
+      var host = siteHost(r.url);
+      var twin = host && known.filter(function (w) { return w.host === host; })[0];
+      if (!host) add(r.urlId, "Give a web address such as archives.example.org.");
+      else if (twin) add(r.urlId, twin.name + " is already on Slooth's list.");
+      else known.push({ name: r.name || host, host: host });
+    });
     return p;
   }
 
@@ -602,7 +665,7 @@
       var field = $(p.at);
       field.classList.add("invalid");
       field.setAttribute("aria-invalid", "true");
-      var anchor = field.closest(".people") || field;
+      var anchor = field.closest(".people, #addedSites .row") || field;
       var note = notes.get(anchor);
       if (!note) {
         note = document.createElement("p");
@@ -648,7 +711,7 @@
     if (kind === "lineage") main = "Slooth will check each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") +
       ", through the " + (t.line.length === 1 ? "one person" : t.line.length + " people") + " you named between them, to the standard of " + (t.society ? "the " + t.society.replace(/^the /i, "") : "the society");
     if (kind === "question") main = "Slooth will answer one question about " + describe(t.question.about, "one person");
-    if (kind === "surnameStudy" && t.startingPoint && !t.importGedcom) main += ", starting with " + describe(t.startingPoint.person, "one person");
+    if (kind === "surnameStudy" && t.startingPoint.person && !t.importGedcom) main += ", starting with " + describe(t.startingPoint.person, "one person");
     if (t.importGedcom) {
       var file = t.importGedcom.path.split(/[\\\/]/).pop();
       main += t.importGedcom.status === "imported" ? ", building on your tree " + file : ", starting from your tree " + file;
@@ -657,7 +720,9 @@
     if (kind === "question" && t.question.text) out.push("The question: \u201c" + t.question.text + "\u201d");
     var account = s.webResources.filter(function (w) { return w.group === "account" && w.available; }).map(function (w) { return w.name; });
     var free = s.webResources.filter(function (w) { return w.group === "free"; }).length;
-    out.push("It searches " + free + " free sites" + (account.length ? " and " + listed(account) + ", with your account." : "."));
+    var added = s.webResources.filter(function (w) { return w.group === "added"; }).map(function (w) { return w.name || w.url; });
+    out.push("It searches " + free + " free sites" + (account.length ? " and " + listed(account) + ", with your account" : "") +
+      (added.length ? ", plus " + (added.length === 1 ? "the site" : "the " + added.length + " sites") + " you added: " + listed(added) : "") + ".");
     return out.join(" ");
   }
 
@@ -683,6 +748,7 @@
       if (el.getAttribute("data-row") !== "person") el.hidden = !open;
     });
     showRemoveButtons();
+    $("addedHead").hidden = !$("addedSites").querySelector(".row");
   }
 
   // The applied plan, as JSON. It counts only while the page still matches it. Once Apply has failed, problems are
@@ -718,6 +784,7 @@
     var button = $("apply"), done = isApplied();
     $("done").hidden = !done;
     $("status").hidden = done;
+    $("discard").hidden = done || applied === null;
     if (done) {
       button.className = "applied";
       button.textContent = "Applied";
@@ -760,14 +827,14 @@
     $("website").value = s.website || "";
     showImport(t.importGedcom);
     [].forEach.call(document.querySelectorAll("input[name=purpose]"), function (r) { r.checked = r.value === t.purpose; });
-    PEDIGREE.forEach(function (p) { writePerson(p[0], t.purpose === "ancestors" ? (t.startingPoint || {})[p[0]] : null); });
-    writePerson("s-person", t.purpose === "surnameStudy" ? (t.startingPoint || {}).person : null);
-    writePerson("d-ancestor", t.purpose === "descendants" ? t.ancestor : null);
+    PEDIGREE.forEach(function (p) { writePerson(p[0], (t.startingPoint || {})[p[0]]); });
+    writePerson("s-person", (t.startingPoint || {}).person);
+    writePerson("d-ancestor", t.ancestor);
+    writePerson("l-ancestor", t.ancestor);
     writePerson("d-spouse", t.spouse);
     writePerson("l-applicant", t.applicant);
     while (between) removeBetween();
-    (t.purpose === "lineage" && t.line && t.line.length ? t.line : [null]).forEach(function (person) { addBetween(person); });
-    writePerson("l-ancestor", t.purpose === "lineage" ? t.ancestor : null);
+    (t.line && t.line.length ? t.line : [null]).forEach(function (person) { addBetween(person); });
     writePerson("q-about", t.question ? t.question.about : null);
     $("questionText").value = t.question ? t.question.text || "" : "";
     $("region").value = t.region || "";
@@ -781,12 +848,14 @@
         if (li.getAttribute("data-name") === w.name) li.querySelector("input").checked = !!w.available;
       });
     });
+    $("addedSites").innerHTML = "";
+    (s.webResources || []).filter(function (w) { return w.group === "added"; }).forEach(function (w) { addSite(w.name, w.url); });
     applied = current();
     refresh();
     return "loaded";
   };
 
-  document.addEventListener("input", function (e) { typing = e.target.id || null; refresh(); });
+  document.addEventListener("input", function (e) { typing = e.target.id || null; mirror(e.target); refresh(); });
   document.addEventListener("change", refresh);
   // Leaving a date that fits rewrites it in its one spelling, so the user sees how Slooth read it.
   document.addEventListener("focusout", function (e) {
@@ -795,14 +864,23 @@
     if (/-(born|died)$/.test(field.id)) {
       var date = parseDate(field.value);
       if (date) field.value = date;
+      mirror(field);
     }
     left[field.id] = true;
     typing = null;
     refresh();
   });
   $("addSurname").onclick = function () { addSurname(); refresh(); $("surnames").lastChild.querySelector(".name").focus(); };
+  $("addSite").onclick = function () { addSite(); refresh(); $("site-" + (siteRows - 1) + "-name").focus(); };
   $("addBetween").onclick = function () { addBetween(null); refresh(); $("l-line-" + (between - 1) + "-name").focus(); };
   $("removeBetween").onclick = function () { removeBetween(); refresh(); };
+  // Discard returns the page to the plan last applied (or loaded), which sloothOpen writes back into every field.
+  $("discard").onclick = function () {
+    var plan = applied;
+    window.sloothOpen(masterPath, JSON.parse(plan), hasTree);
+    applied = plan;
+    refresh();
+  };
   $("apply").onclick = function () {
     if (!masterPath) { $("noMaster").hidden = false; $("noMaster").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     var s = collect(), list = problems(s);

@@ -39,7 +39,7 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
 
 ## When the browser cannot open the page
 
-If the browser is not available or refuses the `file:///` URL, ask the page's questions in the chat instead, one group at a time: project; the user's family-tree website, if any; research targets (the tree to import once, the kind of research, then the fields that kind uses, as listed in [references/settings.md](references/settings.md)); which account sites the user has an account for. For a surname study with no `master.ged` and no file to import, also ask for one person to start the tree with. Write `webResources` with every site on the page, as the page does. Then read the plan back to the user in one sentence, as the page's summary does, and continue at step 6.
+If the browser is not available or refuses the `file:///` URL, ask the page's questions in the chat instead, one group at a time: project; the user's family-tree website, if any; research targets (the tree to import once, the kind of research, then the fields that kind uses, as listed in [references/settings.md](references/settings.md)); which account sites the user has an account for, and any other web sites the user wants searched (each a name and a web address, written with group `added`). For a surname study with no `master.ged` and no file to import, also ask for one person to start the tree with. Write `webResources` with every site on the page, as the page does. Then read the plan back to the user in one sentence, as the page's summary does, and continue at step 6.
 
 ## Rules
 
@@ -47,3 +47,4 @@ If the browser is not available or refuses the `file:///` URL, ask the page's qu
 - Never ask for, see or type a password. The user signs in to each account site themselves.
 - Keep every value exactly as the user entered it.
 - After a file is imported, the page shows its path read-only with the import date, so the user cannot change it or import it again.
+- The user may change the kind of research at any time. Setup keeps every field of `researchTargets` as the user left it, so switching back finds the old settings.

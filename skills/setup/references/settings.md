@@ -35,7 +35,7 @@ Never rename or move either file, and never look for them anywhere else.
     "spouse": null,
     "applicant": null,
     "line": [],
-    "question": null,
+    "question": { "about": null, "text": null },
     "generations": 6,
     "surnames": [
       { "name": "Ashby", "spellings": ["Ashbee", "Asby"] },
@@ -53,7 +53,7 @@ Never rename or move either file, and never look for them anywhere else.
 }
 ```
 
-The example shows four of the page's sites; a saved file lists every site on the page.
+The example shows four of the page's sites; a saved file lists every site on the page, then every site the user added.
 
 A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required string, the person's names in the order first, middle, last, a woman under her birth surname; `born` and `died` are each a date or `null`.
 
@@ -65,25 +65,25 @@ A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` 
 | `project` | string | Required, not empty. |
 | `masterGedcom` | string | Required. Full path of `master.ged` in the project folder, set by setup (the user cannot edit it). |
 | `website` | string or `null` | The host name of the website where the user publishes this tree (for example `ashbyfamily.org`), or `null`. Slooth never cites it as evidence, because it shows the user's own conclusions, not the records behind them. |
-| `researchTargets` | object | Always has every key below. A key the purpose does not use is `null` (`surnames` and `line` are `[]`). |
+| `researchTargets` | object | Always has every key below, whatever the purpose, so that the user can switch the purpose and switch back and find every setting as left. `purpose` decides which keys Slooth uses; it ignores the others and does not check them, so they may be empty or incomplete (`null`, `[]`, or a person or question with `null` parts). |
 | `researchTargets.purpose` | string | The kind of research, which decides who Slooth looks for and what counts as done. One of the purposes in the next table. |
 | `researchTargets.importGedcom` | object or `null` | A GEDCOM file imported into `master.ged` one time, for any purpose. `null` when there is none. Afterwards Slooth works only in `master.ged` and does not pick up later changes to this file. Slooth reads this file and never writes to it. |
 | `researchTargets.importGedcom.path` | string | Required. Full path of the file, ending in `.ged`. |
 | `researchTargets.importGedcom.status` | string | `pending` until the import is done, then `imported`. Only the import sets `imported`. Never import a file whose status is `imported` again. |
 | `researchTargets.importGedcom.importedOn` | string or `null` | The date of the import as `YYYY-MM-DD` when `status` is `imported`; otherwise `null`. |
-| `researchTargets.startingPoint` | object or `null` | Has the seven keys `person`, `father`, `fathersFather`, `fathersMother`, `mother`, `mothersFather`, `mothersMother`, each a person. For a surname study only `person` may be set: the first person in the tree, needed when there is no tree and no file to import. |
+| `researchTargets.startingPoint` | object | Has the seven keys `person`, `father`, `fathersFather`, `fathersMother`, `mother`, `mothersFather`, `mothersMother`, each a person. For a surname study only `person` is used: the first person in the tree, needed when there is no tree and no file to import. |
 | `researchTargets.ancestor` | person | The ancestor whose descendants are traced, or the ancestor a lineage proof reaches. |
 | `researchTargets.spouse` | person | The ancestor's spouse, when descendants of one couple are traced. |
 | `researchTargets.applicant` | person | The living person a lineage proof starts from. |
-| `researchTargets.line` | array | A lineage proof only: every person between the applicant and the ancestor as the user states them, each a person (never `null`), in order from the applicant's parent to the ancestor's child. At least one person for `lineage`; `[]` for every other purpose. |
-| `researchTargets.question` | object or `null` | `{ "about": person, "text": string }`: the person the question is about and the question as the user wrote it. Both are required. |
+| `researchTargets.line` | array | A lineage proof: every person between the applicant and the ancestor as the user states them, each a person (never `null`), in order from the applicant's parent to the ancestor's child. At least one person for `lineage`. |
+| `researchTargets.question` | object | `{ "about": person, "text": string or null }`: the person the question is about and the question as the user wrote it. Both are required for `question`. |
 | `researchTargets.generations` | number or `null` | Whole number from 1 to 30: how many generations back (ancestors) or forward (descendants) to research. `null` for no limit. |
 | `researchTargets.surnames` | array | Each `name` is required; `spellings` is an array of other spellings, which may be empty. For `ancestors` and `descendants` it is a surname restriction: Slooth researches only people born with these surnames, and their spouses, and an empty array follows every line. For `surnameStudy` it lists the surnames studied. |
-| `researchTargets.region` | string or `null` | A surname study only: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
-| `researchTargets.society` | string or `null` | A lineage proof only: the lineage society the proof is for, as the user wrote it (for example `Sons of the American Revolution`). Required for `lineage`; `null` for every other purpose. |
-| `webResources` | array | Every web site on the setup page, in page order, each `{ "name", "url", "group", "available" }`. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested) or `blocked` (refuses automated searching, or asks AI agents to stay away). `available` is `true` for every `free` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
+| `researchTargets.region` | string or `null` | A surname study: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
+| `researchTargets.society` | string or `null` | A lineage proof: the lineage society the proof is for, as the user wrote it (for example `Sons of the American Revolution`). Required for `lineage`. |
+| `webResources` | array | Every web site on the setup page, in page order, then every site the user added, each `{ "name", "url", "group", "available" }`. `name` is not empty and `url` is a full `http` or `https` address. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested), `blocked` (refuses automated searching, or asks AI agents to stay away) or `added` (a site the user added with **Add a website**; if it needs a login, the user signs in to it in Claude's browser). `available` is `true` for every `free` and `added` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
 
-Each purpose uses these fields; every other field in `researchTargets` except `importGedcom` is `null` (or `[]`):
+Each purpose uses these fields and no others:
 
 | `purpose` | Research | Required | Optional |
 |---|---|---|---|

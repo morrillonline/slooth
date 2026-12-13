@@ -56,9 +56,16 @@ function gedcomName(name) {
   return [...words, `/${surname}/`, suffix].filter(Boolean).join(" ");
 }
 
-// The person the project names first, whose record starts an empty tree.
+// The person the project names first for its kind of research, whose record starts an empty tree.
 function firstPerson(targets) {
-  const person = targets.startingPoint?.person || targets.ancestor || targets.applicant || targets.question?.about;
+  const named = {
+    ancestors: targets.startingPoint?.person,
+    surnameStudy: targets.startingPoint?.person,
+    descendants: targets.ancestor,
+    lineage: targets.ancestor,
+    question: targets.question?.about,
+  };
+  const person = named[targets.purpose];
   if (!person?.name) throw new Error("project.json names no person to start the tree with: run setup again and name one");
   return person;
 }
