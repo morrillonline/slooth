@@ -9,12 +9,12 @@ A surname study (a one-name study) researches everyone who bore the study's surn
 - Give little value to the children of a woman who bore the surname, and to the parents and children of a spouse. The tree keeps them; the research does not chase them. A man's children bear his surname and are in scope.
 - Treat an other spelling as a candidate match for its surname, not as a new surname. Prove the identity to the same standard as any match.
 - Leave out every other surname, a famous connection too.
+- When `researchTargets.region` is set, research only bearers who lived in that region. Research a bearer who immigrated into the region back to their origin, but not their relatives who stayed behind.
 
 ## What to search for
 
 - Search for a target person, never the surname alone. A bare surname search returns too much noise to use.
 - Count the burials of the surnames: compare each burial index for the surnames with the tree, one region at a time, and make a target of each burial the tree does not hold.
-- Add exclusion terms to newspaper searches for things named after a famous bearer, such as laws or places. The study plan lists the terms.
 
 ## Priorities
 

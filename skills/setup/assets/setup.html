@@ -208,6 +208,12 @@
       <div id="surnames"></div>
       <button type="button" class="secondary" id="addSurname">+ Add a surname</button>
     </div>
+
+    <div class="block" data-for="surnameStudy" hidden>
+      <h3><label for="region">Region</label> <span class="optional">(optional)</span></h3>
+      <p class="field-help">Where the study looks for bearers of the surnames. Slooth also researches where each immigrant into the region came from. Leave it empty to research bearers anywhere.</p>
+      <input type="text" id="region" placeholder="North America">
+    </div>
   </fieldset>
 
   <fieldset>
@@ -216,13 +222,13 @@
 
     <h3>Requires account</h3>
     <p class="field-help">Check if you have an account. You will have to sign in yourself. Slooth never sees passwords.</p>
-    <ul class="sites account">
+    <ul class="sites account" data-group="account">
       <li><input type="checkbox" id="familySearch"><label for="familySearch"><b>FamilySearch</b> — Birth, marriage, death, census, immigration, military, and probate records. Membership is free. Strongly recommended.<br><a href="https://www.familysearch.org/" target="_blank" rel="noopener">familysearch.org</a></label></li>
     </ul>
 
     <h3>Works with Slooth</h3>
     <p class="field-help">Slooth searches these free sites without an account. Each was tested with a real search.</p>
-    <ul class="sites works">
+    <ul class="sites works" data-group="free">
       <li><b>Chronicling America</b> (Library of Congress) — historic US newspapers, 1789–1963<br><a href="https://www.loc.gov/collections/chronicling-america/" target="_blank" rel="noopener">loc.gov/collections/chronicling-america</a></li>
       <li><b>Internet Archive</b> — published vital records, town and family histories<br><a href="https://archive.org/" target="_blank" rel="noopener">archive.org</a></li>
       <li><b>HathiTrust</b> — full text of published genealogies and local histories<br><a href="https://www.hathitrust.org/" target="_blank" rel="noopener">hathitrust.org</a></li>
@@ -235,14 +241,14 @@
 
     <h3>Not yet confirmed</h3>
     <p class="field-help">Free sites Slooth is still testing.</p>
-    <ul class="sites">
+    <ul class="sites" data-group="unconfirmed">
       <li><b>National Archives Catalog</b> — military, pension, immigration and other federal records<br><a href="https://catalog.archives.gov/" target="_blank" rel="noopener">catalog.archives.gov</a></li>
       <li><b>Library and Archives Canada</b> — Canadian censuses, 1825–1931<br><a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Search" target="_blank" rel="noopener">recherche-collection-search.bac-lac.gc.ca</a></li>
     </ul>
 
     <h3>Blocked to Slooth</h3>
     <p class="field-help">These sites refuse automated searching, or ask AI agents to stay away. Search them yourself.</p>
-    <ul class="sites blocked">
+    <ul class="sites blocked" data-group="blocked">
       <li><b>Find a Grave</b> — memorials and gravestone photos (its index is searchable through FamilySearch)<br><a href="https://www.findagrave.com/" target="_blank" rel="noopener">findagrave.com</a></li>
       <li><b>Fulton History</b> — New York and other local newspapers<br><a href="https://fultonhistory.com/" target="_blank" rel="noopener">fultonhistory.com</a></li>
       <li><b>Legacy.com</b> — obituaries, 1990s to the present<br><a href="https://www.legacy.com/" target="_blank" rel="noopener">legacy.com</a></li>
@@ -381,10 +387,26 @@
         applicant: kind === "lineage" ? readPerson("l-applicant") : null,
         question: kind === "question" ? { about: readPerson("q-about"), text: $("questionText").value.trim() || null } : null,
         generations: uses("ancestors descendants") ? collectGenerations() : null,
-        surnames: uses("ancestors descendants surnameStudy") ? collectSurnames() : []
+        surnames: uses("ancestors descendants surnameStudy") ? collectSurnames() : [],
+        region: kind === "surnameStudy" ? $("region").value.trim() || null : null
       },
-      familySearch: $("familySearch").checked
+      webResources: collectSites()
     };
+  }
+
+  // Every site on the page, in page order: its group, and whether Slooth may search it. A free site that works is always
+  // available; a site that requires an account is available when the user ticks it; the rest are not.
+  function collectSites() {
+    return [].map.call(document.querySelectorAll(".sites li"), function (li) {
+      var group = li.parentNode.getAttribute("data-group");
+      var box = li.querySelector("input");
+      return {
+        name: li.querySelector("b").textContent,
+        url: li.querySelector("a").href,
+        group: group,
+        available: group === "free" || (group === "account" && box.checked)
+      };
+    });
   }
 
   function problems(s) {
@@ -440,7 +462,7 @@
     var restriction = t.surnames.length ? ", following only people born " + listed(surnames, "or") + ", and their spouses" : ", following every line";
     if (kind === "ancestors") main = "Slooth will research the ancestors of " + describe(t.startingPoint.person, "the starting person") + gens("back") + restriction;
     if (kind === "descendants") main = "Slooth will research the descendants of " + describe(t.ancestor, "the ancestor") + (t.spouse && t.spouse.name ? " and " + describe(t.spouse) : "") + gens("forward") + restriction;
-    if (kind === "surnameStudy") main = "Slooth will look for everyone who bore the " + (t.surnames.length > 1 ? "surnames " : "surname ") + (names || "you name below") + ", related or not, and their spouses";
+    if (kind === "surnameStudy") main = "Slooth will look for everyone who bore the " + (t.surnames.length > 1 ? "surnames " : "surname ") + (names || "you name below") + (t.region ? " in " + t.region + ", with where each immigrant came from" : "") + ", related or not, and their spouses";
     if (kind === "lineage") main = "Slooth will prove each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") + ", for a lineage society";
     if (kind === "question") main = "Slooth will answer one question about " + describe(t.question.about, "one person");
     if (t.importGedcom) {
@@ -449,7 +471,9 @@
     }
     var out = [main + "."];
     if (kind === "question" && t.question.text) out.push("The question: \u201c" + t.question.text + "\u201d");
-    out.push("It searches the free sites that work with Slooth" + (s.familySearch ? " and FamilySearch, with your account." : "."));
+    var account = s.webResources.filter(function (w) { return w.group === "account" && w.available; }).map(function (w) { return w.name; });
+    var free = s.webResources.filter(function (w) { return w.group === "free"; }).length;
+    out.push("It searches " + free + " free sites that work with Slooth" + (account.length ? " and " + listed(account) + ", with your account." : "."));
     return out.join(" ");
   }
 
@@ -531,10 +555,16 @@
     writePerson("l-ancestor", t.purpose === "lineage" ? t.ancestor : null);
     writePerson("q-about", t.question ? t.question.about : null);
     $("questionText").value = t.question ? t.question.text || "" : "";
+    $("region").value = t.region || "";
     $("generations").value = t.generations == null ? "" : t.generations;
     $("surnames").innerHTML = "";
     (t.surnames && t.surnames.length ? t.surnames : [{}]).forEach(function (n) { addSurname(n.name, n.spellings); });
-    $("familySearch").checked = !!s.familySearch;
+    // An account site is ticked when the saved plan says it is available; the page's own list decides every other site.
+    (s.webResources || []).forEach(function (w) {
+      [].forEach.call(document.querySelectorAll(".sites.account li"), function (li) {
+        if (li.querySelector("b").textContent === w.name) li.querySelector("input").checked = !!w.available;
+      });
+    });
     applied = current();
     refresh();
     return "loaded";

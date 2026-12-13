@@ -36,11 +36,19 @@ Never rename or move either file, and never look for them anywhere else.
     "surnames": [
       { "name": "Ashby", "spellings": ["Ashbee", "Asby"] },
       { "name": "Hale", "spellings": ["Haile"] }
-    ]
+    ],
+    "region": null
   },
-  "familySearch": true
+  "webResources": [
+    { "name": "FamilySearch", "url": "https://www.familysearch.org/", "group": "account", "available": true },
+    { "name": "Internet Archive", "url": "https://archive.org/", "group": "free", "available": true },
+    { "name": "National Archives Catalog", "url": "https://catalog.archives.gov/", "group": "unconfirmed", "available": false },
+    { "name": "Find a Grave", "url": "https://www.findagrave.com/", "group": "blocked", "available": false }
+  ]
 }
 ```
+
+The example shows four of the page's sites; a saved file lists every site on the page.
 
 A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required string; `born` and `died` are dates as the user wrote them (exact or approximate), or `null`.
 
@@ -62,7 +70,8 @@ A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required str
 | `researchTargets.question` | object or `null` | `{ "about": person, "text": string }`: the person the question is about and the question as the user wrote it. Both are required. |
 | `researchTargets.generations` | number or `null` | Whole number from 1 to 30: how many generations back (ancestors) or forward (descendants) to research. `null` for no limit. |
 | `researchTargets.surnames` | array | Each `name` is required; `spellings` is an array of other spellings, which may be empty. For `ancestors` and `descendants` it is a surname restriction: Slooth researches only people born with these surnames, and their spouses, and an empty array follows every line. For `surnameStudy` it lists the surnames studied. |
-| `familySearch` | boolean | `true`: the user has a FamilySearch account and signs in to it in Claude's browser. Slooth uses the free sites listed on the page without an account in every case. |
+| `researchTargets.region` | string or `null` | A surname study only: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
+| `webResources` | array | Every web site on the setup page, in page order, each `{ "name", "url", "group", "available" }`. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested) or `blocked` (refuses automated searching, or asks AI agents to stay away). `available` is `true` for every `free` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
 
 Each purpose uses these fields; every other field in `researchTargets` except `importGedcom` is `null` (or `[]`):
 
@@ -70,7 +79,7 @@ Each purpose uses these fields; every other field in `researchTargets` except `i
 |---|---|---|---|
 | `ancestors` | Work back from one person through all their lines. | `startingPoint` with `person` | the other six relatives, `generations`, `surnames` |
 | `descendants` | Work forward from an ancestor or couple. | `ancestor` | `spouse`, `generations`, `surnames` |
-| `surnameStudy` | Everyone who bore the surnames, related or not, and their spouses (a one-name study). | `surnames`, at least one | none |
+| `surnameStudy` | Everyone who bore the surnames, related or not, and their spouses (a one-name study). | `surnames`, at least one | `region` |
 | `lineage` | Prove each generation from the applicant to the ancestor, for a lineage society. | `applicant`, `ancestor` | none |
 | `question` | Answer one question about one person. | `question` | none |
 

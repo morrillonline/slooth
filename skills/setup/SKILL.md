@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up or change a Slooth family-history project — its name, a GEDCOM file to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser and saves the answers to project.json in the project folder. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, FamilySearch access or the tree to import.
+description: Set up or change a Slooth family-history project — its name, a GEDCOM file to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser and saves the answers to project.json in the project folder. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, the web sites, FamilySearch access or the tree to import.
 ---
 
 # Slooth setup
@@ -29,11 +29,11 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
 
 ## When the browser cannot open the page
 
-If the browser is not available or refuses the `file:///` URL, ask the page's questions in the chat instead, one group at a time: project; research targets (the tree to import once, the kind of research, then the fields that kind uses, as listed in [references/settings.md](references/settings.md)); FamilySearch account. Then read the plan back to the user in one sentence, as the page's summary does, and continue at step 6.
+If the browser is not available or refuses the `file:///` URL, ask the page's questions in the chat instead, one group at a time: project; research targets (the tree to import once, the kind of research, then the fields that kind uses, as listed in [references/settings.md](references/settings.md)); which account sites the user has an account for. Write `webResources` with every site on the page, as the page does. Then read the plan back to the user in one sentence, as the page's summary does, and continue at step 6.
 
 ## Rules
 
 - Write only `project.json`. Never edit it outside setup: a change to the project means running setup again.
-- Never ask for, see or type a password. The user signs in to FamilySearch themselves.
+- Never ask for, see or type a password. The user signs in to each account site themselves.
 - Keep every value exactly as the user entered it.
 - After a file is imported, the page shows its path read-only with the import date, so the user cannot change it or import it again.
