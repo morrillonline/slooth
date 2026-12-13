@@ -30,6 +30,8 @@ never loads this file.
   owner). Project specifics belong in each user's project file.
 - Each skill folder name matches the `name` in its `SKILL.md`; users see it
   as `slooth:<name>`.
+- `hooks/register.js` is Slooth's mod; it runs inside Claude Code, without Node.
+  Run `claude plugin test .` after changing it.
 - Run `claude plugin validate --strict .` before every release, and bump
   `version` in `.claude-plugin/plugin.json` for each release.
 

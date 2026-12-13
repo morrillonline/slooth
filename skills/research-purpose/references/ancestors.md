@@ -10,9 +10,17 @@ The settings are under `researchTargets` in `project.json`.
 - `generations`: how far back to research. `1` means the parents only, `2` adds the grandparents, and so on. When it is `null`, there is no limit.
 - `surnames`: when it is not empty, follow a line only through people born with one of these surnames or their other spellings. A spouse born with another surname is in scope for their own facts, but that spouse's parents are out of scope. When it is empty, follow every line.
 
+## Selecting targets
+
+- Pick the target people yourself, then pass them to GedFire, which makes each person's cards. Take GedFire's cards and points as given.
+- Find each person of `startingPoint` in the tree. A person who is not in the tree yet is the first target: add them from the owner's statement, cited as the owner's statement.
+- Walk each line up from the starting person. On each line, the target is the earliest person whose parents are missing from the tree or rest only on the owner's statement. Pick the nearest generation first, across all lines, so the tree grows evenly.
+- Then pick the ancestors already in the tree who still have open cards (a missing date, place or spouse), nearest generation first.
+- Never pick a person beyond `generations`, or above a spouse whose surname `surnames` leaves out.
+
 ## Status: not supported yet
 
-The pipeline cannot run this purpose yet, because GedFire selects targets only by surname.
+The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
 
 1. Stop and tell the owner that the pipeline runs only a surname study today.
 2. Offer `genealogy-casework` for one named ancestor or question.

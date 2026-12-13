@@ -11,9 +11,17 @@ The settings are under `researchTargets` in `project.json`.
 - `surnames`: when it is not empty, follow a line only through people born with one of these surnames or their other spellings. A daughter's spouse is in scope; the daughter's children are out of scope. When it is empty, follow every line.
 - Records of living descendants are usually private. When the owner knows living family members, their knowledge is evidence: record it with the owner as the informant.
 
+## Selecting targets
+
+- Pick the target people yourself, then pass them to GedFire, which makes each person's cards. Take GedFire's cards and points as given.
+- Find the `ancestor` and `spouse` in the tree. A person who is not in the tree yet is the first target: add them from the owner's statement, cited as the owner's statement.
+- Work one generation at a time. The targets are the people of the earliest generation whose family is not complete: a person who lived to adulthood and whose marriages and children are not yet searched.
+- Pick the next generation only when every family of the generation before it is complete or has no avenue left.
+- Never pick a person beyond `generations`, or a person `surnames` leaves out (a daughter's spouse is in scope; her children are not).
+
 ## Status: not supported yet
 
-The pipeline cannot run this purpose yet, because GedFire selects targets only by surname.
+The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
 
 1. Stop and tell the owner that the pipeline runs only a surname study today.
 2. Offer `genealogy-casework` for one named descendant or question.

@@ -21,10 +21,12 @@ The settings are under `researchTargets` in `project.json`.
 - Search for a target person, never the surname alone. A bare surname search returns too much noise to use.
 - Count the burials of the surnames: compare each burial index for the surnames with the tree, one region at a time, and make a target of each burial the tree does not hold.
 
-## Priorities
+## Selecting targets
 
-1. Extend the tree: the parents of a bearer whose parents are unknown, then the spouse and children of a bearer who lived to marry and has no recorded family.
-2. Then add facts to known people: a dated and placed birth, marriage or death. The place is what tells two bearers of the same name apart.
+- Draw new targets with GedFire's `select_targets`. It scores every gap of the bearers of the study's surnames and draws the people whose gaps are worth the most points. Take the draw as given, because re-ranking by hand makes points incomparable across waves.
+- The points carry the priorities of a surname study: a missing parent, spouse or child of a bearer is worth more than a missing date or place, and a date or place is worth more than a detail.
+- A card is in scope when its person bore a study surname, or is the spouse of a bearer (for the spouse's own facts only). GedFire withholds every other card. Report the withheld cards and do not queue them.
+- GedFire cannot yet limit a draw to `region`. Queue the draw as given. The harvest packet limits the search to the region, and the harvester reports a person who lived outside it.
 
 ## When the work is done
 

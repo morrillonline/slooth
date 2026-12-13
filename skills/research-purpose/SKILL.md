@@ -1,6 +1,6 @@
 ---
 name: research-purpose
-description: Load the instructions for a genealogy project's kind of research — a surname (one-name) study, my ancestors, descendants of an ancestor or couple, a lineage-society proof, or one research question — which decide who is in scope, what counts as a target, what is worth little and when the work is done. Reads researchTargets.purpose from the project's project.json and loads the one matching purpose file, never the others. Use at the start of every research session or wave, before target selection, and whenever a scope question arises ("is this person in scope?", "should we research the spouse's parents?", "does this spelling count?").
+description: Load the instructions for a genealogy project's kind of research — a surname (one-name) study, my ancestors, descendants of an ancestor or couple, a lineage-society proof, or one research question — which decide who is in scope, what counts as a target, what is worth little and when the work is done. Reads researchTargets.purpose from the project's project.json and loads the one matching purpose file, never the others. Use at the start of every research session or wave, after setup creates or changes project.json, before target selection, and whenever a scope question arises ("is this person in scope?", "should we research the spouse's parents?", "does this spelling count?").
 compatibility: Requires Node.js, a project.json at the project root (written by the setup skill), and the companion genealogy skills.
 ---
 
@@ -15,7 +15,7 @@ A project has one kind of research, its **purpose**. The purpose decides who is 
 ## Steps
 
 1. Run `node scripts/purpose.js` from the project root. It reads `project.json` there and prints the purpose and the full path of its file.
-2. If it reports no project file, run the setup skill and stop this skill: setup welcomes the user and writes `project.json`. Start again when setup is done.
+2. If it reports no project file, run the setup skill and stop this skill: setup welcomes the user, writes `project.json` and then runs this skill again.
 3. Read the one file it names and follow it for the whole session. Do not read the other purpose files, because their rules conflict with the purpose in force.
 4. If the script fails for any other reason, stop and tell the owner what it printed. Never guess the purpose.
 

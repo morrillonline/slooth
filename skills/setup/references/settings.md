@@ -1,9 +1,11 @@
 # project.json — the research plan
 
-Every Slooth project folder (the folder Claude was started in) has two files at its root, side by side, with fixed names:
+Every Slooth project folder (the folder Claude was started in) has two files at its root, side by side, with fixed names (setup also writes `.mcp.json` there, which connects GedFire to the tree):
 
 - `master.ged` — the master tree. `masterGedcom` records its full path.
 - `project.json` — this research plan. Only setup writes it; every other Slooth skill reads it.
+
+Photos and other media that the tree links to are in `media/`, beside `master.ged`.
 
 Never rename or move either file, and never look for them anywhere else.
 
@@ -39,7 +41,8 @@ Never rename or move either file, and never look for them anywhere else.
       { "name": "Ashby", "spellings": ["Ashbee", "Asby"] },
       { "name": "Hale", "spellings": ["Haile"] }
     ],
-    "region": null
+    "region": null,
+    "society": null
   },
   "webResources": [
     { "name": "FamilySearch", "url": "https://www.familysearch.org/", "group": "account", "available": true },
@@ -68,7 +71,7 @@ A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` 
 | `researchTargets.importGedcom.path` | string | Required. Full path of the file, ending in `.ged`. |
 | `researchTargets.importGedcom.status` | string | `pending` until the import is done, then `imported`. Only the import sets `imported`. Never import a file whose status is `imported` again. |
 | `researchTargets.importGedcom.importedOn` | string or `null` | The date of the import as `YYYY-MM-DD` when `status` is `imported`; otherwise `null`. |
-| `researchTargets.startingPoint` | object or `null` | Has the seven keys `person`, `father`, `fathersFather`, `fathersMother`, `mother`, `mothersFather`, `mothersMother`, each a person. |
+| `researchTargets.startingPoint` | object or `null` | Has the seven keys `person`, `father`, `fathersFather`, `fathersMother`, `mother`, `mothersFather`, `mothersMother`, each a person. For a surname study only `person` may be set: the first person in the tree, needed when there is no tree and no file to import. |
 | `researchTargets.ancestor` | person | The ancestor whose descendants are traced, or the ancestor a lineage proof reaches. |
 | `researchTargets.spouse` | person | The ancestor's spouse, when descendants of one couple are traced. |
 | `researchTargets.applicant` | person | The living person a lineage proof starts from. |
@@ -77,6 +80,7 @@ A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` 
 | `researchTargets.generations` | number or `null` | Whole number from 1 to 30: how many generations back (ancestors) or forward (descendants) to research. `null` for no limit. |
 | `researchTargets.surnames` | array | Each `name` is required; `spellings` is an array of other spellings, which may be empty. For `ancestors` and `descendants` it is a surname restriction: Slooth researches only people born with these surnames, and their spouses, and an empty array follows every line. For `surnameStudy` it lists the surnames studied. |
 | `researchTargets.region` | string or `null` | A surname study only: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
+| `researchTargets.society` | string or `null` | A lineage proof only: the lineage society the proof is for, as the user wrote it (for example `Sons of the American Revolution`). Required for `lineage`; `null` for every other purpose. |
 | `webResources` | array | Every web site on the setup page, in page order, each `{ "name", "url", "group", "available" }`. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested) or `blocked` (refuses automated searching, or asks AI agents to stay away). `available` is `true` for every `free` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
 
 Each purpose uses these fields; every other field in `researchTargets` except `importGedcom` is `null` (or `[]`):
@@ -85,8 +89,8 @@ Each purpose uses these fields; every other field in `researchTargets` except `i
 |---|---|---|---|
 | `ancestors` | Work back from one person through all their lines. | `startingPoint` with `person` | the other six relatives, `generations`, `surnames` |
 | `descendants` | Work forward from an ancestor or couple. | `ancestor` | `spouse`, `generations`, `surnames` |
-| `surnameStudy` | Everyone who bore the surnames, related or not, and their spouses (a one-name study). | `surnames`, at least one | `region` |
-| `lineage` | Check each generation of a stated line from the applicant to the ancestor, for a lineage society. | `applicant`, `line` with at least one person, `ancestor` | none |
+| `surnameStudy` | Everyone who bore the surnames, related or not, and their spouses (a one-name study). | `surnames`, at least one | `region`, `startingPoint` with `person` |
+| `lineage` | Check each generation of a stated line from the applicant to the ancestor, for a lineage society. | `applicant`, `line` with at least one person, `ancestor`, `society` | none |
 | `question` | Answer one question about one person. | `question` | none |
 
 Refuse a file that breaks a rule: name the rule and run setup again. Never guess a missing or malformed value.

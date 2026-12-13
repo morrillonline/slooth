@@ -14,17 +14,14 @@ citations in Register style and the *Chicago Manual of Style*.
 
 ## Install
 
-In a terminal:
+Slooth needs Claude Code 2.1.286 or later (desktop app) or 2.1.287 or later
+(terminal), and [Node.js](https://nodejs.org/). Install it in your genealogy
+project folder only, not for all your projects: in a folder with no
+`project.json`, Slooth starts its setup. In a terminal, in that folder:
 
 ```
 claude plugin marketplace add morrillonline/slooth
-claude plugin install slooth@slooth
-```
-
-Or, inside a Claude Code session:
-
-```
-/plugin install slooth --marketplace morrillonline/slooth
+claude plugin install slooth@slooth --scope project
 ```
 
 ## Try it
@@ -44,7 +41,7 @@ Then paste a record and ask:
 
 | Skill | What it does |
 |---|---|
-| `slooth:setup` | Describes your project — name, a GEDCOM file to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder, next to the master tree `master.ged`. Run it first, and again whenever the project changes. |
+| `slooth:setup` | Describes your project — name, a GEDCOM file to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder. Then creates the master tree `master.ged`, installs [GedFire](https://github.com/morrillonline/GedFire) if you agree, connects its MCP server to the tree and loads your research purpose. It starts by itself in a folder that has no `project.json`; run it again whenever the project changes. |
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Today only the surname study runs as a full research campaign; the other kinds say what they need and offer casework. |
 | `slooth:evidence-grading` | Classifies a source (original, image copy, derivative, authored), its information (primary, secondary, undetermined) and the evidence (direct, indirect, negative); maps the result to GEDCOM `QUAY`; resolves conflicting records. |
 | `slooth:scoring` | Scores a research gap — a missing parent, spouse or child, an inexact date or place — or a cited biographical detail, so you can choose what to pursue. |

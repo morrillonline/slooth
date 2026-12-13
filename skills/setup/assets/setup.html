@@ -82,7 +82,8 @@
   .remove:hover, .remove:focus { color: var(--alert); outline: 0; }
 
   button { border-radius: 3px; cursor: pointer; font: 700 0.86rem var(--font-sans); min-height: 40px; padding: 8px 18px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; } border: 1px solid var(--accent); color: var(--accent); margin-top: 6px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 6px; }
   .secondary:hover, .secondary:focus { background: var(--accent-soft); outline: 0; }
 
   .account { align-items: flex-start; background: #fffef9; border: 1px solid var(--line); border-radius: 6px; display: flex; gap: 12px; list-style: none; margin: 10px 0 0; padding: 12px 14px; }
@@ -174,7 +175,7 @@
       <div class="people" id="line">
         <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
-      <div class="actions" id="lineActions">
+      <div class="buttons" id="lineActions">
         <button type="button" class="secondary" id="addBetween">+ Add the next generation</button>
         <button type="button" class="secondary" id="removeBetween" hidden>Remove the last one</button>
       </div>
@@ -203,10 +204,29 @@
       <button type="button" class="secondary" id="addSurname">+ Add a surname</button>
     </div>
 
+    <div id="seedBlock" hidden>
+      <h3>First person in your tree</h3>
+      <p class="help">Name one person who bore one of the surnames. Your tree starts with them.</p>
+      <div class="people" id="seed">
+        <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
+      </div>
+    </div>
+
     <div class="block" data-for="surnameStudy" hidden>
       <h3><label for="region">Region</label> <span class="optional">(optional)</span></h3>
       <p class="help">Slooth also traces each immigrant into the region back to where they came from. Leave it empty for anywhere.</p>
       <input type="text" id="region" placeholder="e.g. North America">
+    </div>
+
+    <div class="block" data-for="lineage" hidden>
+      <h3><label for="society">Society</label></h3>
+      <p class="help">The lineage society the proof is for. Slooth meets that society's own standard of proof.</p>
+      <input type="text" id="society" list="societies" placeholder="e.g. Sons of the American Revolution">
+      <datalist id="societies">
+        <option value="Sons of the American Revolution">
+        <option value="Daughters of the American Revolution">
+        <option value="General Society of Mayflower Descendants">
+      </datalist>
     </div>
   </section>
 
@@ -278,6 +298,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var FIELDS = ["name", "born", "died"];
   var masterPath = "";
+  var hasTree = false;
 
   // Surname rows; the remove button shows only when there is more than one row.
   function addSurname(name, spellings) {
@@ -309,7 +330,8 @@
     pedigree: PEDIGREE,
     couple: [["d-ancestor", "Ancestor", 0, "Ancestor"], ["d-spouse", "Spouse", 0, "Spouse"]],
     line: [["l-applicant", "Applicant", 0, "Applicant"], ["l-ancestor", "Ancestor", 0, "Ancestor"]],
-    subject: [["q-about", "About", 0, "Person the question is about"]]
+    subject: [["q-about", "About", 0, "Person the question is about"]],
+    seed: [["s-person", "Person", 0, "First person"]]
   };
   var LABEL = {};
 
@@ -334,7 +356,7 @@
     rules.className = "help rules";
     rules.innerHTML = PERSON_RULES;
     var after = $(gridId).nextElementSibling;
-    (after && after.classList.contains("actions") ? after : $(gridId)).insertAdjacentElement("afterend", rules);
+    (after && after.classList.contains("buttons") ? after : $(gridId)).insertAdjacentElement("afterend", rules);
   }
 
   // The people between the applicant and the ancestor, from the applicant's parent up, as rows just above the ancestor.
@@ -478,6 +500,11 @@
       startingPoint = {};
       PEDIGREE.forEach(function (p) { startingPoint[p[0]] = readPerson(p[0]); });
     }
+    var seed = kind === "surnameStudy" ? readPerson("s-person") : null;
+    if (seed) {
+      startingPoint = {};
+      PEDIGREE.forEach(function (p) { startingPoint[p[0]] = p[0] === "person" ? seed : null; });
+    }
     return {
       slooth: 1,
       project: $("project").value.trim(),
@@ -494,7 +521,8 @@
         question: kind === "question" ? { about: readPerson("q-about"), text: $("questionText").value.trim() || null } : null,
         generations: uses("ancestors descendants") ? collectGenerations() : null,
         surnames: uses("ancestors descendants surnameStudy") ? collectSurnames() : [],
-        region: kind === "surnameStudy" ? $("region").value.trim() || null : null
+        region: kind === "surnameStudy" ? $("region").value.trim() || null : null,
+        society: kind === "lineage" ? $("society").value.trim().replace(/\s+/g, " ") || null : null
       },
       webResources: collectSites()
     };
@@ -537,6 +565,10 @@
       named(t.ancestor, "d-ancestor"); named(t.spouse, "d-spouse");
     }
     if (t.purpose === "surnameStudy" && !t.surnames.length) add("surnames", "Add at least one surname to study.");
+    if (t.purpose === "surnameStudy") {
+      if (!t.startingPoint && needsSeed()) add("s-person-name", "Name one person to start the tree with.");
+      if (t.startingPoint) named(t.startingPoint.person, "s-person");
+    }
     if (t.purpose === "lineage") {
       if (!t.applicant) add("l-applicant-name", "Name the applicant.");
       named(t.applicant, "l-applicant");
@@ -547,6 +579,7 @@
       });
       if (!t.ancestor) add("l-ancestor-name", "Name the ancestor to prove.");
       named(t.ancestor, "l-ancestor");
+      if (!t.society) add("society", "Name the society the proof is for.");
     }
     if (t.purpose === "question") {
       named(t.question.about, "q-about");
@@ -613,8 +646,9 @@
     if (kind === "descendants") main = "Slooth will research the descendants of " + describe(t.ancestor, "the ancestor") + (t.spouse && t.spouse.name ? " and " + describe(t.spouse) : "") + gens("forward") + restriction;
     if (kind === "surnameStudy") main = "Slooth will look for everyone who bore the " + (t.surnames.length > 1 ? "surnames " : "surname ") + (names || "you name") + (t.region ? " in " + t.region + ", with where each immigrant came from" : "") + ", related or not, and their spouses";
     if (kind === "lineage") main = "Slooth will check each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") +
-      ", through the " + (t.line.length === 1 ? "one person" : t.line.length + " people") + " you named between them, for a lineage society";
+      ", through the " + (t.line.length === 1 ? "one person" : t.line.length + " people") + " you named between them, to the standard of " + (t.society ? "the " + t.society.replace(/^the /i, "") : "the society");
     if (kind === "question") main = "Slooth will answer one question about " + describe(t.question.about, "one person");
+    if (kind === "surnameStudy" && t.startingPoint && !t.importGedcom) main += ", starting with " + describe(t.startingPoint.person, "one person");
     if (t.importGedcom) {
       var file = t.importGedcom.path.split(/[\\\/]/).pop();
       main += t.importGedcom.status === "imported" ? ", building on your tree " + file : ", starting from your tree " + file;
@@ -627,11 +661,15 @@
     return out.join(" ");
   }
 
+  // A surname study has no starting person of its own, so a new tree with nothing to import needs one.
+  function needsSeed() { return !hasTree && !$("importGedcom").value.trim(); }
+
   // Show only what the chosen kind of research needs, with wording to match.
   function layout() {
     var kind = purpose();
     [].forEach.call(document.querySelectorAll(".block"), function (b) { b.hidden = !uses(b.getAttribute("data-for")); });
     var study = kind === "surnameStudy";
+    $("seedBlock").hidden = !(study && (needsSeed() || readPerson("s-person")));
     $("surnamesTitle").textContent = study ? "Surnames to study" : "Only these surnames";
     $("surnamesOptional").hidden = study;
     $("surnamesHelp").textContent = study
@@ -704,12 +742,13 @@
     return (k + 1) + "/" + n + " " + applied.slice(k * size, (k + 1) * size);
   };
 
-  // Claude calls sloothOpen(masterPath, savedPlan) once, right after the page loads:
+  // Claude calls sloothOpen(masterPath, savedPlan, treeExists) once, right after the page loads:
   // masterPath is the full path of master.ged in the project folder; savedPlan is the
-  // plan from project.json, or null for a new project. A saved plan counts as applied
-  // until the user changes it.
-  window.sloothOpen = function (path, s) {
+  // plan from project.json, or null for a new project; treeExists says whether master.ged
+  // is already there. A saved plan counts as applied until the user changes it.
+  window.sloothOpen = function (path, s, treeExists) {
     masterPath = path || "";
+    hasTree = !!treeExists;
     $("masterShown").textContent = masterPath;
     $("masterLine").hidden = !masterPath;
     $("noMaster").hidden = true;
@@ -721,7 +760,8 @@
     $("website").value = s.website || "";
     showImport(t.importGedcom);
     [].forEach.call(document.querySelectorAll("input[name=purpose]"), function (r) { r.checked = r.value === t.purpose; });
-    PEDIGREE.forEach(function (p) { writePerson(p[0], (t.startingPoint || {})[p[0]]); });
+    PEDIGREE.forEach(function (p) { writePerson(p[0], t.purpose === "ancestors" ? (t.startingPoint || {})[p[0]] : null); });
+    writePerson("s-person", t.purpose === "surnameStudy" ? (t.startingPoint || {}).person : null);
     writePerson("d-ancestor", t.purpose === "descendants" ? t.ancestor : null);
     writePerson("d-spouse", t.spouse);
     writePerson("l-applicant", t.applicant);
@@ -731,6 +771,7 @@
     writePerson("q-about", t.question ? t.question.about : null);
     $("questionText").value = t.question ? t.question.text || "" : "";
     $("region").value = t.region || "";
+    $("society").value = t.society || "";
     $("generations").value = t.generations == null ? "" : t.generations;
     $("surnames").innerHTML = "";
     (t.surnames && t.surnames.length ? t.surnames : [{}]).forEach(function (n) { addSurname(n.name, n.spellings); });
