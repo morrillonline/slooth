@@ -5,13 +5,15 @@ description: Set up or change a Slooth family-history project — its name, a GE
 
 # Slooth setup
 
+Apply the rules of professional genealogy, no more and no less: the rules of evidence in Elizabeth Shown Mills's books, and Register style with the _Chicago Manual of Style_ for prose, family documentation and citations.
+
 Setup shows a Welcome to Slooth page in Claude's browser and saves what the user enters to `project.json` at the root of the project folder, next to the master tree `master.ged`. Run it again to change the settings: the page opens with the saved values. The file format is in [references/settings.md](references/settings.md).
 
 ## Steps
 
 1. **Load saved settings.** Read `project.json` in the project folder if it exists. Check it against [references/settings.md](references/settings.md). If it is malformed, tell the user what is wrong and continue with an empty page.
 2. **Open the page.** Navigate the built-in browser to `assets/setup.html` in this skill's folder as a `file:///` URL with forward slashes, for example `file:///C:/Users/<user>/.claude/plugins/.../skills/setup/assets/setup.html`.
-3. **Set up the page.** Run `sloothOpen("<full path of master.ged in the project folder>", <the settings from step 1 as a JSON object, or null>)` with the browser's javascript tool. Write the path with doubled backslashes inside the string. It returns `opened` for a new project and `loaded` for saved settings. The page shows the master tree's path and refuses Apply until it is set.
+3. **Set up the page.** Run `sloothOpen("<full path of master.ged in the project folder>", <the settings from step 1 as a JSON object, or null>)` with the browser's javascript tool. Write the path with doubled backslashes inside the string. It returns `opened` for a new project and `loaded` for saved settings. The page shows where the tree is kept, and refuses Apply until the path is set.
 4. **Hand over to the user.** For a new project, greet the user warmly and briefly, like a new phone on its first start, then send them to the page. Use this message, with the browser named as the user sees it:
 
    > **Hello, and welcome to Slooth.** 👋

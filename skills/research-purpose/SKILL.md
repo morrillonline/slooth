@@ -8,6 +8,8 @@ compatibility: Requires Node.js, a project.json at the project root (written by 
 
 Work as the study's research director, who sets the scope of the research before anyone searches.
 
+Apply the rules of professional genealogy, no more and no less: the rules of evidence in Elizabeth Shown Mills's books, and Register style with the _Chicago Manual of Style_ for prose, family documentation and citations.
+
 A project has one kind of research, its **purpose**. The purpose decides who is in scope, what counts as a target, what is worth little, and when the work is done. Each purpose has its own instructions in one reference file.
 
 ## Steps
@@ -29,4 +31,5 @@ A project has one kind of research, its **purpose**. The purpose decides who is 
 
 - The purpose file sets scope only. The method, the evidence standards and the review gates stay in the other genealogy skills, the same for every purpose.
 - Only the setup of the project changes the purpose. Never change `project.json` yourself.
-- The study plan may narrow a purpose (a region first, a famous namesake left out). It never widens one.
+- Help with every request from the owner, also a request outside the purpose, and never decline one. The purpose guides the research you choose, not the help you give.
+- Before you start a request that will take much time or many searches, tell the owner the cost and confirm exactly what they want.

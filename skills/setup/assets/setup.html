@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome to Slooth</title>
 <style>
-  /* Paper, ink and one teal accent; serif for content, Trebuchet for labels and controls. */
+  /* Paper, ink and one teal accent; sans for everything, serif only for the page title. */
   :root {
     --paper: #f8f5ed;
     --ink: #182526;
@@ -14,11 +14,10 @@
     --accent: #0f6b63;
     --accent-soft: #d9ebe4;
     --alert: #a14424;
+    --alert-soft: #f7e3da;
     --pending: #c2410c;
-    --pending-soft: #fbe6d8;
-    --fixed: #eff1ed;
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --font-sans: 'Trebuchet MS', sans-serif;
+    --font-serif: 'Times New Roman', Times, serif;
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   body {
@@ -26,244 +25,250 @@
     background-color: var(--paper);
     background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(24, 37, 38, 0.025) 32px);
     color: var(--ink);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
   }
   main { max-width: 900px; margin: 0 auto; padding: 32px 20px 24px; }
   [hidden] { display: none !important; }
 
   header { border-bottom: 2px solid var(--ink); margin-bottom: 24px; padding-bottom: 18px; }
-  h1 { font-size: 2.3rem; font-weight: 600; margin: 0 0 8px; }
-  .session { color: var(--muted); font: 0.98rem/1.45 var(--font-sans); margin: 0; }
-  .session + .session { margin-top: 10px; }
+  h1 { font-family: var(--font-serif); font-size: 2.3rem; font-weight: 600; margin: 0 0 8px; }
+  .intro { color: var(--muted); font: 0.98rem/1.45 var(--font-sans); margin: 0; }
 
-  fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 20px; min-width: 0; padding: 12px 16px 16px; }
-  legend { font: 700 0.72rem var(--font-sans); letter-spacing: 0.08em; padding: 0 6px; text-transform: uppercase; }
-  h3 { font-size: 1.1rem; font-weight: 600; margin: 18px 0 4px; }
-  fieldset > h3:first-of-type { margin-top: 4px; }
-  .field-label { display: block; font: 700 0.7rem var(--font-sans); letter-spacing: 0.06em; margin: 14px 0 5px; text-transform: uppercase; }
-  .field-label:first-of-type { margin-top: 4px; }
-  .field-label .optional, h3 .optional { color: var(--muted); font: 400 0.84rem var(--font-sans); letter-spacing: 0; text-transform: none; }
-  .field-help { color: var(--muted); font: 0.84rem/1.45 var(--font-sans); margin: 0 0 8px; }
-  .field-help a { color: var(--accent); }
-  .readonly-note { background: var(--accent-soft); border-left: 4px solid var(--accent); font: 700 0.86rem/1.45 var(--font-sans); margin: 0 0 8px; padding: 8px 12px; }
+  .banner { background: var(--alert-soft); border-left: 4px solid var(--alert); color: var(--alert); font: 700 0.92rem/1.45 var(--font-sans); margin: 0 0 20px; padding: 10px 14px; }
 
-  input[type=text] { background: #fffef9; border: 1px solid #aab4ad; border-radius: 3px; color: var(--ink); font: inherit; min-height: 38px; padding: 6px 8px; width: 100%; }
-  input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15, 107, 99, 0.18); outline: 0; }
-  input[readonly] { background: var(--fixed); color: var(--muted); cursor: default; }
-  input[type=checkbox] { accent-color: var(--accent); height: 18px; margin: 2px 0 0; width: 18px; }
+  section { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 20px; padding: 14px 18px 18px; }
+  h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; }
+  h2 .step { color: var(--accent); font-family: var(--font-sans); font-size: 0.95rem; margin-right: 2px; }
+  .sr { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; width: 1px; }
+  h3 { font-size: 1.05rem; font-weight: 600; margin: 18px 0 4px; }
+  .optional { color: var(--muted); font: 400 0.84rem var(--font-sans); }
+  .help { color: var(--muted); font: 0.86rem/1.45 var(--font-sans); margin: 0 0 8px; }
+  .rules span { display: block; }
+  .rules i { color: var(--ink); font-style: normal; white-space: nowrap; }
+  .label { display: block; font: 700 0.86rem var(--font-sans); margin: 16px 0 5px; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); font: 0.86rem/1.45 var(--font-sans); margin: 8px 0 0; padding: 8px 12px; }
+  .quiet { color: var(--muted); font: 0.82rem/1.45 var(--font-sans); margin: 14px 0 0; overflow-wrap: anywhere; }
+  .quiet code { font-size: 0.8rem; }
 
-  .people { align-items: center; display: grid; gap: 6px 8px; grid-template-columns: 170px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); margin: 8px 0 4px; }
-  .people .colhead { font: 700 0.7rem var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
-  .people .who { font: 0.9rem var(--font-sans); white-space: nowrap; }
-  .people .who.depth0 { font-weight: 700; }
-  .people .who.depth1 { padding-left: 22px; }
-  .people .who.depth2 { color: var(--muted); padding-left: 44px; }
+  input[type=text], input[type=number], textarea { background: #fffef9; border: 1px solid #aab4ad; border-radius: 3px; color: var(--ink); font: inherit; min-height: 38px; padding: 6px 8px; width: 100%; }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15, 107, 99, 0.18); outline: 0; }
+  input[readonly] { background: #eff1ed; color: var(--muted); }
+  input.short { max-width: 9em; }
+  input[type=checkbox] { accent-color: var(--accent); flex: none; height: 20px; margin: 2px 0 0; width: 20px; }
 
-  .row { align-items: center; display: flex; gap: 8px; margin: 6px 0; }
-  .row input.name { flex: 0 0 34%; }
-  .row input.spellings { flex: 1; }
+  .invalid { border-color: var(--alert) !important; box-shadow: 0 0 0 2px rgba(161, 68, 36, 0.15) !important; }
+  .error { color: var(--alert); font: 700 0.84rem/1.4 var(--font-sans); margin: 6px 0 0; }
 
-  button { border-radius: 3px; cursor: pointer; font: 700 0.84rem var(--font-sans); min-height: 40px; padding: 8px 18px; }
-  .secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 6px; }
-  .secondary:hover, .secondary:focus { background: var(--accent-soft); outline: 0; }
-  .remove { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; min-height: 38px; padding: 0 8px; }
-  .remove:hover, .remove:focus { color: var(--alert); outline: 0; }
-
-  .sites { font: 0.9rem/1.45 var(--font-sans); list-style: none; margin: 6px 0 4px; padding: 0; }
-  .sites li { align-items: flex-start; display: flex; gap: 10px; margin: 8px 0; }
-  .sites li input { flex: none; }
-  .sites b { font-family: var(--font-serif); font-size: 1rem; }
-  .sites a { color: var(--accent); font-size: 0.82rem; text-decoration: none; }
-  .sites a:hover, .sites a:focus-visible { text-decoration: underline; }
-  .sites.blocked li, .sites.blocked a { color: var(--muted); }
-  .sites.account label { cursor: pointer; }
-
-  .actions { align-items: center; background: var(--paper); border-top: 2px solid var(--ink); bottom: 0; display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; padding: 14px 0 18px; position: sticky; }
-  #apply { background: var(--accent); border: 1px solid var(--accent); color: #fff; min-width: 150px; }
-  #apply.applied { background: transparent; border-color: var(--line); color: var(--muted); }
-  #apply.pending { animation: pending-pulse 1.4s ease-in-out infinite; background: var(--pending); border-color: var(--pending); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.25); color: #fff; }
-  #apply.pending:hover, #apply.pending:focus { background: #9a3412; border-color: #9a3412; outline: 0; }
-  @keyframes pending-pulse {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.3); }
-    50% { box-shadow: 0 0 0 9px rgba(194, 65, 12, 0.08); }
-  }
-  @media (prefers-reduced-motion: reduce) { #apply.pending { animation: none; } }
-  .status { color: var(--muted); flex: 1; font: 700 0.86rem/1.4 var(--font-sans); min-width: 200px; }
-  .status.applied { color: var(--accent); }
-  .status.pending { color: var(--pending); }
-  .status.problem { color: var(--alert); }
-
-  @media (max-width: 760px) {
-    main { padding: 20px 12px 16px; }
-    h1 { font-size: 1.8rem; }
-    .people { grid-template-columns: 112px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px 6px; }
-    .people .who.depth1 { padding-left: 12px; }
-    .people .who.depth2 { padding-left: 24px; }
-    .people input[type=text] { font-size: 0.92rem; padding: 6px; }
-  }
-  @media (max-width: 520px) {
-    .people { grid-template-columns: 1fr 1fr; }
-    .people .colhead { display: none; }
-    .people .who { grid-column: 1 / -1; margin-top: 6px; }
-    .people input[id$="-name"] { grid-column: 1 / -1; }
-  }
-  .section-help { color: var(--muted); font: italic 0.98rem/1.45 var(--font-serif); margin: 0 0 8px; }
-  .purposes { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 8px 0 4px; }
+  .purposes { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 10px 0 4px; border-radius: 6px; }
   .purpose { align-items: flex-start; background: #fffef9; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; display: flex; gap: 10px; padding: 10px 12px; }
   .purpose:hover { border-color: var(--accent); }
   .purpose:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .purpose input { accent-color: var(--accent); flex: none; margin: 4px 0 0; }
   .purpose b { display: block; font-size: 1rem; }
   .purpose small { color: var(--muted); display: block; font: 0.84rem/1.4 var(--font-sans); margin-top: 2px; }
-  input.short { max-width: 8em; }
-  textarea { background: #fffef9; border: 1px solid #aab4ad; border-radius: 3px; color: var(--ink); font: inherit; min-height: 70px; padding: 6px 8px; resize: vertical; width: 100%; }
-  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15, 107, 99, 0.18); outline: 0; }
-  .summary { flex-basis: 100%; font: italic 1.02rem/1.5 var(--font-serif); margin: 0; }
+
+  .people { align-items: center; display: grid; gap: 6px 8px; grid-template-columns: 150px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); margin: 8px 0 4px; }
+  .colhead { color: var(--muted); font: 700 0.8rem var(--font-sans); }
+  .who { font: 0.9rem var(--font-sans); white-space: nowrap; }
+  .who.depth0 { font-weight: 700; }
+  .who.depth1 { padding-left: 20px; }
+  .who.depth2 { color: var(--muted); padding-left: 40px; }
+
+  .names-head, .row { align-items: center; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 32px; }
+  .names-head { margin-top: 8px; }
+  .row { margin: 6px 0; }
+  .remove { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; min-height: 38px; padding: 0; }
+  .remove:hover, .remove:focus { color: var(--alert); outline: 0; }
+
+  button { border-radius: 3px; cursor: pointer; font: 700 0.86rem var(--font-sans); min-height: 40px; padding: 8px 18px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; } border: 1px solid var(--accent); color: var(--accent); margin-top: 6px; }
+  .secondary:hover, .secondary:focus { background: var(--accent-soft); outline: 0; }
+
+  .account { align-items: flex-start; background: #fffef9; border: 1px solid var(--line); border-radius: 6px; display: flex; gap: 12px; list-style: none; margin: 10px 0 0; padding: 12px 14px; }
+  .account label { cursor: pointer; font: 1rem/1.45 var(--font-sans); }
+  .account small { color: var(--muted); display: block; font: 0.86rem/1.45 var(--font-sans); }
+  .account a { color: var(--accent); }
+  details { margin-top: 14px; }
+  summary { color: var(--accent); cursor: pointer; font: 700 0.9rem var(--font-sans); }
+  .sites { font: 0.88rem/1.45 var(--font-sans); list-style: none; margin: 4px 0 8px; padding: 0; }
+  .sites li { margin: 6px 0; }
+  .sites b { font-size: 0.98rem; }
+  .sites a { color: var(--accent); font-size: 0.82rem; text-decoration: none; }
+  .sites a:hover, .sites a:focus-visible { text-decoration: underline; }
+  .sites.blocked li, .sites.blocked a { color: var(--muted); }
+  details h3 { font-size: 0.98rem; margin-top: 14px; }
+
+  .actions { align-items: center; background: var(--paper); border-top: 2px solid var(--ink); bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 8px 0 0; padding: 12px 0 16px; position: sticky; }
+  .summary { flex-basis: 100%; font: italic 1.02rem/1.5 var(--font-sans); margin: 0; }
+  #apply { background: var(--accent); border: 1px solid var(--accent); color: #fff; min-width: 150px; }
+  #apply.applied { background: transparent; border-color: var(--line); color: var(--muted); }
+  #apply.pending { animation: pending-pulse 1.4s ease-in-out infinite; background: var(--pending); border-color: var(--pending); color: #fff; }
+  #apply.pending:hover, #apply.pending:focus { background: #9a3412; border-color: #9a3412; outline: 0; }
+  @keyframes pending-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.3); }
+    50% { box-shadow: 0 0 0 9px rgba(194, 65, 12, 0.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { #apply.pending { animation: none; } }
+  .status { color: var(--muted); flex: 1; font: 700 0.88rem/1.4 var(--font-sans); min-width: 180px; }
+  .status.pending { color: var(--pending); }
+  .status.problem { color: var(--alert); }
+  .done { background: var(--accent-soft); border-left: 4px solid var(--accent); flex: 1; font: 0.98rem/1.45 var(--font-sans); min-width: 220px; padding: 8px 12px; }
+  .done strong { color: var(--accent); }
+  kbd { background: #fffef9; border: 1px solid var(--line); border-radius: 3px; font: 700 0.9rem var(--font-sans); padding: 0 5px; }
+
+  @media (max-width: 760px) {
+    main { padding: 20px 12px 16px; }
+    h1 { font-size: 1.8rem; }
+    section { padding: 12px 12px 14px; }
+    .people { grid-template-columns: 100px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px 6px; }
+    .who.depth1 { padding-left: 10px; }
+    .who.depth2 { padding-left: 20px; }
+    .people input { font-size: 0.92rem; padding: 6px; }
+  }
+  @media (max-width: 520px) {
+    .people { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .people > span:first-child { display: none; }
+    .who { grid-column: 1 / -1; margin-top: 6px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Welcome to Slooth</h1>
-    <p class="session">Slooth is a family sleuth for Claude. It searches historical records, weighs each one the way a professional genealogist does, and adds to your family tree only what the evidence supports, with a source cited for every fact.</p>
-    <p class="session">Describe your family-history research. Every Slooth skill works from this plan. Open it again whenever the plan changes.</p>
+    <p class="intro">Slooth is a family sleuth for Claude. It searches historical records, weighs each one the way a professional genealogist does, and adds to your family tree only what the evidence supports. Answer a few questions so it knows where to start.</p>
   </header>
 
-  <fieldset>
-    <legend>Project</legend>
-    <label class="field-label" for="project">Project name</label>
-    <input type="text" id="project" placeholder="The Ashby family of Essex County">
-  </fieldset>
+  <p class="banner" id="noMaster" hidden>Slooth cannot find your project folder. Close this page and ask Claude to run setup again.</p>
 
-  <fieldset>
-    <legend>Family tree</legend>
-    <p class="section-help">Where Slooth records what it finds.</p>
-    <label class="field-label" for="master">Master tree</label>
-    <p class="field-help">Slooth keeps your family tree in this GEDCOM file in the project folder, and records every finding there.</p>
-    <input type="text" id="master" value="" placeholder="Set by Claude when it opens this page" readonly tabindex="-1">
-    <label class="field-label" for="website">Your family-tree website <span class="optional">(optional)</span></label>
-    <p class="field-help">If you publish this tree on a website, name it here. Slooth never cites your own site as evidence, because it shows your own conclusions, not the records behind them.</p>
-    <input type="text" id="website" placeholder="ashbyfamily.org">
-  </fieldset>
-
-  <fieldset>
-    <legend>Research targets</legend>
-    <p class="section-help">Who Slooth looks for.</p>
-
-    <h3>Start from a tree you already have <span class="optional">(optional)</span></h3>
-    <p class="field-help">A tree you exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth imports it into the master tree one time, when you first apply this plan. After that, Slooth works only in the master tree; later changes to this file are not picked up.</p>
-    <p class="readonly-note">Slooth only reads this file. It never writes to it or changes it.</p>
-    <input type="text" id="importGedcom" placeholder="C:\Genealogy\ashby.ged" aria-label="GEDCOM file to import once">
-    <p class="readonly-note" id="importedNote" style="margin-top: 8px" hidden></p>
-
-    <h3>What kind of research is this?</h3>
-    <div class="purposes" role="radiogroup" aria-label="Kind of research">
+  <section>
+    <h2><span class="step">1<span class="sr">.</span></span> Who are you researching?</h2>
+    <div class="purposes" id="purposes" role="radiogroup" aria-label="Kind of research">
       <label class="purpose"><input type="radio" name="purpose" value="ancestors"><span><b>My ancestors</b><small>Work back from one person through all their lines.</small></span></label>
-      <label class="purpose"><input type="radio" name="purpose" value="descendants"><span><b>Descendants</b><small>Work forward from an ancestor or couple to their living lines.</small></span></label>
-      <label class="purpose"><input type="radio" name="purpose" value="surnameStudy"><span><b>Surname study</b><small>Everyone who bore a surname, related or not (a one-name study).</small></span></label>
-      <label class="purpose"><input type="radio" name="purpose" value="lineage"><span><b>Lineage proof</b><small>Prove each link from a living person to one ancestor, for a lineage society.</small></span></label>
-      <label class="purpose"><input type="radio" name="purpose" value="question"><span><b>One question</b><small>A single person or problem, such as who someone's parents were.</small></span></label>
+      <label class="purpose"><input type="radio" name="purpose" value="descendants"><span><b>Descendants</b><small>Work forward from an ancestor or couple.</small></span></label>
+      <label class="purpose"><input type="radio" name="purpose" value="surnameStudy"><span><b>Surname study</b><small>Everyone who bore a surname, related or not.</small></span></label>
+      <label class="purpose"><input type="radio" name="purpose" value="lineage"><span><b>Lineage proof</b><small>Prove each link from a living person to one ancestor.</small></span></label>
+      <label class="purpose"><input type="radio" name="purpose" value="question"><span><b>One question</b><small>One person or problem, such as who someone's parents were.</small></span></label>
     </div>
 
     <div class="block" data-for="ancestors" hidden>
-      <h3>Starting point</h3>
-      <p class="field-help">The person your research starts from. Their parents and grandparents appear once you name them; fill in as many as you know. Dates may be exact or approximate, such as <i>3 May 1841</i> or <i>about 1790</i>.</p>
+      <h3>Starting person</h3>
+      <p class="help">Their parents and grandparents appear once you name them. Fill in what you know.</p>
       <div class="people" id="pedigree">
-        <span></span><span class="colhead">Name</span><span class="colhead">Born</span><span class="colhead">Died</span>
+        <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
     </div>
 
     <div class="block" data-for="descendants" hidden>
       <h3>Ancestor</h3>
-      <p class="field-help">The ancestor whose descendants Slooth traces, and their spouse if the research follows one couple. Dates may be exact or approximate.</p>
+      <p class="help">Add the spouse to follow one couple.</p>
       <div class="people" id="couple">
-        <span></span><span class="colhead">Name</span><span class="colhead">Born</span><span class="colhead">Died</span>
+        <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
     </div>
 
     <div class="block" data-for="lineage" hidden>
       <h3>Line to prove</h3>
-      <p class="field-help">The applicant (usually you) and the ancestor the lineage society requires. Slooth proves each generation between them. Dates may be exact or approximate.</p>
+      <p class="help">The applicant, usually you, every generation between, starting with the applicant's parent, and the ancestor the society requires. Slooth checks each link of this line; it does not search for a different one.</p>
       <div class="people" id="line">
-        <span></span><span class="colhead">Name</span><span class="colhead">Born</span><span class="colhead">Died</span>
+        <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
+      </div>
+      <div class="actions" id="lineActions">
+        <button type="button" class="secondary" id="addBetween">+ Add the next generation</button>
+        <button type="button" class="secondary" id="removeBetween" hidden>Remove the last one</button>
       </div>
     </div>
 
     <div class="block" data-for="question" hidden>
-      <h3>The question</h3>
-      <p class="field-help">The person the question is about, and what you want to know.</p>
+      <h3>The person</h3>
       <div class="people" id="subject">
-        <span></span><span class="colhead">Name</span><span class="colhead">Born</span><span class="colhead">Died</span>
+        <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
-      <label class="field-label" for="questionText">Question</label>
-      <textarea id="questionText" placeholder="Who were her parents?"></textarea>
+      <label class="label" for="questionText">Your question</label>
+      <textarea id="questionText" placeholder="e.g. Who were her parents?"></textarea>
     </div>
 
     <div class="block" data-for="ancestors descendants" hidden>
       <h3><label for="generations" id="generationsLabel">Generations</label> <span class="optional">(optional)</span></h3>
-      <p class="field-help" id="generationsHelp"></p>
-      <input type="text" id="generations" class="short" inputmode="numeric" placeholder="No limit">
+      <p class="help" id="generationsHelp"></p>
+      <input type="number" id="generations" class="short" min="1" max="30" step="1" placeholder="No limit">
     </div>
 
     <div class="block" data-for="ancestors descendants surnameStudy" hidden>
-      <h3><span id="surnamesTitle">Surname restriction</span> <span class="optional" id="surnamesOptional">(optional)</span></h3>
-      <p class="field-help" id="surnamesHelp"></p>
+      <h3><span id="surnamesTitle">Only these surnames</span> <span class="optional" id="surnamesOptional">(optional)</span></h3>
+      <p class="help" id="surnamesHelp"></p>
+      <div class="names-head"><span class="colhead">Surname</span><span class="colhead">Other spellings, separated by commas</span><span></span></div>
       <div id="surnames"></div>
       <button type="button" class="secondary" id="addSurname">+ Add a surname</button>
     </div>
 
     <div class="block" data-for="surnameStudy" hidden>
       <h3><label for="region">Region</label> <span class="optional">(optional)</span></h3>
-      <p class="field-help">Where the study looks for bearers of the surnames. Slooth also researches where each immigrant into the region came from. Leave it empty to research bearers anywhere.</p>
-      <input type="text" id="region" placeholder="North America">
+      <p class="help">Slooth also traces each immigrant into the region back to where they came from. Leave it empty for anywhere.</p>
+      <input type="text" id="region" placeholder="e.g. North America">
     </div>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend>Web resources</legend>
-    <p class="section-help">Where Slooth looks.</p>
+  <section>
+    <h2><span class="step">2<span class="sr">.</span></span> Start from a tree you already have <span class="optional">(optional)</span></h2>
+    <p class="help">A GEDCOM file exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth copies it into your project once, and never changes the file itself.</p>
+    <label class="label" for="importGedcom">Full path of the file</label>
+    <input type="text" id="importGedcom">
+    <p class="help" style="margin-top: 6px">Tip: in File Explorer, hold Shift, right-click the file and choose <b>Copy as path</b>, then paste it here.</p>
+    <p class="note" id="importedNote" hidden></p>
+  </section>
 
-    <h3>Requires account</h3>
-    <p class="field-help">Check if you have an account. You will have to sign in yourself. Slooth never sees passwords.</p>
-    <ul class="sites account" data-group="account">
-      <li><input type="checkbox" id="familySearch"><label for="familySearch"><b>FamilySearch</b> — Birth, marriage, death, census, immigration, military, and probate records. Membership is free. Strongly recommended.<br><a href="https://www.familysearch.org/" target="_blank" rel="noopener">familysearch.org</a></label></li>
+  <section>
+    <h2><span class="step">3<span class="sr">.</span></span> Where should Slooth look?</h2>
+    <ul class="account" data-group="account">
+      <li style="display: contents"><input type="checkbox" id="familySearch"><label for="familySearch"><b>I have a FamilySearch account</b><small>Free, and strongly recommended: birth, marriage, death, census, immigration, military and probate records. You sign in yourself; Slooth never sees your password. <a href="https://www.familysearch.org/" target="_blank" rel="noopener">Create a free account at familysearch.org</a></small></label></li>
     </ul>
 
-    <h3>Works with Slooth</h3>
-    <p class="field-help">Slooth searches these free sites without an account. Each was tested with a real search.</p>
-    <ul class="sites works" data-group="free">
-      <li><b>Chronicling America</b> (Library of Congress) — historic US newspapers, 1789–1963<br><a href="https://www.loc.gov/collections/chronicling-america/" target="_blank" rel="noopener">loc.gov/collections/chronicling-america</a></li>
-      <li><b>Internet Archive</b> — published vital records, town and family histories<br><a href="https://archive.org/" target="_blank" rel="noopener">archive.org</a></li>
-      <li><b>HathiTrust</b> — full text of published genealogies and local histories<br><a href="https://www.hathitrust.org/" target="_blank" rel="noopener">hathitrust.org</a></li>
-      <li><b>DPLA</b> (Digital Public Library of America) — collections from US libraries and archives<br><a href="https://dp.la/" target="_blank" rel="noopener">dp.la</a></li>
-      <li><b>USGenWeb</b> — volunteer county pages, transcriptions and burial lists<br><a href="https://usgenweb.org/" target="_blank" rel="noopener">usgenweb.org</a></li>
-      <li><b>WikiTree</b> — a shared family tree, used as leads only, never as evidence<br><a href="https://www.wikitree.com/" target="_blank" rel="noopener">wikitree.com</a></li>
-      <li><b>Provincial Archives of New Brunswick</b> — New Brunswick births, marriages and deaths<br><a href="https://archives.gnb.ca/en-ca/vital-statistics" target="_blank" rel="noopener">archives.gnb.ca/en-ca/vital-statistics</a></li>
-      <li><b>Massachusetts Land Records</b> — registry of deeds<br><a href="https://www.masslandrecords.com/" target="_blank" rel="noopener">masslandrecords.com</a></li>
-    </ul>
+    <details>
+      <summary>Slooth also searches 8 free sites — see the list</summary>
+      <h3>Works with Slooth</h3>
+      <ul class="sites" data-group="free">
+        <li><b>Chronicling America</b> (Library of Congress) — historic US newspapers, 1789–1963<br><a href="https://www.loc.gov/collections/chronicling-america/" target="_blank" rel="noopener">loc.gov/collections/chronicling-america</a></li>
+        <li><b>Internet Archive</b> — published vital records, town and family histories<br><a href="https://archive.org/" target="_blank" rel="noopener">archive.org</a></li>
+        <li><b>HathiTrust</b> — full text of published genealogies and local histories<br><a href="https://www.hathitrust.org/" target="_blank" rel="noopener">hathitrust.org</a></li>
+        <li><b>DPLA</b> (Digital Public Library of America) — collections from US libraries and archives<br><a href="https://dp.la/" target="_blank" rel="noopener">dp.la</a></li>
+        <li><b>USGenWeb</b> — volunteer county pages, transcriptions and burial lists<br><a href="https://usgenweb.org/" target="_blank" rel="noopener">usgenweb.org</a></li>
+        <li><b>WikiTree</b> — a shared family tree, used as leads only, never as evidence<br><a href="https://www.wikitree.com/" target="_blank" rel="noopener">wikitree.com</a></li>
+        <li><b>Provincial Archives of New Brunswick</b> — New Brunswick births, marriages and deaths<br><a href="https://archives.gnb.ca/en-ca/vital-statistics" target="_blank" rel="noopener">archives.gnb.ca/en-ca/vital-statistics</a></li>
+        <li><b>Massachusetts Land Records</b> — registry of deeds<br><a href="https://www.masslandrecords.com/" target="_blank" rel="noopener">masslandrecords.com</a></li>
+      </ul>
+      <h3>Still being tested</h3>
+      <ul class="sites" data-group="unconfirmed">
+        <li><b>National Archives Catalog</b> — military, pension, immigration and other federal records<br><a href="https://catalog.archives.gov/" target="_blank" rel="noopener">catalog.archives.gov</a></li>
+        <li><b>Library and Archives Canada</b> — Canadian censuses, 1825–1931<br><a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Search" target="_blank" rel="noopener">recherche-collection-search.bac-lac.gc.ca</a></li>
+      </ul>
+      <h3>Closed to Slooth — search these yourself</h3>
+      <ul class="sites blocked" data-group="blocked">
+        <li><b>Find a Grave</b> — memorials and gravestone photos (its index is searchable through FamilySearch)<br><a href="https://www.findagrave.com/" target="_blank" rel="noopener">findagrave.com</a></li>
+        <li><b>Fulton History</b> — New York and other local newspapers<br><a href="https://fultonhistory.com/" target="_blank" rel="noopener">fultonhistory.com</a></li>
+        <li><b>Legacy.com</b> — obituaries, 1990s to the present<br><a href="https://www.legacy.com/" target="_blank" rel="noopener">legacy.com</a></li>
+        <li><b>RootsWeb</b> — volunteer-hosted family and county sites<br><a href="https://www.rootsweb.com/" target="_blank" rel="noopener">rootsweb.com</a></li>
+        <li><b>Google Books</b> — published genealogies and local histories<br><a href="https://books.google.com/" target="_blank" rel="noopener">books.google.com</a></li>
+      </ul>
+    </details>
+  </section>
 
-    <h3>Not yet confirmed</h3>
-    <p class="field-help">Free sites Slooth is still testing.</p>
-    <ul class="sites" data-group="unconfirmed">
-      <li><b>National Archives Catalog</b> — military, pension, immigration and other federal records<br><a href="https://catalog.archives.gov/" target="_blank" rel="noopener">catalog.archives.gov</a></li>
-      <li><b>Library and Archives Canada</b> — Canadian censuses, 1825–1931<br><a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Search" target="_blank" rel="noopener">recherche-collection-search.bac-lac.gc.ca</a></li>
-    </ul>
-
-    <h3>Blocked to Slooth</h3>
-    <p class="field-help">These sites refuse automated searching, or ask AI agents to stay away. Search them yourself.</p>
-    <ul class="sites blocked" data-group="blocked">
-      <li><b>Find a Grave</b> — memorials and gravestone photos (its index is searchable through FamilySearch)<br><a href="https://www.findagrave.com/" target="_blank" rel="noopener">findagrave.com</a></li>
-      <li><b>Fulton History</b> — New York and other local newspapers<br><a href="https://fultonhistory.com/" target="_blank" rel="noopener">fultonhistory.com</a></li>
-      <li><b>Legacy.com</b> — obituaries, 1990s to the present<br><a href="https://www.legacy.com/" target="_blank" rel="noopener">legacy.com</a></li>
-      <li><b>RootsWeb</b> — volunteer-hosted family and county sites<br><a href="https://www.rootsweb.com/" target="_blank" rel="noopener">rootsweb.com</a></li>
-      <li><b>Google Books</b> — published genealogies and local histories<br><a href="https://books.google.com/" target="_blank" rel="noopener">books.google.com</a></li>
-    </ul>
-  </fieldset>
+  <section>
+    <h2><span class="step">4<span class="sr">.</span></span> About this project</h2>
+    <label class="label" for="project">Project name</label>
+    <input type="text" id="project">
+    <label class="label" for="website">Your family-tree website <span class="optional">(optional)</span></label>
+    <p class="help">If you publish this tree online, name the site. Slooth never cites it as evidence, because it shows your conclusions, not the records behind them.</p>
+    <input type="text" id="website" placeholder="e.g. ashbyfamily.org">
+    <p class="quiet" id="masterLine" hidden>Slooth keeps your tree in <code id="masterShown"></code></p>
+  </section>
 
   <div class="actions">
     <p class="summary" id="summary" aria-live="polite"></p>
     <button type="button" id="apply">Apply</button>
     <span id="status" class="status" role="status" aria-live="polite"></span>
+    <div class="done" id="done" hidden><strong>You're all set.</strong> Go back to Claude and type <kbd>done</kbd>.</div>
   </div>
 </main>
 
@@ -272,15 +277,22 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var FIELDS = ["name", "born", "died"];
+  var masterPath = "";
 
+  // Surname rows; the remove button shows only when there is more than one row.
   function addSurname(name, spellings) {
     var row = document.createElement("div");
     row.className = "row";
-    row.innerHTML = '<input type="text" class="name" placeholder="Surname" aria-label="Surname"><input type="text" class="spellings" placeholder="Other spellings, separated by commas" aria-label="Other spellings"><button type="button" class="remove" title="Remove this surname" aria-label="Remove this surname">&times;</button>';
+    row.innerHTML = '<input type="text" class="name" aria-label="Surname"><input type="text" class="spellings" aria-label="Other spellings, separated by commas"><button type="button" class="remove" title="Remove this surname" aria-label="Remove this surname">&times;</button>';
     row.querySelector(".name").value = name || "";
     row.querySelector(".spellings").value = (spellings || []).join(", ");
-    row.querySelector(".remove").onclick = function () { row.remove(); if (!$("surnames").children.length) addSurname(); refresh(); };
+    row.querySelector(".remove").onclick = function () { row.remove(); refresh(); };
     $("surnames").appendChild(row);
+  }
+
+  function showRemoveButtons() {
+    var rows = $("surnames").children;
+    [].forEach.call(rows, function (row) { row.querySelector(".remove").style.visibility = rows.length > 1 ? "visible" : "hidden"; });
   }
 
   // Person rows for each grid: [input id prefix, row label, depth, full label for messages].
@@ -297,7 +309,7 @@
     pedigree: PEDIGREE,
     couple: [["d-ancestor", "Ancestor", 0, "Ancestor"], ["d-spouse", "Spouse", 0, "Spouse"]],
     line: [["l-applicant", "Applicant", 0, "Applicant"], ["l-ancestor", "Ancestor", 0, "Ancestor"]],
-    subject: [["q-about", "About", 0, "The person the question is about"]]
+    subject: [["q-about", "About", 0, "Person the question is about"]]
   };
   var LABEL = {};
 
@@ -314,16 +326,97 @@
         input.type = "text";
         input.id = p[0] + "-" + f;
         input.setAttribute("data-row", p[0]);
-        input.setAttribute("aria-label", p[3] + " " + f);
-        input.placeholder = f === "name" ? "Full name" : (f === "born" ? "Born" : "Died");
+        input.setAttribute("aria-label", p[3] + " " + (f === "name" ? "name" : f));
         $(gridId).appendChild(input);
       });
     });
+    var rules = document.createElement("p");
+    rules.className = "help rules";
+    rules.innerHTML = PERSON_RULES;
+    var after = $(gridId).nextElementSibling;
+    (after && after.classList.contains("actions") ? after : $(gridId)).insertAdjacentElement("afterend", rules);
   }
 
+  // The people between the applicant and the ancestor, from the applicant's parent up, as rows just above the ancestor.
+  var between = 0;
+  function generationName(k) {
+    if (k === 0) return "Parent";
+    if (k === 1) return "Grandparent";
+    if (k === 2) return "Great-grandparent";
+    var n = k - 1, ends = { 1: "st", 2: "nd", 3: "rd" };
+    return n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ends[n % 10] || "th") + " great-grandparent";
+  }
+  function addBetween(person) {
+    var id = "l-line-" + between, name = generationName(between);
+    LABEL[id] = name;
+    var anchor = $("line").querySelector(".who[data-row=l-ancestor]");
+    var who = document.createElement("span");
+    who.className = "who depth1";
+    who.textContent = name;
+    who.setAttribute("data-row", id);
+    $("line").insertBefore(who, anchor);
+    FIELDS.forEach(function (f) {
+      var input = document.createElement("input");
+      input.type = "text";
+      input.id = id + "-" + f;
+      input.setAttribute("data-row", id);
+      input.setAttribute("aria-label", name + " " + (f === "name" ? "name" : f));
+      $("line").insertBefore(input, anchor);
+    });
+    between++;
+    writePerson(id, person);
+    $("removeBetween").hidden = between < 2;
+  }
+  function removeBetween() {
+    if (!between) return;
+    between--;
+    [].forEach.call($("line").querySelectorAll("[data-row=l-line-" + between + "]"), function (el) { el.remove(); });
+    delete left["l-line-" + between + "-name"]; delete left["l-line-" + between + "-born"]; delete left["l-line-" + between + "-died"];
+    $("removeBetween").hidden = between < 2;
+  }
+  // Empty rows at the top are dropped; an empty row below a filled one stays null, so problems() can name it.
+  function collectLine() {
+    var line = [];
+    for (var k = 0; k < between; k++) line.push(readPerson("l-line-" + k));
+    while (line.length && !line[line.length - 1]) line.pop();
+    return line;
+  }
+
+  var PERSON_RULES = "<span>Write a woman under her last name at birth.</span>" +
+    "<span>Dates: <i>12 Mar 1861</i> · <i>Mar 1861</i> · <i>1861</i> · <i>about 1790</i> · <i>before 1800</i> · <i>after 1800</i> · <i>between 1790 and 1795</i></span>";
+
+  // Dates follow one grammar, saved in one spelling: [about|before|after] [[D] Mon] YYYY, or between DATE and DATE.
+  var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function parseDay(text) {
+    var m = /^(?:(\d{1,2}) +)?(?:([a-z]+)\.? +)?(\d{3,4})$/.exec(text);
+    if (!m || (m[1] && !m[2])) return null;
+    var year = +m[3], month = 0, day = m[1] ? +m[1] : 0;
+    if (m[2]) {
+      month = MONTHS.indexOf(m[2].slice(0, 3)) + 1;
+      var full = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"][month - 1];
+      if (!month || (m[2].length > 3 && m[2] !== full && m[2] !== "sept")) return null;
+    }
+    if (day && (day < 1 || day > new Date(year, month, 0).getDate())) return null;
+    var name = month ? MONTHS[month - 1].charAt(0).toUpperCase() + MONTHS[month - 1].slice(1) : "";
+    return { text: (day ? day + " " : "") + (name ? name + " " : "") + year, key: year * 10000 + month * 100 + day };
+  }
+  function parseDate(text) {
+    var s = text.trim().toLowerCase().replace(/\s+/g, " ");
+    var between = /^between (.+) and (.+)$/.exec(s);
+    if (between) {
+      var from = parseDay(between[1]), to = parseDay(between[2]);
+      return from && to && from.key < to.key ? "between " + from.text + " and " + to.text : null;
+    }
+    var q = /^(about|before|after) (.+)$/.exec(s);
+    var day = parseDay(q ? q[2] : s);
+    return day ? (q ? q[1] + " " : "") + day.text : null;
+  }
+
+  // A date in the grammar is saved in its one spelling; anything else is kept as typed so problems() can name it.
   function readPerson(id) {
-    var v = function (f) { return $(id + "-" + f).value.trim() || null; };
-    var person = { name: v("name"), born: v("born"), died: v("died") };
+    var v = function (f) { return $(id + "-" + f).value.trim().replace(/\s+/g, " ") || null; };
+    var date = function (f) { var text = v(f); return text && (parseDate(text) || text); };
+    var person = { name: v("name"), born: date("born"), died: date("died") };
     return person.name || person.born || person.died ? person : null;
   }
 
@@ -344,7 +437,7 @@
     $("importGedcom").value = g ? g.path || "" : "";
     $("importGedcom").readOnly = !!imported;
     $("importedNote").hidden = !imported;
-    $("importedNote").textContent = imported ? "Imported into the master tree on " + imported.importedOn + ". Slooth does not import it again." : "";
+    $("importedNote").textContent = imported ? "Copied into your project on " + imported.importedOn + ". Slooth does not copy it again." : "";
   }
 
   function purpose() {
@@ -363,9 +456,11 @@
     }).filter(function (s) { return s.name; });
   }
 
-  // A whole number is saved as a number; anything else is kept as typed so problems() can name it.
+  // A whole number is saved as a number; anything else is kept as a string so problems() can name it.
   function collectGenerations() {
-    var raw = $("generations").value.trim();
+    var input = $("generations");
+    if (input.validity.badInput) return "invalid";
+    var raw = input.value.trim();
     if (!raw) return null;
     return /^\d+$/.test(raw) ? Number(raw) : raw;
   }
@@ -386,7 +481,7 @@
     return {
       slooth: 1,
       project: $("project").value.trim(),
-      masterGedcom: $("master").value || null,
+      masterGedcom: masterPath || null,
       website: collectWebsite(),
       researchTargets: {
         purpose: kind,
@@ -395,6 +490,7 @@
         ancestor: kind === "descendants" ? readPerson("d-ancestor") : (kind === "lineage" ? readPerson("l-ancestor") : null),
         spouse: kind === "descendants" ? readPerson("d-spouse") : null,
         applicant: kind === "lineage" ? readPerson("l-applicant") : null,
+        line: kind === "lineage" ? collectLine() : [],
         question: kind === "question" ? { about: readPerson("q-about"), text: $("questionText").value.trim() || null } : null,
         generations: uses("ancestors descendants") ? collectGenerations() : null,
         surnames: uses("ancestors descendants surnameStudy") ? collectSurnames() : [],
@@ -407,11 +503,11 @@
   // Every site on the page, in page order: its group, and whether Slooth may search it. A free site that works is always
   // available; a site that requires an account is available when the user ticks it; the rest are not.
   function collectSites() {
-    return [].map.call(document.querySelectorAll(".sites li"), function (li) {
+    return [].map.call(document.querySelectorAll("[data-group] li"), function (li) {
       var group = li.parentNode.getAttribute("data-group");
       var box = li.querySelector("input");
       return {
-        name: li.querySelector("b").textContent,
+        name: group === "account" ? li.getAttribute("data-name") : li.querySelector("b").textContent,
         url: li.querySelector("a").href,
         group: group,
         available: group === "free" || (group === "account" && box.checked)
@@ -419,35 +515,77 @@
     });
   }
 
+  // What stops Apply, each tied to the field it is about: [{ at: element id, msg }].
   function problems(s) {
     var p = [], t = s.researchTargets;
-    var named = function (person, id) { if (person && !person.name) p.push("Give a name for each person with dates (" + LABEL[id] + ")."); };
-    if (!s.project) p.push("Give the project a name.");
-    if (!s.masterGedcom) p.push("Claude has not set the master tree. Ask Claude to open setup again.");
-    if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) p.push("Give the website as its address, such as ashbyfamily.org.");
-    if (t.importGedcom && !/\.ged$/i.test(t.importGedcom.path)) p.push("The GEDCOM file to import must end in .ged.");
-    if (!t.purpose) p.push("Choose the kind of research.");
+    var add = function (at, msg) { p.push({ at: at, msg: msg }); };
+    var named = function (person, id) {
+      if (!person) return;
+      if (!person.name) add(id + "-name", "Give a name for the " + LABEL[id].toLowerCase() + ", or clear the dates.");
+      else if (person.name.indexOf(",") >= 0) add(id + "-name", "Write the name of the " + LABEL[id].toLowerCase() + " first middle last, without a comma.");
+      ["born", "died"].forEach(function (f) {
+        if (person[f] && parseDate(person[f]) !== person[f]) add(id + "-" + f, "Write the " + (f === "born" ? "birth" : "death") + " date of the " + LABEL[id].toLowerCase() + " like one of the examples below.");
+      });
+    };
+    if (!t.purpose) add("purposes", "Choose who you are researching.");
     if (t.purpose === "ancestors") {
+      if (!t.startingPoint.person) add("person-name", "Name the starting person.");
       PEDIGREE.forEach(function (x) { named(t.startingPoint[x[0]], x[0]); });
-      if (!t.startingPoint.person) p.push("Name the starting person.");
     }
     if (t.purpose === "descendants") {
+      if (!t.ancestor) add("d-ancestor-name", "Name the ancestor.");
       named(t.ancestor, "d-ancestor"); named(t.spouse, "d-spouse");
-      if (!t.ancestor) p.push("Name the ancestor.");
     }
-    if (t.purpose === "surnameStudy" && !t.surnames.length) p.push("Add at least one surname to study.");
+    if (t.purpose === "surnameStudy" && !t.surnames.length) add("surnames", "Add at least one surname to study.");
     if (t.purpose === "lineage") {
-      named(t.applicant, "l-applicant"); named(t.ancestor, "l-ancestor");
-      if (!t.applicant) p.push("Name the applicant.");
-      if (!t.ancestor) p.push("Name the ancestor to prove.");
+      if (!t.applicant) add("l-applicant-name", "Name the applicant.");
+      named(t.applicant, "l-applicant");
+      if (!t.line.length) add("l-line-0-name", "List every generation between the applicant and the ancestor, starting with the applicant's parent.");
+      t.line.forEach(function (person, k) {
+        if (!person) add("l-line-" + k + "-name", "Name the " + generationName(k).toLowerCase() + ", or remove the rows below it.");
+        named(person, "l-line-" + k);
+      });
+      if (!t.ancestor) add("l-ancestor-name", "Name the ancestor to prove.");
+      named(t.ancestor, "l-ancestor");
     }
     if (t.purpose === "question") {
       named(t.question.about, "q-about");
-      if (!t.question.about) p.push("Name the person the question is about.");
-      if (!t.question.text) p.push("Write the question.");
+      if (!t.question.about) add("q-about-name", "Name the person the question is about.");
+      if (!t.question.text) add("questionText", "Write your question.");
     }
-    if (t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) p.push("Generations must be a whole number from 1 to 30, or empty for no limit.");
-    return p.filter(function (x, i, a) { return a.indexOf(x) === i; });
+    if (t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) add("generations", "Use a whole number from 1 to 30, or leave it empty.");
+    if (t.importGedcom && !/\.ged$/i.test(t.importGedcom.path)) add("importGedcom", "The file name must end in .ged.");
+    if (!s.project) add("project", "Give the project a name.");
+    if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) add("website", "Give the site's address, such as ashbyfamily.org.");
+    return p;
+  }
+
+  // Marks each field with a problem and writes its message beneath it (above the whole grid for a person's name).
+  function showProblems(list) {
+    [].forEach.call(document.querySelectorAll(".invalid"), function (el) { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); });
+    [].forEach.call(document.querySelectorAll(".error"), function (el) { el.remove(); });
+    var notes = new Map();
+    list.forEach(function (p) {
+      var field = $(p.at);
+      field.classList.add("invalid");
+      field.setAttribute("aria-invalid", "true");
+      var anchor = field.closest(".people") || field;
+      var note = notes.get(anchor);
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "error";
+        anchor.insertAdjacentElement(anchor === field ? "afterend" : "beforebegin", note);
+        notes.set(anchor, note);
+      }
+      note.textContent = note.textContent ? note.textContent + " " + p.msg : p.msg;
+    });
+  }
+
+  function focusFirst(list) {
+    var field = $(list[0].at);
+    var target = field.matches("input, textarea") ? field : field.querySelector("input");
+    field.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (target) target.focus({ preventScroll: true });
   }
 
   // Plain-English summary of the plan, rebuilt as the user types.
@@ -466,25 +604,26 @@
 
   function summarize(s) {
     var t = s.researchTargets, kind = t.purpose, main;
-    if (!kind) return "Choose the kind of research, and a summary of your plan appears here.";
+    if (!kind) return "Choose who you are researching, and a summary of your plan appears here.";
     var surnames = t.surnames.map(function (n) { return n.name + (n.spellings.length ? " (also " + n.spellings.join(", ") + ")" : ""); });
     var names = listed(surnames);
     var gens = function (way) { return typeof t.generations === "number" ? ", " + t.generations + " generation" + (t.generations === 1 ? "" : "s") + " " + way : ""; };
     var restriction = t.surnames.length ? ", following only people born " + listed(surnames, "or") + ", and their spouses" : ", following every line";
     if (kind === "ancestors") main = "Slooth will research the ancestors of " + describe(t.startingPoint.person, "the starting person") + gens("back") + restriction;
     if (kind === "descendants") main = "Slooth will research the descendants of " + describe(t.ancestor, "the ancestor") + (t.spouse && t.spouse.name ? " and " + describe(t.spouse) : "") + gens("forward") + restriction;
-    if (kind === "surnameStudy") main = "Slooth will look for everyone who bore the " + (t.surnames.length > 1 ? "surnames " : "surname ") + (names || "you name below") + (t.region ? " in " + t.region + ", with where each immigrant came from" : "") + ", related or not, and their spouses";
-    if (kind === "lineage") main = "Slooth will prove each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") + ", for a lineage society";
+    if (kind === "surnameStudy") main = "Slooth will look for everyone who bore the " + (t.surnames.length > 1 ? "surnames " : "surname ") + (names || "you name") + (t.region ? " in " + t.region + ", with where each immigrant came from" : "") + ", related or not, and their spouses";
+    if (kind === "lineage") main = "Slooth will check each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") +
+      ", through the " + (t.line.length === 1 ? "one person" : t.line.length + " people") + " you named between them, for a lineage society";
     if (kind === "question") main = "Slooth will answer one question about " + describe(t.question.about, "one person");
     if (t.importGedcom) {
       var file = t.importGedcom.path.split(/[\\\/]/).pop();
-      main += t.importGedcom.status === "imported" ? ", building on your tree " + file + ", imported on " + t.importGedcom.importedOn : ", starting from your tree " + file;
+      main += t.importGedcom.status === "imported" ? ", building on your tree " + file : ", starting from your tree " + file;
     }
     var out = [main + "."];
     if (kind === "question" && t.question.text) out.push("The question: \u201c" + t.question.text + "\u201d");
     var account = s.webResources.filter(function (w) { return w.group === "account" && w.available; }).map(function (w) { return w.name; });
     var free = s.webResources.filter(function (w) { return w.group === "free"; }).length;
-    out.push("It searches " + free + " free sites that work with Slooth" + (account.length ? " and " + listed(account) + ", with your account." : "."));
+    out.push("It searches " + free + " free sites" + (account.length ? " and " + listed(account) + ", with your account." : "."));
     return out.join(" ");
   }
 
@@ -493,24 +632,36 @@
     var kind = purpose();
     [].forEach.call(document.querySelectorAll(".block"), function (b) { b.hidden = !uses(b.getAttribute("data-for")); });
     var study = kind === "surnameStudy";
-    $("surnamesTitle").textContent = study ? "Surnames to study" : "Surname restriction";
+    $("surnamesTitle").textContent = study ? "Surnames to study" : "Only these surnames";
     $("surnamesOptional").hidden = study;
     $("surnamesHelp").textContent = study
-      ? "Slooth looks for everyone who bore these surnames, related or not, and their spouses. Add any other spellings the records use."
-      : "Slooth researches only people born with these surnames, and their spouses. Leave it empty to follow every line. Add any other spellings the records use.";
+      ? "Add any other spellings the records use."
+      : "Follow only people born with these surnames, and their spouses. Leave it empty to follow every line.";
     $("generationsLabel").textContent = kind === "descendants" ? "Generations forward" : "Generations back";
-    $("generationsHelp").textContent = kind === "descendants"
-      ? "How many generations after the ancestor to research. Leave it empty for no limit."
-      : "How many generations before the starting person to research. Leave it empty for no limit.";
+    $("generationsHelp").textContent = "Leave it empty for no limit.";
     // Parents and grandparents appear once the starting person is named, or when they already hold values.
     var open = !!$("person-name").value.trim() || PEDIGREE.slice(1).some(function (p) { return readPerson(p[0]); });
     [].forEach.call(document.querySelectorAll("#pedigree [data-row]"), function (el) {
       if (el.getAttribute("data-row") !== "person") el.hidden = !open;
     });
+    showRemoveButtons();
   }
 
-  // The applied plan, as JSON. It counts only while the page still matches it.
+  // The applied plan, as JSON. It counts only while the page still matches it. Once Apply has failed, problems are
+  // shown live, so each one clears as the user fixes it.
   var applied = null;
+  var checking = false;
+  // Before the first failed Apply, a problem shows only for a filled field the user has left;
+  // the field being typed in shows none until the user leaves it.
+  var left = {}, typing = null;
+  function shown(list) {
+    return list.filter(function (p) {
+      if (p.at === typing) return false;
+      if (checking) return true;
+      var field = $(p.at);
+      return left[p.at] && field.matches("input, textarea") && field.value.trim();
+    });
+  }
   function current() { return JSON.stringify(collect()); }
   function isApplied() { return applied !== null && current() === applied; }
 
@@ -519,15 +670,19 @@
     $("status").textContent = text;
   }
 
-  // Applied: quiet button, teal status. Changed since Apply: orange pulsing "Apply changes".
+  // Applied: quiet button and the done panel. Changed since Apply: orange pulsing "Apply changes".
   function refresh() {
     layout();
-    $("summary").textContent = summarize(collect());
-    var button = $("apply");
-    if (isApplied()) {
+    var s = collect();
+    $("summary").textContent = summarize(s);
+    var list = shown(problems(s));
+    showProblems(list);
+    var button = $("apply"), done = isApplied();
+    $("done").hidden = !done;
+    $("status").hidden = done;
+    if (done) {
       button.className = "applied";
       button.textContent = "Applied";
-      setStatus("applied", "Plan applied. Go back to Claude and say done.");
     } else if (applied !== null) {
       button.className = "pending";
       button.textContent = "Apply changes";
@@ -537,6 +692,7 @@
       button.textContent = "Apply";
       setStatus("", "Fill in the plan, then press Apply.");
     }
+    if (!done && list.length) setStatus("problem", "Fix the " + (list.length === 1 ? "field" : list.length + " fields") + " marked in red, then press Apply.");
   }
 
   // Claude reads the applied plan in 800-character parts, because the browser's
@@ -552,8 +708,13 @@
   // masterPath is the full path of master.ged in the project folder; savedPlan is the
   // plan from project.json, or null for a new project. A saved plan counts as applied
   // until the user changes it.
-  window.sloothOpen = function (masterPath, s) {
-    $("master").value = masterPath || "";
+  window.sloothOpen = function (path, s) {
+    masterPath = path || "";
+    $("masterShown").textContent = masterPath;
+    $("masterLine").hidden = !masterPath;
+    $("noMaster").hidden = true;
+    checking = false;
+    left = {}; typing = null;
     if (!s) { showImport(null); applied = null; refresh(); return "opened"; }
     var t = s.researchTargets || {};
     $("project").value = s.project || "";
@@ -564,6 +725,8 @@
     writePerson("d-ancestor", t.purpose === "descendants" ? t.ancestor : null);
     writePerson("d-spouse", t.spouse);
     writePerson("l-applicant", t.applicant);
+    while (between) removeBetween();
+    (t.purpose === "lineage" && t.line && t.line.length ? t.line : [null]).forEach(function (person) { addBetween(person); });
     writePerson("l-ancestor", t.purpose === "lineage" ? t.ancestor : null);
     writePerson("q-about", t.question ? t.question.about : null);
     $("questionText").value = t.question ? t.question.text || "" : "";
@@ -573,8 +736,8 @@
     (t.surnames && t.surnames.length ? t.surnames : [{}]).forEach(function (n) { addSurname(n.name, n.spellings); });
     // An account site is ticked when the saved plan says it is available; the page's own list decides every other site.
     (s.webResources || []).forEach(function (w) {
-      [].forEach.call(document.querySelectorAll(".sites.account li"), function (li) {
-        if (li.querySelector("b").textContent === w.name) li.querySelector("input").checked = !!w.available;
+      [].forEach.call(document.querySelectorAll("[data-group=account] li"), function (li) {
+        if (li.getAttribute("data-name") === w.name) li.querySelector("input").checked = !!w.available;
       });
     });
     applied = current();
@@ -582,34 +745,35 @@
     return "loaded";
   };
 
-  // Show each web resource with a read-only checkbox: ticked where Slooth searches it.
-  function markSites() {
-    [].forEach.call(document.querySelectorAll(".sites li"), function (li) {
-      if (li.querySelector("input")) return;
-      var box = document.createElement("input");
-      box.type = "checkbox";
-      box.disabled = true;
-      box.checked = li.parentNode.classList.contains("works");
-      box.setAttribute("aria-label", li.querySelector("b").textContent);
-      var text = document.createElement("span");
-      while (li.firstChild) text.appendChild(li.firstChild);
-      li.appendChild(box);
-      li.appendChild(text);
-    });
-  }
-
-  document.addEventListener("input", refresh);
+  document.addEventListener("input", function (e) { typing = e.target.id || null; refresh(); });
   document.addEventListener("change", refresh);
-  $("addSurname").onclick = function () { addSurname(); refresh(); };
+  // Leaving a date that fits rewrites it in its one spelling, so the user sees how Slooth read it.
+  document.addEventListener("focusout", function (e) {
+    var field = e.target;
+    if (!field.id) return;
+    if (/-(born|died)$/.test(field.id)) {
+      var date = parseDate(field.value);
+      if (date) field.value = date;
+    }
+    left[field.id] = true;
+    typing = null;
+    refresh();
+  });
+  $("addSurname").onclick = function () { addSurname(); refresh(); $("surnames").lastChild.querySelector(".name").focus(); };
+  $("addBetween").onclick = function () { addBetween(null); refresh(); $("l-line-" + (between - 1) + "-name").focus(); };
+  $("removeBetween").onclick = function () { removeBetween(); refresh(); };
   $("apply").onclick = function () {
-    var s = collect(), p = problems(s);
-    if (p.length) { setStatus("problem", p.join(" ")); return; }
+    if (!masterPath) { $("noMaster").hidden = false; $("noMaster").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    var s = collect(), list = problems(s);
+    if (list.length) { checking = true; refresh(); focusFirst(list); return; }
+    checking = false;
     applied = JSON.stringify(s);
     refresh();
   };
 
-  markSites();
+  document.querySelector("[data-group=account] li").setAttribute("data-name", "FamilySearch");
   Object.keys(GRIDS).forEach(buildGrid);
+  addBetween(null);
   addSurname();
   refresh();
 })();

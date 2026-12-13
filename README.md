@@ -5,6 +5,13 @@ method to your research: it weighs evidence the way *Evidence Explained* and
 the Genealogical Proof Standard do, and helps you decide which research gap
 is worth chasing next.
 
+## Standards
+
+Slooth applies the rules of professional genealogy, no more and no less. It
+weighs evidence by the rules Elizabeth Shown Mills sets out in her books,
+above all *Evidence Explained*, and writes prose, family documentation and
+citations in Register style and the *Chicago Manual of Style*.
+
 ## Install
 
 In a terminal:

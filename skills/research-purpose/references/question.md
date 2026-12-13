@@ -1,6 +1,13 @@
 # One question
 
-This purpose answers one research question about one person. The person and the question are in `project.json` under `researchTargets.question`.
+A research question asks one thing about one person: who their parents were, when they died, whether two records name the same man. The goal is an answer that meets the Genealogical Proof Standard, or a clear statement that the records do not yet give one. Research only what bears on the question; tell the owner about other discoveries, but do not pursue them. The work is done when the question is answered with proof, or when a reasonably exhaustive search finds no answer and the owner knows what was searched.
+
+## Settings
+
+The settings are under `researchTargets` in `project.json`.
+
+- `question.about`: the person the question is about. Establish who this person was before you answer the question, because an answer about the wrong person of the same name is worse than no answer. What the owner states about the person is evidence; grade it with the evidence-grading skill.
+- `question.text`: the question as the owner wrote it. If it can be read in more than one way, ask the owner which one they mean before you search, and write the question again in precise words, with a name, a date range and a place.
 
 ## Status: casework, not a pipeline
 

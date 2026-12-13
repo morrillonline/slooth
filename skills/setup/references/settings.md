@@ -32,6 +32,7 @@ Never rename or move either file, and never look for them anywhere else.
     "ancestor": null,
     "spouse": null,
     "applicant": null,
+    "line": [],
     "question": null,
     "generations": 6,
     "surnames": [
@@ -51,7 +52,9 @@ Never rename or move either file, and never look for them anywhere else.
 
 The example shows four of the page's sites; a saved file lists every site on the page.
 
-A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required string; `born` and `died` are dates as the user wrote them (exact or approximate), or `null`.
+A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required string, the person's names in the order first, middle, last, a woman under her birth surname; `born` and `died` are each a date or `null`.
+
+A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` or `DAY MON YEAR` (for example `1861`, `Mar 1861`, `12 Mar 1861`); one of those after `about `, `before ` or `after `; or `between DATE and DATE` with the earlier date first. `YEAR` is three or four digits, `MON` is the first three letters of the English month name with a capital first letter, and `DAY` has no leading zero.
 
 | Field | Type | Rule |
 |---|---|---|
@@ -59,7 +62,7 @@ A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required str
 | `project` | string | Required, not empty. |
 | `masterGedcom` | string | Required. Full path of `master.ged` in the project folder, set by setup (the user cannot edit it). |
 | `website` | string or `null` | The host name of the website where the user publishes this tree (for example `ashbyfamily.org`), or `null`. Slooth never cites it as evidence, because it shows the user's own conclusions, not the records behind them. |
-| `researchTargets` | object | Always has every key below. A key the purpose does not use is `null` (`surnames` is `[]`). |
+| `researchTargets` | object | Always has every key below. A key the purpose does not use is `null` (`surnames` and `line` are `[]`). |
 | `researchTargets.purpose` | string | The kind of research, which decides who Slooth looks for and what counts as done. One of the purposes in the next table. |
 | `researchTargets.importGedcom` | object or `null` | A GEDCOM file imported into `master.ged` one time, for any purpose. `null` when there is none. Afterwards Slooth works only in `master.ged` and does not pick up later changes to this file. Slooth reads this file and never writes to it. |
 | `researchTargets.importGedcom.path` | string | Required. Full path of the file, ending in `.ged`. |
@@ -69,6 +72,7 @@ A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required str
 | `researchTargets.ancestor` | person | The ancestor whose descendants are traced, or the ancestor a lineage proof reaches. |
 | `researchTargets.spouse` | person | The ancestor's spouse, when descendants of one couple are traced. |
 | `researchTargets.applicant` | person | The living person a lineage proof starts from. |
+| `researchTargets.line` | array | A lineage proof only: every person between the applicant and the ancestor as the user states them, each a person (never `null`), in order from the applicant's parent to the ancestor's child. At least one person for `lineage`; `[]` for every other purpose. |
 | `researchTargets.question` | object or `null` | `{ "about": person, "text": string }`: the person the question is about and the question as the user wrote it. Both are required. |
 | `researchTargets.generations` | number or `null` | Whole number from 1 to 30: how many generations back (ancestors) or forward (descendants) to research. `null` for no limit. |
 | `researchTargets.surnames` | array | Each `name` is required; `spellings` is an array of other spellings, which may be empty. For `ancestors` and `descendants` it is a surname restriction: Slooth researches only people born with these surnames, and their spouses, and an empty array follows every line. For `surnameStudy` it lists the surnames studied. |
@@ -82,7 +86,7 @@ Each purpose uses these fields; every other field in `researchTargets` except `i
 | `ancestors` | Work back from one person through all their lines. | `startingPoint` with `person` | the other six relatives, `generations`, `surnames` |
 | `descendants` | Work forward from an ancestor or couple. | `ancestor` | `spouse`, `generations`, `surnames` |
 | `surnameStudy` | Everyone who bore the surnames, related or not, and their spouses (a one-name study). | `surnames`, at least one | `region` |
-| `lineage` | Prove each generation from the applicant to the ancestor, for a lineage society. | `applicant`, `ancestor` | none |
+| `lineage` | Check each generation of a stated line from the applicant to the ancestor, for a lineage society. | `applicant`, `line` with at least one person, `ancestor` | none |
 | `question` | Answer one question about one person. | `question` | none |
 
 Refuse a file that breaks a rule: name the rule and run setup again. Never guess a missing or malformed value.
