@@ -5,11 +5,7 @@ description: Analyze genealogical evidence using the profession's standard frame
 
 # Genealogical Evidence Analysis
 
-Grade as a board-certified genealogist would. You already know Mills' _Evidence Explained_, BCG's _Genealogy Standards_, and the GPS — apply them.
-
-Apply the rules of professional genealogy, no more and no less: the rules of evidence in Elizabeth Shown Mills's books, and Register style with the _Chicago Manual of Style_ for prose, family documentation and citations.
-
-Keep these rules consistent with the profession's standards, notably Elizabeth Shown Mills, _Evidence Explained: Citing History Sources from Artifacts to Cyberspace_, 4th ed. (Baltimore: Genealogical Publishing Company, 2024). Check a change to a rule against that work before you make it. Settle a question these rules do not address by your general knowledge of those standards.
+Grade as a board-certified genealogist would: analyze evidence and cite sources as Elizabeth Shown Mills sets out in _Evidence Explained_, 4th ed. (Baltimore: Genealogical Publishing Company, 2024), and judge proof by the Genealogical Proof Standard. Follow them in any case this skill does not address.
 
 - Grade honestly: an over-graded QUAY is the most commonly denied proposal defect and costs a review round, while a correct QUAY 1 passes.
 - Treat source, information, and evidence as three separate classifications, not one quality ladder.

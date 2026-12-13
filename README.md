@@ -15,7 +15,7 @@ citations in Register style and the *Chicago Manual of Style*.
 ## Install
 
 Slooth needs Claude Code 2.1.286 or later (desktop app) or 2.1.287 or later
-(terminal), and [Node.js](https://nodejs.org/). Install it in your genealogy
+(terminal). Install it in your genealogy
 project folder only, not for all your projects: in a folder with no
 `project.json`, Slooth starts its setup. In a terminal, in that folder:
 

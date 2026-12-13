@@ -1,4 +1,4 @@
 {
-  "description": "Slooth's mod: at session start, tells Claude whether this project is set up and what its research purpose is.",
+  "description": "Slooth's mod: at session start, tells Claude whether this project is set up and what its research purpose is, and serves the tools the skills call.",
   "modules": ["./register.js"]
 }

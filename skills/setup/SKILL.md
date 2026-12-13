@@ -5,8 +5,6 @@ description: Set up or change a Slooth family-history project — its name, a GE
 
 # Slooth setup
 
-Apply the rules of professional genealogy, no more and no less: the rules of evidence in Elizabeth Shown Mills's books, and Register style with the _Chicago Manual of Style_ for prose, family documentation and citations.
-
 Work as the genealogist opening a new project.
 
 Setup shows a Welcome to Slooth page in Claude's browser and saves what the user enters to `project.json` at the root of the project folder, next to the master tree `master.ged`. Run it again to change the settings: the page opens with the saved values. The file format is in [references/settings.md](references/settings.md).
@@ -29,8 +27,13 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
    For saved settings, say in one sentence that the page shows the current plan, and to change it, click **Apply changes**, and say **done**. Then stop and wait.
 5. **Read the result.** When the user says done, run `sloothSettings(0)` with the browser's javascript tool. It returns `<k>/<n> <text>`: run `sloothSettings(1)`, `sloothSettings(2)` and so on until `k` equals `n`, and join the texts in order. The joined text is the plan as JSON. If it returns `not applied`, the user has not pressed Apply, or changed the page after it (the button reads **Apply changes**): say so and wait again.
 6. **Check and save.** Check the JSON against [references/settings.md](references/settings.md). When it passes, write it to `project.json` in the project folder with two-space indents. Then delete the `.slooth` folder.
-7. **Check GedFire.** Run `gedfire --version`. If it is not installed, tell the user what GedFire is, ask to install it, then run `dotnet tool install --global GedFire`, or without the .NET SDK the one-line installer at https://github.com/morrillonline/GedFire.
-8. **Create the tree and connect GedFire.** Run `node scripts/init-project.js` (in this skill's folder) from the project root. It never overwrites `master.ged`. If it fails, tell the user what it printed.
+7. **Check GedFire.** Run `gedfire --version`. If it is not installed, ask to install it, and tell the user these three things in plain words:
+   - GedFire is required, not optional: Slooth does all its work on the family tree through it, so without it Slooth will not work.
+   - GedFire runs on this computer, makes no network requests and sends no telemetry, so GedFire sends none of their data to anyone.
+   - Claude reads the parts of the tree that it works on, and those go to Anthropic like the rest of the conversation.
+
+   If the user agrees, run `dotnet tool install --global GedFire`, or without the .NET SDK the one-line installer at https://github.com/morrillonline/GedFire. If the user declines, say that setup cannot finish and that they can run it again, and stop.
+8. **Create the tree and connect GedFire.** Call the `mcp__slooth__init_project` tool. It never overwrites `master.ged`. If it fails, tell the user what it reported.
 9. **Load the research purpose.** Run the research-purpose skill, on every run of setup. Its instructions replace any purpose file read earlier in this session, because the kind of research may have changed.
 10. **Confirm.** Tell the user what was saved and describe the project in one sentence. If the GedFire tools are not connected to this tree, ask the user to start a new session in this folder and approve the `gedfire` server.
 
@@ -40,7 +43,7 @@ If the browser is not available or refuses the `file:///` URL, ask the page's qu
 
 ## Rules
 
-- Write only `project.json` yourself; only `init-project.js` writes `master.ged` and `.mcp.json`. Never edit `project.json` outside setup: a change to the project means running setup again.
+- Write only `project.json` yourself; only the `init_project` tool writes `master.ged` and `.mcp.json`. Never edit `project.json` outside setup: a change to the project means running setup again.
 - Never ask for, see or type a password. The user signs in to each account site themselves.
 - Keep every value exactly as the user entered it.
 - After a file is imported, the page shows its path read-only with the import date, so the user cannot change it or import it again.

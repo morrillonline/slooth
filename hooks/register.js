@@ -1,27 +1,20 @@
-// Slooth's mod: runs inside Claude Code, so users install nothing (no Node). It has no Node APIs; files are reached
-// through $. At the start, resume, clear and compaction of a session (not for subagents) it tells Claude whether the
-// project is set up and what its research purpose is. It writes nothing.
+// Slooth's mod: runs inside Claude Code, so users install no runtime for it (no Node). At the start, resume, clear and
+// compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
+// purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
+// GedFire alone edits a GEDCOM file. It also serves the two tools the skills call: research_purpose and init_project.
 
-// The purpose files of the research-purpose skill; its purpose.js holds the same table.
-const PURPOSE_FILES = {
-  ancestors: "ancestors.md",
-  descendants: "descendants.md",
-  surnameStudy: "surname-study.md",
-  lineage: "lineage.md",
-  question: "question.md",
-};
+import { initProject, readPurpose } from "./project.js";
+
+const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a script; make every edit through the GedFire MCP tools, because they check a change before they write it.";
 
 async function sessionContext($) {
-  const projectFile = `${await $.session.root()}/project.json`;
-  if (!(await $.fs.exists(projectFile))) {
-    return "Slooth: this project folder has no project.json, so it is not set up yet. Run the slooth:setup skill first, before other work.";
-  }
   try {
-    const project = JSON.parse((await $.fs.read(projectFile)).replace(/^﻿/, ""));
-    const purpose = project?.researchTargets?.purpose;
-    if (!Object.hasOwn(PURPOSE_FILES, purpose)) throw new Error(`researchTargets.purpose "${purpose}" is not a known purpose`);
-    return `Slooth: this project's research purpose is "${purpose}". Before genealogy research, run the slooth:research-purpose skill, which reads ${PURPOSE_FILES[purpose]}.`;
+    const { purpose, fileName } = await readPurpose($);
+    return `Slooth: this project's research purpose is "${purpose}". Before genealogy research, run the slooth:research-purpose skill, which reads ${fileName}.`;
   } catch (e) {
+    if (e.code === "NO_PROJECT") {
+      return "Slooth: this project folder has no project.json, so it is not set up yet. Run the slooth:setup skill first, before other work.";
+    }
     return `Slooth: project.json cannot be used (${e.message}). Tell the user, and run the slooth:setup skill to correct it.`;
   }
 }
@@ -29,6 +22,41 @@ async function sessionContext($) {
 export const register = (on) => {
   on("classic.SessionStart", async ($, e, next) => {
     const result = await next(e);
-    return { ...result, additionalContext: [...(result.additionalContext ?? []), await sessionContext($)] };
+    return { ...result, additionalContext: [...(result.additionalContext ?? []), await sessionContext($), `Slooth: ${GEDCOM_RULE}`] };
   }).catch(($, e, next) => next(e)); // A failure here must never stop a session from starting.
+
+  // Unlike the session-start context, this also reaches subagents.
+  on("tool.call", { tool: ["Edit", "Write"] }, async ($, e, next) =>
+    /\.ged$/i.test(e.file_path) ? { deny: GEDCOM_RULE } : next(e),
+  ).catch(($, e, next) => (next.called ? next(e) : { deny: GEDCOM_RULE }));
+
+  on("session.start", async ($, e, next) => {
+    await $.tool.register({
+      name: "research_purpose",
+      description: "Reads this Slooth project's project.json and returns its research purpose and the full path of the one purpose file to follow. Used by the slooth:research-purpose skill.",
+      isReadOnly: true,
+    });
+    await $.tool.register({
+      name: "init_project",
+      description: "Creates the master tree master.ged for a saved Slooth project, without ever overwriting it, and registers the GedFire MCP server for it in .mcp.json. Used by the slooth:setup skill after it writes project.json.",
+    });
+    return next(e);
+  });
+
+  on("tool.run", { tool: "mcp__slooth__research_purpose" }, async ($) => {
+    try {
+      const { purpose, fileName } = await readPurpose($);
+      return { result: `${purpose} ${$.plugin.root}/skills/research-purpose/references/${fileName}` };
+    } catch (e) {
+      return { deny: e.message };
+    }
+  });
+
+  on("tool.run", { tool: "mcp__slooth__init_project" }, async ($) => {
+    try {
+      return { result: (await initProject($)).join("\n") };
+    } catch (e) {
+      return { deny: e.message };
+    }
+  });
 };

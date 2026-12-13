@@ -16,9 +16,45 @@ Every other instruction in Slooth must be consistent with this rule. A rule
 of method (what counts as evidence, how to weigh it, how to write it up)
 must follow from it. A practical instruction (how to use a web site or a
 tool) cannot follow from it, but must never contradict it. An instruction
-that contradicts it is wrong: correct it or delete it. Each `SKILL.md`
-states the rule in one sentence near its top, because a user's session
-never loads this file.
+that contradicts it is wrong: correct it or delete it.
+
+Design and write every skill by this rule. A user's session never loads this
+file, so each skill states only what the rule requires of its own work, in
+its own terms. Check a change to a rule of method against *Evidence
+Explained* before you make it.
+
+## Design requirement: a self-contained install
+
+The user installs the skills package and then runs setup. Setup completes the
+installation. That's it.
+
+- **Never add a prerequisite.** Claude Code is the only one. No change may require the user to install or
+  configure anything before installing Slooth or before running setup: no
+  runtime, SDK, tool or configuration file.
+- Ask the user to install nothing by hand after setup either.
+- Anything else Slooth needs ships in the package, or setup installs and
+  configures it after the user agrees.
+
+## Design requirement: Claude Code only
+
+Slooth is built for Claude Code only. Use its features, such as mods, freely.
+Do not add code, fallbacks or instructions for other agent frameworks, such as
+VS Code Copilot.
+
+## Design requirement: GedFire is the only way to edit a GEDCOM file
+
+Slooth never edits a GEDCOM file by hand: not with a file-writing tool, a
+script or mod code. Every edit goes through the GedFire MCP tools. Creating
+the master tree during setup is not an edit: `init_project` does it with the
+`gedfire` command, because the MCP server needs a tree to start on.
+
+The mod states this rule at session start and refuses a file tool's write to
+a `.ged` file. Do not repeat the rule in a skill.
+
+## Design requirement: state each instruction once
+
+Never copy an instruction into a second file. A rule that binds every session
+belongs in the mod, which tells each session and can enforce it.
 
 ## Working in this repository
 
@@ -30,8 +66,9 @@ never loads this file.
   owner). Project specifics belong in each user's project file.
 - Each skill folder name matches the `name` in its `SKILL.md`; users see it
   as `slooth:<name>`.
-- `hooks/register.js` is Slooth's mod; it runs inside Claude Code, without Node.
-  Run `claude plugin test .` after changing it.
+- `hooks/` holds Slooth's mod; it runs inside Claude Code, without Node. Put
+  any code a skill needs there, as a tool, not in a script, so users install no
+  runtime. Run `claude plugin test .` after changing it.
 - Run `claude plugin validate --strict .` before every release, and bump
   `version` in `.claude-plugin/plugin.json` for each release.
 

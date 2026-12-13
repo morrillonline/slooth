@@ -5,8 +5,6 @@ description: Score the point value of a genealogy research gap (a missing parent
 
 # Genealogy Scoring
 
-Apply the rules of professional genealogy, no more and no less: the rules of evidence in Elizabeth Shown Mills's books, and Register style with the _Chicago Manual of Style_ for prose, family documentation and citations.
-
 A card is one gap in the tree (a missing parent, spouse or child, an inexact date or place, or an unknown name part) or a man's biography. Closing it collects its points. Name a card the moment you notice it: `{Difficulty} {Type} +{Points}`, e.g. `Rare New-Child +15` or `Uncommon Biography +8`. GedFire scores drawn cards; this skill is the same math for finds you notice mid-search.
 
 The point tables, difficulty bands, error corrections and examples are in [references/scoring-tables.md](references/scoring-tables.md). Read it when you price a card.
@@ -43,4 +41,4 @@ Each adds a difficulty bonus (+0, +5, +10, +15) from the era, the region and, fo
 ## Conditions
 
 - No points for a person outside the study's scope.
-- No points for a claim the evidence does not support.
+- No points for a claim the evidence does not support; points rank the work and never change what a record proves.
