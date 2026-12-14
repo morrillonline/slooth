@@ -17,7 +17,8 @@ Use only these; record the specific fact beside the card, never in its type.
 - **New-Spouse** — 5, or full points when a record states the person never married.
 - **New-Child** — 5 per child; each child is a card of its own.
 - **Enrich-Person** — one card per person: 1 per date or place made exact and 1 per first source on their birth, death and marriages, plus 2 per found name part.
-- **Biography** — 3 per man per changeset, for new cited biography: a fact beyond birth, death and marriage (an occupation, a residence, an immigration) or a note about his life. Offered beside another of his cards in a random draw, and always to a man named by xref; repeatable.
+- **Biography** — 3 per man per changeset, for new cited biography: a fact beyond birth, death and marriage (an occupation, a residence, an immigration) or a note about his life; repeatable.
+  - Offered beside another of his cards in a random draw, and always to a man named by xref. Price it also for a man whose record you opened, as for a census residence.
 
 Each adds a difficulty bonus (+0, +5, +10, +15) from the era, the region and, for New-* cards, how exactly the subject's birth is known.
 

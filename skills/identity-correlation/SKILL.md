@@ -7,41 +7,39 @@ description: Decides whether a historical record refers to a specific person in 
 
 Work as a professional genealogist resolving identity for a proof argument that another genealogist will check.
 
-Identity is a conclusion, never a lookup. Use the method every professional uses: survey every same-name candidate, build a timeline, use the FAN cluster (family, associates, neighbors), resolve every conflict, and write why this person and not the others.
+- Treat identity as a conclusion, never a lookup: survey every same-name candidate, build a timeline, use the FAN cluster (family, associates, neighbors), resolve every conflict, and write why this person and not the others. A name, a place and an era fit many people.
+- Leave the finding unmatched when in doubt. A wrong merge poisons the tree.
+- Reason out a case that these rules do not fit as a careful genealogist would, and write that reasoning into the finding's argument.
 
-When in doubt, leave the finding unmatched: a wrong merge poisons the tree. Records are quirky; when a case does not fit the rules below, reason it out as a careful genealogist would and write that reasoning into the finding's argument.
-
-Read when needed:
-
-- [references/identity-tools.md](references/identity-tools.md) — how to call `draft_correlation`, `match_record` and `find_person`, and how to record the call. Read it before the first call in a session.
-- [references/correlation-edit.md](references/correlation-edit.md) — the correlation edit: its entries, to-dos, argument and draft edits. Read it before you finish an edit.
+Read [references/identity-tools.md](references/identity-tools.md) before the first tool call in a session, and [references/correlation-edit.md](references/correlation-edit.md) before you finish an edit.
 
 ## Method
 
-1. **Read your earlier work first.** Earlier findings, notes and dispositions about this person or record may settle the question.
-2. **Survey the tree with the tool, not by hand.** For captured finding files, call `draft_correlation`: it runs `match_record` and drafts the bindings, anchors and exclusions. Settle each to-do. For a record not yet captured, call `match_record`; for one person, call `find_person` with every known fact as a hint.
-3. **Test the identification:**
-   1. The timeline is compatible.
-   2. An anchor from a captured, cited record supports it (below).
-   3. Every conflict is resolved or recorded.
-   4. Each rival who could be the record's person is excluded in writing, with a cited fact that the record contradicts. Test his lifespan against the record first: a man alive after a will was proved did not make it. When the survey finds no rival near the match, record that; no exclusion is owed.
-   5. When the record names its subject thinly, or the tree does not aim to hold every bearer of the name, run a short same-name search in the record's own locality and period, and record it. The tree survey cannot rank a bearer the tree never captured.
-4. **Decide** (table below), finish each entry, and apply the edit with `correlate_finding`. Settle every new person in the draft: bind them to the tree person, keep them with the relation that links them, or drop them.
+1. Read your earlier findings, notes and dispositions about this person or record.
+2. Survey the tree with the tool, never by hand: call `draft_correlation` for a captured finding file, `match_record` for a record not yet captured, and `find_person` with every known fact for one person. A hand search misses spelling drift and the rivals that the tool ranks.
+3. Settle each to-do that the draft lists.
+4. Each rival who could be the record's person is excluded in writing, with a cited fact that the record contradicts. A rival left standing may be the record's true subject.
+   - Test a rival's lifespan against the record first: a man alive after a will was proved did not make it.
+   - When the survey finds no rival near the match, record that; no exclusion is owed.
+5. Run a short same-name search in the record's locality and period, and record it, when the record names its subject thinly or the tree does not aim to hold every bearer of the name.
+6. Decide by the table below, settle every new person in the draft (bind them to the tree person, keep them with the relation that links them, or drop one whom only an A4 anchor ties to the family and keep the lead in a `work:` note), and apply the edit with `correlate_finding`.
 
 ## Anchors
 
-- **A1** a stated relationship to a matched person.
-- **A2** the household or family maps onto a known family.
-- **A3** a spouse's name matches with one party known.
-- **A4** name, place and compatible date alone — never enough by itself. GedFire refuses a match with only A4 anchors when its draft adds a link, a new person or a family fact.
-
-Write each anchor as `{class, text}`. Every anchor comes from a captured, cited record. An online tree anchors nothing; use it only to find the record.
+- Rest a match on an anchor from a captured, cited record. An anchor is the evidence that ties the record to this person rather than to a namesake.
+  - **A1** a stated relationship to a matched person.
+  - **A2** the household or family maps onto a known family.
+  - **A3** a spouse's name matches with one party known, or the record names the spouse's kin (an executor, a witness, a bondsman of her family).
+  - **A4** name, place and compatible date alone.
+- Never match on A4 anchors alone when the draft adds a link, a new person or a family fact. A4 fits every namesake, and GedFire refuses such a match.
+- Write each anchor as `{class, text}`.
+- Use an online tree only to find a record, never as an anchor.
 
 ## Decisions
 
 | case | outcome |
 | --- | --- |
-| a `single` match, the tests pass, the record supports the fact | verdict `match`; the facts stay on the tree person |
+| a `single` match, an anchor holds, every rival is excluded, the record supports the fact | verdict `match`; the facts stay on the tree person |
 | a `single` match on anchored kin, an A1–A3 anchor, a vital fact, in scope, no plausible duplicate | verdict `match`; keep the new person with the relation that links them |
 | the record contradicts a tree fact the evidence cannot settle | verdict `match`; record the conflict for review |
 | no anchor, ambiguous, or the survey is incomplete | verdict `unmatched`, and name the record that would settle it; the finding stays citable |
@@ -49,21 +47,19 @@ Write each anchor as `{class, text}`. Every anchor comes from a captured, cited 
 
 ## Reading records
 
-- Treat an age-derived date as ±5 years. A birth from a stated age stays a `CAL` year at QUAY 1; never write it as an exact date.
-- A death, marriage, census or obituary entry gives its subject's birth as secondary information: grade it QUAY 1 with its own excerpt.
-- A widow's surname in a marriage entry is her prior married name, not her maiden name.
-- Period terms mislead: "son-in-law" may mean stepson, "Jr." and "Sr." mark relative age, "brother" and "cousin" may mean in-laws.
-- A burial counts as a death; a will bounds its maker's death between its date and its proving, and an administration shows its subject dead by its date. Read `otherEvents` and `approximateDeath` before you call a death missing.
-- Do not replace a place cited to an original record with a derivative index's different place.
+- Read a widow's surname in a marriage entry as her prior married name, not her maiden name.
+- Read period terms with care: "son-in-law" may mean stepson, "Jr." and "Sr." mark relative age, and "brother" and "cousin" may mean in-laws.
+- Count a burial as a death; a will bounds its maker's death between its date and its proving, and an administration shows its subject dead by its date.
+- Read `otherEvents` and `approximateDeath` before you call a death missing.
 
 ## Conflicts
 
-- When findings about one person disagree, settle it now by the evidence (informant, closeness to the event, independence — then QUAY), per `slooth:evidence-grading`. Record a conflict only when the evidence cannot settle it. Spelling and place-form differences are not conflicts.
-- Record the choice where a reader meets it: when a cited record shows the other value, say which reading you prefer and why in the fact's `commentary`. `draft_correlation` lists each conflict with the tree and between findings; weigh also any conflict your own notes on the record describe, which the tool does not read.
-- When a finding contradicts the tree, GedFire replaces an uncited or lower-graded tree date that the finding excludes, and leaves the rest open. Settle the rest here with `replaceHeld` or `withdraw` on the fact.
-- GedFire checks plausibility (parents' ages, event order, duplicates) when the change is drafted; do not check it by hand here.
-- Record a problem in the tree that the finding reveals but cannot settle (a duplicate family, a person on the wrong mother) where your project keeps such problems, never in a note.
+- Weigh each conflict that `draft_correlation` lists, and any that your own notes on the record describe, by `slooth:evidence-grading`; spelling and place-form differences are not conflicts.
+- Settle with `replaceHeld` or `withdraw` each tree conflict that GedFire leaves open; it replaces an uncited or lower-graded tree date that the finding excludes.
+- Leave plausibility (parents' ages, event order, duplicates) to GedFire, which checks it when the change is drafted.
+- Record a tree problem that the finding reveals but cannot settle where your project keeps such problems, never in a note.
 
 ## Exclusion evidence
 
-A record fetched to exclude a same-name runner-up also documents that runner-up. If the runner-up is in the tree, correlate the record to them as its own enrichment. When identity turned on the exclusion, write the exclusion in `argument.exclusions`, never in a note.
+- Correlate a record fetched to exclude a same-name runner-up to that runner-up too, as its own enrichment, when he is in the tree.
+- Write an exclusion that the identity turned on in `argument.exclusions`, never in a note.
