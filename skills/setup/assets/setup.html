@@ -234,7 +234,7 @@
 
   <section>
     <h2><span class="step">2<span class="sr">.</span></span> Start from a tree you already have <span class="optional">(optional)</span></h2>
-    <p class="help">A GEDCOM file exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth copies it into your project once, and never changes the file itself.</p>
+    <p class="help">A GEDCOM file (.ged) or a GEDZIP archive (.gdz) with its photos, exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth copies it into your project once, and never changes the file itself.</p>
     <label class="label" for="importGedcom">Full path of the file</label>
     <input type="text" id="importGedcom">
     <p class="help" style="margin-top: 6px">Tip: in File Explorer, hold Shift, right-click the file and choose <b>Copy as path</b>, then paste it here.</p>
@@ -640,7 +640,7 @@
       if (!t.question.text) add("questionText", "Write your question.");
     }
     if (uses("ancestors descendants") && t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) add("generations", "Use a whole number from 1 to 30, or leave it empty.");
-    if (t.importGedcom && !/\.ged$/i.test(t.importGedcom.path)) add("importGedcom", "The file name must end in .ged.");
+    if (t.importGedcom && !/\.(ged|gdz|gedzip)$/i.test(t.importGedcom.path)) add("importGedcom", "The file name must end in .ged, .gdz or .gedzip.");
     if (!s.project) add("project", "Give the project a name.");
     if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) add("website", "Give the site's address, such as ashbyfamily.org.");
     var known = s.webResources.filter(function (w) { return w.group !== "added"; }).map(function (w) { return { name: w.name, host: siteHost(w.url) }; });

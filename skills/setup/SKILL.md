@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up or change a Slooth family-history project — its name, a GEDCOM file to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser saves the answers to project.json in the project folder, creates the master tree, connects the GedFire MCP server to it and loads the research purpose. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, the web sites, FamilySearch access or the tree to import.
+description: Set up or change a Slooth family-history project — its name, a GEDCOM file or GEDZIP archive to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser saves the answers to project.json in the project folder, creates the master tree, connects the GedFire MCP server to it and loads the research purpose. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, the web sites, FamilySearch access or the tree to import.
 ---
 
 # Slooth setup
@@ -33,7 +33,7 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
    - Claude reads the parts of the tree that it works on, and those go to Anthropic like the rest of the conversation.
 
    If the user agrees, run `dotnet tool install --global GedFire`, or without the .NET SDK the one-line installer at https://github.com/morrillonline/GedFire. If the user declines, say that setup cannot finish and that they can run it again, and stop.
-8. **Create the tree and connect GedFire.** Call the `mcp__slooth__init_project` tool. It never overwrites `master.ged`. If it fails, tell the user what it reported.
+8. **Create the tree and connect GedFire.** Call the `mcp__slooth__init_project` tool. It never overwrites `master.ged`. If it imported a GEDZIP, tell the user that the archive was unpacked into its own folder, so the tree's photo links will not resolve until the media is moved beside `master.ged`. If the tool fails, tell the user what it reported.
 9. **Load the research purpose.** Run the research-purpose skill, on every run of setup. Its instructions replace any purpose file read earlier in this session, because the kind of research may have changed.
 10. **Confirm.** Tell the user what was saved and describe the project in one sentence. If the GedFire tools are not connected to this tree, ask the user to start a new session in this folder and approve the `gedfire` server.
 

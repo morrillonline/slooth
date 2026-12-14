@@ -93,6 +93,27 @@ test("a pending import becomes the tree and is marked imported", async ($, on) =
   expect(imported.importedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
 
+test("a pending GEDZIP is unpacked beside the archive, then its GEDCOM becomes the tree", async ($, on) => {
+  const { files, runs } = folder(on, {
+    "/p/project.json": project({ importGedcom: { path: "/p/in/family.gdz", status: "pending", importedOn: null } }),
+    "/p/in/family.gdz": "zip",
+  });
+  const report = JSON.stringify(await init($));
+  expect(runs[1]).toEqual(["unpack", "--input", "/p/in/family.gdz", "--output-dir", "/p/in"]);
+  expect(runs[2]).toEqual(["upgrade", "--input", "/p/in/gedcom.ged", "--output", "master.ged"]);
+  expect(report).toContain("media links will not resolve");
+  expect(JSON.parse(files["/p/project.json"]).researchTargets.importGedcom.status).toBe("imported");
+});
+
+test("a GEDZIP is refused when gedcom.ged is already beside it", async ($, on) => {
+  folder(on, {
+    "/p/project.json": project({ importGedcom: { path: "/p/in/family.gdz", status: "pending", importedOn: null } }),
+    "/p/in/family.gdz": "zip",
+    "/p/in/gedcom.ged": "mine",
+  });
+  expect(JSON.stringify(await init($))).toContain("gedcom.ged already exists");
+});
+
 test("an existing tree is never overwritten, and other servers and options are kept", async ($, on) => {
   const config = { mcpServers: { other: { command: "x" }, gedfire: { command: "gedfire", args: ["mcp", "--input", "old/tree.ged", "--policy", "p.json"] } } };
   const { files, runs } = folder(on, { "/p/project.json": project({}), "/p/master.ged": "mine", "/p/.mcp.json": JSON.stringify(config) });

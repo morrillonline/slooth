@@ -11,6 +11,9 @@ const PURPOSE_FILES = {
 };
 
 const TREE = "master.ged";
+// The GEDCOM that `gedfire unpack` writes from a GEDZIP archive.
+const UNPACKED = "gedcom.ged";
+const GEDZIP = /\.(gdz|gedzip)$/i;
 const NAME_SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
 // A large GEDCOM can take longer to upgrade than $.process.run's default of 30 seconds.
 const GEDFIRE_TIMEOUT_MS = 600000;
@@ -87,10 +90,19 @@ async function createTree($, root) {
   }
   if (pending) {
     if (!(await $.fs.exists(pending.path))) throw new Error(`the file to import does not exist: ${pending.path}`);
-    await runGedfire($, ["upgrade", "--input", pending.path, "--output", TREE], root);
+    const zipped = GEDZIP.test(pending.path);
+    let source = pending.path;
+    if (zipped) {
+      // Unpacked in place, beside the archive: the project folder gets no copy of the GEDCOM file or the media.
+      const folder = pending.path.replace(/[\\/][^\\/]*$/, "");
+      source = `${folder}/${UNPACKED}`;
+      if (await $.fs.exists(source)) throw new Error(`${source} already exists: move it away, then run setup again`);
+      await runGedfire($, ["unpack", "--input", pending.path, "--output-dir", folder], root);
+    }
+    await runGedfire($, ["upgrade", "--input", source, "--output", TREE], root);
     targets.importGedcom = { path: pending.path, status: "imported", importedOn: localDate(new Date()) };
     await writeJson($, projectFile, project);
-    return `imported ${pending.path} into ${TREE}`;
+    return `imported ${pending.path} into ${TREE}` + (zipped ? `; it was unpacked beside the archive, so its media is not beside ${TREE} and the tree's media links will not resolve` : "");
   }
   const person = firstPerson(targets);
   await runGedfire($, ["create", "--output", TREE, "--name", gedcomName(person.name)], root);

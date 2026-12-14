@@ -52,17 +52,18 @@ GedFire owns schema, selectors, merged citations, source reuse, placeholder allo
 - Never write a process note: a reasoning note, a verification reminder, a closed gap, a prior or replaced value, or what the tree held, kept or did not adopt. Tell the owner about a data problem you cannot settle.
 - Write only what the citations document, with no added speech, feelings, motives or events. Keep each source's qualifier ("probably", "about"): a dropped qualifier becomes a false certainty. Use no internal IDs or workflow language.
 - Use `Unknown` for an unknown name part, never a display-only underscore. Do not expand a name beyond the record without sourced disclosure.
+- Keep photos and other media in `media/`, beside `master.ged`, as flat files with descriptive names (for example `AshbyJohn-1803-1887.jpg`). Add them only with a `createOrUpdateMedia` op from `draft_changeset`'s `media` or `mediaPath`, never by hand-editing an `OBJE` record. Mark a person's portrait with `portrait: true`.
 - Match a specific existing repeatable event when correcting it; add a separate event when the source documents another occurrence. Let the live schema specify the selector.
 
 ## Other document operations
 
-Use the CLI only for operations MCP does not expose:
+Use the CLI only for operations MCP does not expose. GedFire supports GEDZIP, the single archive that holds the tree with its media: pack one to share or back up the tree, and unpack one that arrives that way.
 
 | Need | Command |
 | --- | --- |
 | Create a conformant file | `gedfire create` |
 | Migrate legacy GEDCOM | `gedfire upgrade` |
 | Make a legacy-format copy | `gedfire downgrade` |
-| Package or unpack GEDZIP media | `gedfire pack` / `gedfire unpack` |
+| Package or unpack GEDZIP (tree plus its media) | `gedfire pack` / `gedfire unpack` |
 
 Read GedFire's own documentation for current flags. Do not hand-author a GEDCOM skeleton.
