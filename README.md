@@ -45,10 +45,11 @@ Then paste a record and ask:
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Today only the surname study runs as a full research campaign; the other kinds say what they need and offer casework. |
 | `slooth:evidence-grading` | Classifies a source (original, image copy, derivative, authored), its information (primary, secondary, undetermined) and the evidence (direct, indirect, negative); maps the result to GEDCOM `QUAY`; resolves conflicting records. |
 | `slooth:identity-correlation` | Decides whether a record is about a person in your tree, as a professional would: surveys every same-name candidate, anchors the match on relationships, excludes each rival in writing, and records the verdict on the finding through GedFire. |
+| `slooth:proposal-review` | Reviews a proposed change to your tree as a senior genealogist peer-reviews a proof argument: checks each claim against its cited evidence, its grade and its identity call, spot-checks one citation against the live record, and approves or denies each item, naming the least work a denied item needs. |
 | `slooth:scoring` | Scores a research gap — a missing parent, spouse or child, an inexact date or place — or a cited biographical detail, so you can choose what to pursue. |
 | `slooth:gedcom-editing` | Creates, validates, converts and edits your family-tree file safely through GedFire: drafts each change as a changeset from cited findings, validates it, shows it to you, and applies only what you approve. Never edits the file by hand. |
 
-More skills — record searching and proof arguments — will follow.
+More skills — record searching and writing proof arguments — will follow.
 
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 

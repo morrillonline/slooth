@@ -10,12 +10,12 @@ test("a running subagent has a line until its turn ends", async ($, on) => {
   on("turn.complete", () => ({ text: "" }));
   on("ui.render", ($, e) => h($.ui.resolve(e).Text, {}, "engine"));
 
-  await $.agent.spawn({ prompt: "p", description: "Harvest Samuel Morrill", subagentType: "harvester" });
+  await $.agent.spawn({ prompt: "p", description: "Research Samuel Morrill", subagentType: "researcher" });
   await $.tool.call({ tool: "Bash", command: "node write-finding.js --spec s.json", description: "Save the census finding", agentId: "a1" });
   await clock.advance(120_000);
 
   const ui = await $.ui.mount({ ...BAND, surface: "desktop" });
-  expect((await ui.find({ type: "Text" }))?.text).toBe("Harvest Samuel Morrill · 2m · 1 finding · Save the census finding (2m ago)");
+  expect((await ui.find({ type: "Text" }))?.text).toBe("Research Samuel Morrill · 2m · 1 finding · Save the census finding (2m ago)");
   await ui.unmount();
 
   await $.turn.complete({ agentId: "a1", answer: "", durationMs: 1, isAborted: false, turnId: "t", reason: "answer" });

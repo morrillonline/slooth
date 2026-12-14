@@ -55,7 +55,7 @@ GedFire defines the argument (`describe_schemas` `argument`) and judges it. `dra
 | `bind` | `{placeholder: xref}`: the new person or family is this tree record, everywhere in the draft. |
 | `rename` | `{placeholder: placeholder}`: the new person is the one another finding already declares; use that finding's placeholder. |
 | `drop` | `[placeholder]`: a person outside the study's scope, removed with their facts and relations. |
-| `people` | `{placeholder: {name, sex}}`: correct a new person's name (`Given /Surname/`) or sex. A `@NewI_…@` key the draft lacks creates that person (name and sex both required): use it for an in-scope person the record names and the harvest left undrafted, then link them with `relations`. |
+| `people` | `{placeholder: {name, sex}}`: correct a new person's name (`Given /Surname/`) or sex. A `@NewI_…@` key the draft lacks creates that person (name and sex both required): use it for an in-scope person the record names and the research left undrafted, then link them with `relations`. |
 | `relations` | Add GedFire relations: the link that keeps a new person, a child's move (`from`), or an `unlink-child` or `unlink-parent`. Give the evidence for a removal in `argument`, never in a note. |
 | `notDuplicateOf` | `{placeholder: [xref]}`: tree people you excluded as this new person. It goes on the relation that creates them. |
 | `factEdits` | `{index: {replaceHeld, withdraw, citeOnly, replacedCitations, commentary}}` on `draft.facts` by its index as read. `null` removes a field. |
