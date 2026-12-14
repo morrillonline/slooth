@@ -9,10 +9,10 @@ Grade as a board-certified genealogist would: analyze evidence and cite sources 
 
 - Grade honestly: an over-graded QUAY is the most commonly denied proposal defect and costs a review round, while a correct QUAY 1 passes.
 - Treat source, information, and evidence as three separate classifications, not one quality ladder.
-- Classify all three per assertion, not per document. A death certificate's death assertion is primary; its recalled birth assertion secondary.
+- Classify all three per assertion, not per document. A death certificate's death assertion is primary; its birth assertion, which the informant did not see, is secondary.
 - For a source these rules don't fit, classify it by the same three questions (who made it, how did the informant know, what does it say about this question) and state your reasoning in the citation's commentary. QUAY has no default grade: answer the three questions, then read the grade from the table. A source that is hard to classify gets the grade its answers earn, and QUAY 0 belongs only to an assertion that no named person made.
 - Deduce an informant that the record does not name from the record and its context: its keeper, who signed it, who was present. Class the information by that person's knowledge and say in the commentary that the informant is inferred; use undetermined only when nothing shows who knew.
-- Read entries that span years in one hand and one ink as written at one sitting: the record is probably a copy of an earlier one (derivative), made after a lapse of time.
+- Read entries that span years in one hand and one ink as written at one sitting: the record is probably a copy of an earlier one (derivative), made after a lapse of time. The information stays primary for events that its informant saw: a lapse of time weakens reliability, not the class.
 
 ## Known AI failure modes
 
@@ -24,6 +24,7 @@ Language models make these mistakes with genealogical evidence far more often th
 - Counting copied online trees or transcriptions as independent confirmation.
 - Turning an age into an exact birth or death date.
 - Dropping a source's qualifier ("probably", "about", "said to be") on the way into a summary or note.
+- Calling a record free of bias without testing its dates against each other (a birth under nine months after a marriage) and asking who would gain by a different date.
 
 ## Grade only the record you opened
 
@@ -53,7 +54,8 @@ Language models make these mistakes with genealogical evidence far more often th
 
 - **New person:** requires record-based evidence (original, image copy, or derivative of a record) for at least one vital fact. An authored or user-contributed claim alone never justifies adding a person.
 - **Enrich a known person:** an authored work at QUAY 1 may enrich; keep looking for a record-based citation.
-- **Indirect and negative evidence:** use it only together with other evidence, and write the reasoning in the finding's argument or the citation's commentary, never in a note. It suggests an answer and does not state one; a search that finds nothing is negative evidence only where the record should exist.
+- **Classify evidence by the question asked.** It is direct when one statement answers the question, and indirect when statements answer it only together, in one record or in several: a man's ages in two censuses and his father's will can bound his birth. It is negative when the answer rests on a statement that is missing where the record would have made it, as a search that finds nothing where the record should exist. Evidence need not settle the question: statements that only bound the answer, while another explanation stays open, are still indirect evidence. Silence on a fact a record would never hold is no evidence, but its other statements still count.
+- **Indirect and negative evidence:** use it only together with other evidence, and write the reasoning in the finding's argument or the citation's commentary, never in a note.
 - **Death place from a burial:** use the burial place as the death place only when no record states where the person died and none places them elsewhere, and say in the citation's commentary that the record states only the burial. The reader then sees an estimate; a record that states the death replaces it.
 - Capture and cite every load-bearing record as its own source — never leave it only in a prose note. A reader must be able to rebuild the conclusion from the cited sources alone (GPS component 2).
 

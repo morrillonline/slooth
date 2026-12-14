@@ -1,5 +1,5 @@
-// What Slooth's mod does with a project folder: reads its research purpose, and creates its master tree and registers
-// the GedFire MCP server for it. There are no Node APIs here; files and commands are reached through $.
+// What Slooth's mod does with a project folder: reads its research purpose, creates its master tree, merges a pending
+// import into it and registers the GedFire MCP server for it. There are no Node APIs here; files and commands are reached through $.
 
 // The purpose files of the research-purpose skill.
 const PURPOSE_FILES = {
@@ -11,9 +11,6 @@ const PURPOSE_FILES = {
 };
 
 const TREE = "master.ged";
-// The GEDCOM that `gedfire unpack` writes from a GEDZIP archive.
-const UNPACKED = "gedcom.ged";
-const GEDZIP = /\.(gdz|gedzip)$/i;
 const NAME_SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
 // A large GEDCOM can take longer to upgrade than $.process.run's default of 30 seconds.
 const GEDFIRE_TIMEOUT_MS = 600000;
@@ -78,35 +75,72 @@ function localDate(now) {
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
 
-// Never overwrites the tree: it is kept when it exists, otherwise made from a pending GEDCOM import, or seeded with
-// the one person the project names first.
+// The arguments of an import, kept in setup's own folder, which git ignores; and the report GedFire writes for the user.
+const IMPORT_ARGS = ".slooth/import.json";
+const IMPORT_REPORT = "import-report.json";
+
+function parseResult(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+// GedFire merges the file into the tree: it matches the people already there, adds only what the tree lacks, and writes
+// nothing when its own checks fail. It never writes beside the source file.
+async function importGedcom($, root, sourcePath) {
+  await $.fs.write(`${root}/${IMPORT_ARGS}`, JSON.stringify({ sourcePath, reportPath: IMPORT_REPORT, overwrite: true }) + "\n");
+  let run;
+  try {
+    run = await $.process.run(["gedfire", "tools", "call", "import_gedcom", "--input", TREE, "--args", IMPORT_ARGS], { cwd: root, timeoutMs: GEDFIRE_TIMEOUT_MS });
+  } catch (e) {
+    throw new Error(`the gedfire command could not run; check that GedFire is installed (${e.message})`);
+  }
+  const result = parseResult(run.stdout);
+  if (run.exitCode !== 0 || !result?.success) {
+    const why = result?.errors?.length ? result.errors.join("; ") : (run.stderr || run.stdout).trim();
+    throw new Error(`${sourcePath} was not imported, and ${TREE} is unchanged by it: ${why} (importing needs GedFire 4.2.17 or later)`);
+  }
+  return result.counts;
+}
+
+// What the user needs to hear about an import, in one line.
+function describeImport(sourcePath, counts) {
+  const parts = [`${counts.newPeople} new ${counts.newPeople === 1 ? "person" : "people"}`, `${counts.matchedPeople} already in the tree`];
+  const leftOut = counts.ambiguousPeople + counts.heldPeople;
+  if (leftOut) parts.push(`${leftOut} left out because GedFire could not tell for certain who they are`);
+  if (counts.conflictingPeople) parts.push(`${counts.conflictingPeople} with facts that differ from the tree's, which were kept`);
+  if (counts.filesMissing) parts.push(`${counts.filesMissing} media files not found`);
+  return `imported ${sourcePath} into ${TREE}: ${parts.join(", ")}; details in ${IMPORT_REPORT}`;
+}
+
+// Never overwrites the tree: it is kept when it exists, else seeded with the one person the project names first. A
+// pending GEDCOM import is then merged into it, once.
 async function createTree($, root) {
   const projectFile = `${root}/project.json`;
   const project = await readJson($, projectFile);
   const targets = project.researchTargets;
   const pending = targets.importGedcom?.status === "pending" ? targets.importGedcom : null;
-  if (await $.fs.exists(`${root}/${TREE}`)) {
-    return `kept the existing ${TREE}` + (pending ? `; ${pending.path} was NOT imported, because merging into a tree is not supported yet` : "");
+  if (pending && !(await $.fs.exists(pending.path))) throw new Error(`the file to import does not exist: ${pending.path}`);
+
+  const existed = await $.fs.exists(`${root}/${TREE}`);
+  let report = `kept the existing ${TREE}`;
+  let seed = null;
+  if (!existed) {
+    seed = firstPerson(targets);
+    await runGedfire($, ["create", "--output", TREE, "--name", gedcomName(seed.name)], root);
+    report = `created ${TREE} with ${seed.name}`;
   }
-  if (pending) {
-    if (!(await $.fs.exists(pending.path))) throw new Error(`the file to import does not exist: ${pending.path}`);
-    const zipped = GEDZIP.test(pending.path);
-    let source = pending.path;
-    if (zipped) {
-      // Unpacked in place, beside the archive: the project folder gets no copy of the GEDCOM file or the media.
-      const folder = pending.path.replace(/[\\/][^\\/]*$/, "");
-      source = `${folder}/${UNPACKED}`;
-      if (await $.fs.exists(source)) throw new Error(`${source} already exists: move it away, then run setup again`);
-      await runGedfire($, ["unpack", "--input", pending.path, "--output-dir", folder], root);
-    }
-    await runGedfire($, ["upgrade", "--input", source, "--output", TREE], root);
-    targets.importGedcom = { path: pending.path, status: "imported", importedOn: localDate(new Date()) };
-    await writeJson($, projectFile, project);
-    return `imported ${pending.path} into ${TREE}` + (zipped ? `; it was unpacked beside the archive, so its media is not beside ${TREE} and the tree's media links will not resolve` : "");
-  }
-  const person = firstPerson(targets);
-  await runGedfire($, ["create", "--output", TREE, "--name", gedcomName(person.name)], root);
-  return `created ${TREE} with ${person.name}`;
+  if (!pending) return report;
+
+  const counts = await importGedcom($, root, pending.path);
+  targets.importGedcom = { path: pending.path, status: "imported", importedOn: localDate(new Date()) };
+  await writeJson($, projectFile, project);
+  const imported = describeImport(pending.path, counts);
+  // A tree just made holds only its first person, so no match means the file does not name them as the user did.
+  const unmatched = seed && counts.matchedPeople === 0 ? `; ${seed.name} was not found in the file, so stands in the tree as a separate person` : "";
+  return `${report}; ${imported}${unmatched}`;
 }
 
 // .mcp.json gets a "gedfire" server on the tree; other servers and other GedFire options are kept.

@@ -1,8 +1,9 @@
 // Slooth's mod: runs inside Claude Code, so users install no runtime for it (no Node). At the start, resume, clear and
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
-// GedFire alone edits a GEDCOM file. It also serves the two tools the skills call: research_purpose and init_project.
+// GedFire alone edits a GEDCOM file. It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
 
+import { registerProgress } from "./progress.js";
 import { initProject, readPurpose } from "./project.js";
 
 const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a script; make every edit through the GedFire MCP tools, because they check a change before they write it.";
@@ -20,6 +21,8 @@ async function sessionContext($) {
 }
 
 export const register = (on) => {
+  registerProgress(on);
+
   on("classic.SessionStart", async ($, e, next) => {
     const result = await next(e);
     return { ...result, additionalContext: [...(result.additionalContext ?? []), await sessionContext($), `Slooth: ${GEDCOM_RULE}`] };
@@ -38,7 +41,7 @@ export const register = (on) => {
     });
     await $.tool.register({
       name: "init_project",
-      description: "Creates the master tree master.ged for a saved Slooth project, without ever overwriting it, and registers the GedFire MCP server for it in .mcp.json. Used by the slooth:setup skill after it writes project.json.",
+      description: "Creates the master tree master.ged for a saved Slooth project, without ever overwriting it, merges a pending GEDCOM or GEDZIP import into it, and registers the GedFire MCP server for it in .mcp.json. Used by the slooth:setup skill after it writes project.json.",
     });
     return next(e);
   });

@@ -208,7 +208,7 @@
 
     <div id="seedBlock" hidden>
       <h3>First person in your tree</h3>
-      <p class="help">Name one person who bore one of the surnames. Your tree starts with them.</p>
+      <p class="help">Name one person who bore one of the surnames. Your tree starts with them. With a file to start from, choose someone in it, spelled as the file spells them.</p>
       <div class="people" id="seed">
         <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
@@ -234,7 +234,7 @@
 
   <section>
     <h2><span class="step">2<span class="sr">.</span></span> Start from a tree you already have <span class="optional">(optional)</span></h2>
-    <p class="help">A GEDCOM file (.ged) or a GEDZIP archive (.gdz) with its photos, exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth copies it into your project once, and never changes the file itself.</p>
+    <p class="help">A GEDCOM file (.ged) or a GEDZIP archive (.gdz) with its photos, exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth merges it into your tree once, matching the people already there, and never changes the file itself.</p>
     <label class="label" for="importGedcom">Full path of the file</label>
     <input type="text" id="importGedcom">
     <p class="help" style="margin-top: 6px">Tip: in File Explorer, hold Shift, right-click the file and choose <b>Copy as path</b>, then paste it here.</p>
@@ -504,7 +504,7 @@
     $("importGedcom").value = g ? g.path || "" : "";
     $("importGedcom").readOnly = !!imported;
     $("importedNote").hidden = !imported;
-    $("importedNote").textContent = imported ? "Copied into your project on " + imported.importedOn + ". Slooth does not copy it again." : "";
+    $("importedNote").textContent = imported ? "Processed on " + imported.importedOn + ": it is merged into your tree and does not need to be processed again." : "";
   }
 
   function purpose() {
@@ -711,7 +711,7 @@
     if (kind === "lineage") main = "Slooth will check each generation linking " + describe(t.applicant, "the applicant") + " to " + describe(t.ancestor, "the ancestor") +
       ", through the " + (t.line.length === 1 ? "one person" : t.line.length + " people") + " you named between them, to the standard of " + (t.society ? "the " + t.society.replace(/^the /i, "") : "the society");
     if (kind === "question") main = "Slooth will answer one question about " + describe(t.question.about, "one person");
-    if (kind === "surnameStudy" && t.startingPoint.person && !t.importGedcom) main += ", starting with " + describe(t.startingPoint.person, "one person");
+    if (kind === "surnameStudy" && t.startingPoint.person && !hasTree) main += ", starting with " + describe(t.startingPoint.person, "one person");
     if (t.importGedcom) {
       var file = t.importGedcom.path.split(/[\\\/]/).pop();
       main += t.importGedcom.status === "imported" ? ", building on your tree " + file : ", starting from your tree " + file;
@@ -726,8 +726,8 @@
     return out.join(" ");
   }
 
-  // A surname study has no starting person of its own, so a new tree with nothing to import needs one.
-  function needsSeed() { return !hasTree && !$("importGedcom").value.trim(); }
+  // A surname study has no starting person of its own, so a new tree needs one; a file to import is merged into that tree.
+  function needsSeed() { return !hasTree; }
 
   // Show only what the chosen kind of research needs, with wording to match.
   function layout() {
