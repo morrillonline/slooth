@@ -5,6 +5,8 @@
 const TICK_MS = 5000;
 const ENDED = new Set(["completed", "failed", "killed"]);
 const FINDING_WRITER = /\bwrite-finding\.js\b/;
+// A finding written through GedFire (validate_finding with write), or by a project's own script.
+const wroteFinding = (e) => (e.tool === "mcp__gedfire__validate_finding" && e.write !== undefined) || FINDING_WRITER.test(e.command ?? "");
 const ACTION_CHARS = 60;
 
 const clip = (text) => (text.length > ACTION_CHARS ? `${text.slice(0, ACTION_CHARS - 1)}…` : text);
@@ -91,7 +93,7 @@ export const registerProgress = (on) => {
     agent.actedAt = now = await $.clock.now();
     redraw($);
     const result = await next(e);
-    if (!result.deny && !result.isError && FINDING_WRITER.test(e.command ?? "")) {
+    if (!result.deny && !result.isError && wroteFinding(e)) {
       agent.findings += 1;
       redraw($);
     }

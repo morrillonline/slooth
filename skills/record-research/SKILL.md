@@ -1,0 +1,70 @@
+---
+name: record-research
+description: Search genealogical record sources for one research gap — newspapers, vital records, census, probate, deeds, cemetery, military and published-genealogy archives, open or behind the owner's own logins — and capture each discovery as a structured, verbatim finding for correlation and review. Plans the search before it starts, climbs the record ladder for the place and period, works the family, and logs every search, including those that find nothing. Use when the task is to find historical records about a person or family (obituaries, vital records, marriage notices, census households, burials, wills, deeds, pension files, town or family histories), for requests like "find records about", "look for an obituary", "research this ancestor", "who were X's parents" or "find X's marriage/children", and when the owner hands over a records-site login to use on their behalf.
+---
+
+# Record Research
+
+Work as a professional genealogist in the field: find the records that answer one research gap, and capture each discovery as a finding that another researcher can check. Take no fact from memory. Every fact traces to a record you opened, because a fact with no record cannot be verified.
+
+A gap is one question the tree cannot yet answer, such as a person's parents, a spouse, the children of a couple, or an exact birth or death. Each gap is a card, priced by `slooth:scoring`. Findings go on to `slooth:identity-correlation` and review; you decide nothing about the tree.
+
+## What to read, and when
+
+Read each file at its moment, and follow it.
+
+| Moment | Read |
+|---|---|
+| Before the first search | [access-lanes.md](references/access-lanes.md); again before you call a source blocked |
+| Planning a gap | [record-selection.md](references/record-selection.md), the gap's section; [locality-analysis.md](references/locality-analysis.md) for a new place or period, and before you treat absence as evidence |
+| Choosing a source | [source-catalog.md](references/source-catalog.md), then the source's own file below |
+| Reading a record | `slooth:document-reading` |
+| A FamilySearch film or record image | [film-images.md](references/film-images.md) |
+| A FamilySearch results page, or a long page to search for names | [page-readers.md](references/page-readers.md) |
+| A record that tells how the person lived | [biography.md](references/biography.md) |
+| Writing a finding | [findings.md](references/findings.md) |
+| Before you finish a gap | [family.md](references/family.md) |
+
+Source files: [FamilySearch](references/sources/familysearch.md), [Chronicling America](references/sources/chronicling-america.md), [Internet Archive and HathiTrust](references/sources/internet-archive.md), [National Archives and DPLA](references/sources/nara-dpla.md) with the [National Archives Catalog](references/nara-catalog.md), [USGenWeb](references/sources/usgenweb.md), [registries of deeds](references/sources/registry-of-deeds.md), [state newspapers](references/sources/state-newspapers.md), [Provincial Archives of New Brunswick](references/sources/new-brunswick-archives.md), [Library and Archives Canada](references/sources/library-archives-canada.md), [Find a Grave](references/sources/find-a-grave.md), [Google Books](references/sources/google-books.md), [modern obituaries](references/sources/modern-obituaries.md), and, for leads only, [tree sites](references/sources/tree-sites.md).
+
+Read a source's file before your first call to it in each session; Slooth refuses the call until you have. Use only the sites that `project.json` lists as available, under its `webResources`.
+
+## Plan the search
+
+1. **State the question as a researcher would.** Name the person, the place, the period and the evidence already in hand: "Sarah, wife of Amos Chase of Gilmanton, born about 1812: who were her parents?"
+2. **Start from what is known.** Read the tree's record of the person and the family with `research_brief`, `get_record` and `find_person`, and read the findings your task lists. A finding already held can answer the gap with no search.
+3. **Write the plan before the first search.** List the records the gap calls for, each with the reason it should exist. A plan written after the search tends to justify what the search happened to find.
+4. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan. The plan never ends the search while there is more to learn.
+
+## Search
+
+- Climb the record ladder for the gap, in the person's place and period, before you call it a failure. A good find that does not answer the gap does not end the ladder.
+- Start from the anchors, not from a national name search: a national search buries the person among namesakes.
+- Try maiden and married surnames and the spellings the study lists.
+- Read the full record before you reject a candidate; a snippet is not a record.
+- Sweep a structured source to exhaustion, in parts below its result limit.
+- Log every search once, in one line: the source, the query, the filters and the number of hits. Write the number as `null` when the search failed or gave no count, because `0` says that it ran and found nothing.
+- Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)).
+- Move to the next source on the ladder when a source fails, and note the blocker.
+- Work the family before you finish ([family.md](references/family.md)).
+- Make one or two requests a second at most, and back off after a 429 or 5xx answer.
+
+## Finish a gap
+
+- Finish a gap when the records answer it, when no record of the kind can exist, or when every avenue in the plan is searched.
+- Say what the records show when they answer "no": a household that lists no child, or a death record that says the person never married.
+- Name the work left undone: an index entry whose image you could not open, a collection behind a paywall, an archive that needs a visit. An index entry, a catalog description and an examined document are different results, and the report says which each one is.
+- Claim a gap closed only at the evidence bar of `slooth:evidence-grading` and `slooth:identity-correlation`. Write "not closed" when you are unsure.
+
+## Capture
+
+- Write each finding as soon as you have read its record, by [findings.md](references/findings.md). A finding on disk survives a stop, and a record you hold only in context is read again on every turn.
+- Write one subject in each finding, and bind each person it names with `find_person` or `match_record`.
+- Write a finding only with the command your task names; with none, with GedFire's `validate_finding` and its `write` option. It computes the finding's id and refuses a duplicate or an invalid finding.
+- Never change a finding you wrote. A correction is a new capture, or an edit through GedFire's `correlate_finding`.
+
+## Hard stops
+
+- Use only the owner's own logins, and never sign in yourself. On a sign-in page, a captcha, a rate limit or a lockout, record the blocker and stop.
+- Take a site's refusal as final. Never bypass a paywall, defeat bot detection, solve a captcha or copy a whole site.
+- Keep every credential out of findings, logs, reports and prompts.

@@ -43,6 +43,8 @@ Then paste a record and ask:
 |---|---|
 | `slooth:setup` | Describes your project — name, a GEDCOM file or GEDZIP archive to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder. Then creates the master tree `master.ged`, installs [GedFire](https://github.com/morrillonline/GedFire) if you agree, connects its MCP server to the tree and loads your research purpose. It starts by itself in a folder that has no `project.json`; run it again whenever the project changes. |
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Today only the surname study runs as a full research campaign; the other kinds say what they need and offer casework. |
+| `slooth:record-research` | Searches record sources for one research gap — vital records, census, probate, deeds, newspapers, cemeteries, pension files and published genealogies, open or behind your own logins — as a professional plans and logs a search, and captures each discovery as a verbatim finding for correlation and review. |
+| `slooth:document-reading` | Reads a record as a careful genealogist does: from the image, not the index; the whole entry, word for word; an uncertain word marked as uncertain; a machine transcript checked against the image; a translation kept beside its original. |
 | `slooth:evidence-grading` | Classifies a source (original, image copy, derivative, authored), its information (primary, secondary, undetermined) and the evidence (direct, indirect, negative); maps the result to GEDCOM `QUAY`; resolves conflicting records. |
 | `slooth:identity-correlation` | Decides whether a record is about a person in your tree, as a professional would: surveys every same-name candidate, anchors the match on relationships, excludes each rival in writing, and records the verdict on the finding through GedFire. |
 | `slooth:family-history-writing` | Writes what your family page prints, as a Register-style compiled genealogy prints it: each person's life as cited biography notes, in date order and present-day prose, and the commentary in a fact's footnote that weighs records that disagree. |
@@ -51,7 +53,7 @@ Then paste a record and ask:
 | `slooth:scoring` | Scores a research gap — a missing parent, spouse or child, an inexact date or place — or a cited biographical detail, so you can choose what to pursue. |
 | `slooth:gedcom-editing` | Creates, validates, converts and edits your family-tree file safely through GedFire: drafts each change as a changeset from cited findings, validates it, shows it to you, and applies only what you approve. Never edits the file by hand. |
 
-More skills — record searching — will follow.
+Before a search reaches a record site, Slooth makes the agent read that site's instructions, and refuses the call until it has.
 
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 

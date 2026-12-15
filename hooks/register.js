@@ -1,9 +1,11 @@
 // Slooth's mod: runs inside Claude Code, so users install no runtime for it (no Node). At the start, resume, clear and
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
-// GedFire alone edits a GEDCOM file. It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
+// GedFire alone edits a GEDCOM file. It refuses a call to a record source until the agent has read that source's
+// record-research reference. It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
 
 import { registerProgress } from "./progress.js";
+import { registerReadFirst } from "./read-first.js";
 import { initProject, readPurpose } from "./project.js";
 
 const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a script; make every edit through the GedFire MCP tools, because they check a change before they write it.";
@@ -22,6 +24,7 @@ async function sessionContext($) {
 
 export const register = (on) => {
   registerProgress(on);
+  registerReadFirst(on);
 
   on("classic.SessionStart", async ($, e, next) => {
     const result = await next(e);

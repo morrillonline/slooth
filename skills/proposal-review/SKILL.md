@@ -32,6 +32,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 ## Spot check — one per proposal
 
 - Verify one finding against the live source itself, never the raw cache: open the URL in its `draft.source.locator` in the signed-in browser and confirm that the record exists and supports the extract. Only the live source shows that the record exists.
+- Read the record by `slooth:document-reading`, and hold the extract to it.
 - Take the finding your task names, or a random one; take another when its locator has no URL or the source is unreachable.
 - Record a bullet under Adjudication: `- **spot check** — F-… verified against <source>: extract supported.`, or `inconclusive — <why>`.
 - Deny wrong every changeset that cites a finding its source does not support, and open your report with `FABRICATION ALERT: <finding id>, <the ledger that captured it>`. A citation that its source does not support is fabrication.
