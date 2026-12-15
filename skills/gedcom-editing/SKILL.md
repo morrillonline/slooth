@@ -1,6 +1,6 @@
 ---
 name: gedcom-editing
-description: Create, validate, convert, package, or safely edit a GEDCOM file with GedFire. Use for adding or correcting people, relationships, facts, sources, citations, notes, or media; creating a GEDCOM; upgrading or downgrading its format; validating it; or packaging media. Draft changesets with GedFire, validate them, show them to the owner, then apply only approved items. Never read or hand-edit the master tree (master.ged) directly.
+description: Create, validate, convert, package, or safely edit a GEDCOM file with GedFire. Use for adding or correcting people, relationships, facts, sources, citations, notes, or media; creating a GEDCOM; upgrading or downgrading its format; validating it; or packaging media. Draft changesets with GedFire, validate them, show them to the owner, then apply only approved changesets. Never read or hand-edit the master tree (master.ged) directly.
 compatibility: Requires the GedFire CLI and its MCP server (gedfire mcp).
 ---
 
@@ -32,11 +32,11 @@ Each tool describes its own parameters; this list says only which one to pick.
 
 1. **Inspect through tools.** Find and read the relevant records, and call `describe_changeset_ops` for the running version's schema. Take op shapes from it, not from memory or an old changeset; the schema changes between versions.
 2. **Draft from findings.** Call `draft_changeset` with cited findings and an `outPath`. Supply placeholder references for new people and families, not guessed concrete xrefs. Let `draft_changeset` write every op; approval locks the drafted file, so a hand edit voids it.
-3. **Prove the exact file.** Run `validate_changeset(changesetPath, items: "all")`, with `cardsPath` when supplied, then `check_plausibility`. Validation dry-runs selected items without changing the GEDCOM. Read the errors, warnings, and points preview.
-4. **Keep the output small.** Pass a `reportPath` on draft, validate, and apply calls (GedFire 4.1.27+): the inline response is then a per-item digest and the full result lands in the report file. Set `verbose: true` only when debugging.
+3. **Prove the exact file.** Run `validate_changeset(changesetPath, items: "all")`, with `cardsPath` when supplied, then `check_plausibility`. Validation dry-runs the selected entries without changing the GEDCOM. Read the errors, warnings, and points preview.
+4. **Keep the output small.** Pass a `reportPath` on draft, validate, and apply calls (GedFire 4.1.27+): the inline response is then a per-entry digest and the full result lands in the report file. Set `verbose: true` only when debugging.
 5. **Fix inputs, not outputs.** Correct findings and draft again with `overwrite: true`. Revalidate after every replacement. Resolve errors and explicitly justify or fix every warning. If the compiler lacks a required capability, report it; do not invent a workaround.
-6. **Obtain approval.** Follow the project's review workflow. With none, show the owner each item's evidence and changes with `draft_package`, and wait for approval. A changed draft needs renewed approval.
-7. **Apply only approved, unchanged items.** Call `apply_changeset` on the approved path and selection. On failure, repair the input, draft, validate, and seek approval again before retrying. A GedFire defect blocks only the affected item: report it and carry on with the rest.
+6. **Obtain approval.** Follow the project's review workflow. With none, show the owner each changeset's evidence and changes with `draft_package`, and wait for approval. A changed draft needs renewed approval.
+7. **Apply only approved, unchanged changesets.** Call `apply_changeset` on the approved path and selection. On failure, repair the input, draft, validate, and seek approval again before retrying. A GedFire defect blocks only the affected changeset: report it and carry on with the rest.
 8. **Verify and report.** Inspect the apply result (its report file, when `reportPath` was set) and run `validate_document`. GedFire verifies before writing and skips an all-no-op write. Tell the owner what changed and which references GedFire created.
 
 GedFire owns schema, selectors, merged citations, source reuse, placeholder allocation, and change timestamps. Do not duplicate these mechanics in prose checklists or hand-written receipts.
@@ -46,11 +46,8 @@ GedFire owns schema, selectors, merged citations, source reuse, placeholder allo
 - Cite each asserted fact with the source's exact words. Grade information about **that event** per `slooth:evidence-grading`; one record may support different facts at different grades.
 - Keep the source's precision. Use an approximate date when the evidence is approximate; a derived estimate needs its own citation and grade.
 - Resolve identity before creating or merging a person, with `match_record` or `find_person`; merge duplicates with the `mergePerson` op. Keep the reasoning and exclusion evidence in the proof argument, never in a note.
-- Keep the losing citation when you correct a fact, and say why one value prevails in commentary on the citations (`references/notes-and-commentary.md`).
-- Write a note only for a person's or family's life story, cited, as a `draft_changeset` note entry (`notes` or `notesPath`) beside the findings: a finding holds no notes. Read `references/notes-and-commentary.md` first.
-- Put discussion of a fact's evidence in that fact's citation `commentary`, and only the least the reviewer needs to approve the fact.
-- Never write a process note: a reasoning note, a verification reminder, a closed gap, a prior or replaced value, or what the tree held, kept or did not adopt. Tell the owner about a data problem you cannot settle.
-- Write only what the citations document, with no added speech, feelings, motives or events. Keep each source's qualifier ("probably", "about"): a dropped qualifier becomes a false certainty. Use no internal IDs or workflow language.
+- Keep the losing citation when you correct a fact, and say why one value prevails in commentary on the citations.
+- Write each note and each citation commentary by `slooth:family-history-writing`. Give a note to `draft_changeset` as a note entry (`notes` or `notesPath`) beside the findings: a finding holds no notes.
 - Use `Unknown` for an unknown name part, never a display-only underscore. Do not expand a name beyond the record without sourced disclosure.
 - Keep photos and other media in `media/`, beside `master.ged`, as flat files with descriptive names (for example `AshbyJohn-1803-1887.jpg`). Add them only with a `createOrUpdateMedia` op from `draft_changeset`'s `media` or `mediaPath`, never by hand-editing an `OBJE` record. Mark a person's portrait with `portrait: true`.
 - Match a specific existing repeatable event when correcting it; add a separate event when the source documents another occurrence. Let the live schema specify the selector.

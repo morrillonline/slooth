@@ -13,7 +13,7 @@ Read this when you price a card by hand.
 | Biography | A person in scope, even with existing notes. The draw deals it only to a man: in a random draw only beside another of his cards; always when he is named by xref. A woman's is claimed as extra credit and pays the same. | 3 plus the bonus, once per person per changeset |
 
 - **Partial-name spouse:** a marriage record naming the spouse by one name part closes New-Spouse. The missing part is its own Enrich-Person +2.
-- **Proven negative:** New-Spouse closes for full points only when a record made at or after the death states the person single or never married (a death record's marital status, "died unmarried") and the item writes it as the fact `NMR 0`. A census entry gives only that year's status, and a failed search is not a negative.
+- **Proven negative:** New-Spouse closes for full points only when a record made at or after the death states the person single or never married (a death record's marital status, "died unmarried") and the changeset writes it as the fact `NMR 0`. A census entry gives only that year's status, and a failed search is not a negative.
 
 ## The Enrich-Person card
 
@@ -96,7 +96,7 @@ A correction is its own claim, using the four gap types. The wrong value must ha
 
 - Add the difficulty bonus; for a moved child the subject is the child.
 - A first source pays on top of any improvement to that fact. A second source, a corrected citation or a regrade pays nothing. A removal alone pays nothing.
-- For a moved child or spouse, use `mint: false` with the moved person and the new family in `linkedXrefs`. The item must state the before-value.
+- For a moved child or spouse, use `mint: false` with the moved person and the new family in `linkedXrefs`. The changeset must state the before-value.
 
 ## Interest tiebreaker
 

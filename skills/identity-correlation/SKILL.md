@@ -19,7 +19,8 @@ Read [references/identity-tools.md](references/identity-tools.md) before the fir
 2. Survey the tree with the tool, never by hand: call `draft_correlation` for a captured finding file, `match_record` for a record not yet captured, and `find_person` with every known fact for one person. A hand search misses spelling drift and the rivals that the tool ranks.
 3. Settle each to-do that the draft lists.
 4. Each rival who could be the record's person is excluded in writing, with a cited fact that the record contradicts. A rival left standing may be the record's true subject.
-   - Test a rival's lifespan against the record first: a man alive after a will was proved did not make it.
+   - Test the record against each rival's timeline first, because a record that his life makes impossible excludes him outright. A testator has died by the date his will is proved, so a rival who lived past that date did not make the will.
+   - A score margin excludes no one: exclude every candidate that scores near or above the match.
    - When the survey finds no rival near the match, record that; no exclusion is owed.
 5. Run a short same-name search in the record's locality and period, and record it, when the record names its subject thinly or the tree does not aim to hold every bearer of the name.
 6. Decide by the table below, settle every new person in the draft (bind them to the tree person, keep them with the relation that links them, or drop one whom only an A4 anchor ties to the family and keep the lead in a `work:` note), and apply the edit with `correlate_finding`.
@@ -27,8 +28,8 @@ Read [references/identity-tools.md](references/identity-tools.md) before the fir
 ## Anchors
 
 - Rest a match on an anchor from a captured, cited record. An anchor is the evidence that ties the record to this person rather than to a namesake.
-  - **A1** a stated relationship to a matched person.
-  - **A2** the household or family maps onto a known family.
+  - **A1** a stated relationship to a matched person, such as the parents a record names.
+  - **A2** the family that the record names (a household, an obituary's survivors, a will's heirs) maps onto the person's tree family as a whole.
   - **A3** a spouse's name matches with one party known, or the record names the spouse's kin (an executor, a witness, a bondsman of her family).
   - **A4** name, place and compatible date alone.
 - Never match on A4 anchors alone when the draft adds a link, a new person or a family fact. A4 fits every namesake, and GedFire refuses such a match.
@@ -44,6 +45,8 @@ Read [references/identity-tools.md](references/identity-tools.md) before the fir
 | the record contradicts a tree fact the evidence cannot settle | verdict `match`; record the conflict for review |
 | no anchor, ambiguous, or the survey is incomplete | verdict `unmatched`, and name the record that would settle it; the finding stays citable |
 | a person outside the study's scope | out of scope at once; never correlate or draft them |
+
+- Before a draft adds a parent, spouse or child, search the tree for that exact name. Reuse the person who is there, or exclude him in writing: a duplicate person splits one family's evidence in two.
 
 ## Reading records
 

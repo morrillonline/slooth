@@ -33,9 +33,11 @@ Read [references/source-types.md](references/source-types.md) before you grade a
 | derivative × secondary/undetermined; authored works | 1 |
 | user-contributed assertion (cannot be attributed to a named person) | 0 — lead only, never a fact |
 
-- Set the QUAY of each fact from the table.
+- Set the QUAY from the table for each piece of information, never for the source as a whole. One death certificate image can hold primary information about the date of death (QUAY 3) and secondary information about the names of the parents (QUAY 2).
 - Write a birth year worked out from an age as `CAL` at QUAY 1, and a date inferred from another event at QUAY 1 with the reasoning in commentary; never turn an age into an exact date.
 - Grade a birth that a record of another event states (a death, marriage, census, burial or obituary record) at QUAY 1, from an image or an index; the record's other facts keep the table's grades.
+- Never raise a grade to make a change pass. Change a grade only for a cited reason, such as an image you have now opened.
+- Let a low QUAY carry a weak source. Keep a true fact whose only support has a low grade; never delete it for its grade, and never add a note about its grade.
 
 ## What evidence may support
 
@@ -46,11 +48,13 @@ Read [references/source-types.md](references/source-types.md) before you grade a
 
 ## Weigh evidence and resolve conflicts
 
-- Weigh informant, closeness in time, independence and motive, never QUAY, precision or the number of records that copy one source. QUAY records the class of a source, not whether its fact is true.
+- Weigh informant, closeness in time, independence and motive, never QUAY, precision or the number of records that copy one source. QUAY grades how one source supports one statement, not whether the statement is true.
 - Weigh how each record was made: one kept openly by an impartial recorder, where it could be challenged and corrected (a court, a public register), outweighs a private one, and an erasure or alteration is suspect. Open scrutiny corrects errors that a private record keeps.
 - Count agreement only between different informants. Copies, indexes and records that one person could have informed are one witness repeated.
 - Reject a value that a credible record rules out, and state the conclusion that the remaining evidence supports: a range or a calculated year when no credible record gives the day. A conclusion is what the surviving evidence supports, not the most precise or the most repeated value.
 - Write the preferred value on the fact with the citations of both records, and say in the commentary what each record gives and why one is preferred, never what the tree held or how the research went.
+- Account in that commentary for each other fact that the preferred value contradicts, such as a child born elsewhere after the date of a move.
+- Present both values and their citation trails in the proof argument, so that the reviewer can decide.
 - Check that both values describe the same event; a wide gap may be two events conflated.
 - Leave a conflict open only when the evidence cannot decide it, and never average the values.
 - State each conclusion plainly, and say that it is not proved until the research is reasonably exhaustive.
