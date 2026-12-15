@@ -17,7 +17,7 @@ The earlier stages put their work in the findings: each finding holds a verbatim
 | Drafting, checking and presenting changesets | `slooth:gedcom-editing` |
 | What the reviewer checks | `slooth:proposal-review` |
 
-Build, draft and present with the commands your task names. With none, draft each changeset with `draft_changeset`, check it with `validate_changeset` and `check_plausibility`, and present the package with `draft_package`.
+Build, draft and present with the commands your task names. With none, draft the whole package in one `draft_changeset` call with an output folder and `check`, which also validates, prices and checks each changeset, and present the package with `draft_package`.
 
 ## Shape the package
 
@@ -55,7 +55,8 @@ Settle each flagged conflict or caution in its finding before you draft. Send wo
 
 ## Fix a denied changeset
 
-- Fix only the work that the denial names, in the findings or the notes, and draft that changeset again. Every changed changeset returns to review.
+- Fix only the work that the denial names, in the findings or the notes, and draft again. Every changed changeset returns to review.
+- Correct a finding with `correlate_finding` and a `reason`, or with the command your task names, never by hand.
 - For a denial marked "no re-review", make exactly the correction it names and change nothing else.
 
 ## Boundaries
