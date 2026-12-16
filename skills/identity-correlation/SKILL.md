@@ -35,6 +35,7 @@ Read [references/identity-tools.md](references/identity-tools.md) before the fir
 - Never match on A4 anchors alone when the draft adds a link, a new person or a family fact. A4 fits every namesake, and GedFire refuses such a match.
 - Write each anchor as `{class, text}`.
 - Use an online tree only to find a record, never as an anchor.
+- Never count a record tied to the person only through another record as support for that record: the two are one anchor, not two, and the argument would be circular.
 
 ## Decisions
 
@@ -51,7 +52,7 @@ Read [references/identity-tools.md](references/identity-tools.md) before the fir
 ## Reading records
 
 - Read a widow's surname in a marriage entry as her prior married name, not her maiden name.
-- Read period terms with care: "son-in-law" may mean stepson, "Jr." and "Sr." mark relative age, and "brother" and "cousin" may mean in-laws.
+- Read period terms with care: "daughter" may mean stepdaughter or daughter-in-law, "son-in-law" may mean stepson, "Jr." and "Sr." mark relative age, and "brother" and "cousin" may mean in-laws.
 - Count a burial as a death; a will bounds its maker's death between its date and its proving, and an administration shows its subject dead by its date.
 - Read `otherEvents` and `approximateDeath` before you call a death missing.
 

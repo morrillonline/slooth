@@ -19,9 +19,10 @@ Read [references/source-types.md](references/source-types.md) before you grade a
   - Direct evidence can give an imprecise date or place: a court record that a person was "under the age of 14" is direct evidence of an imprecise birth date.
   - Indirect: no statement answers it, but statements taken together narrow it; state the earliest and the latest date they allow, as a family moved between its last child born in the old place and its first born in the new.
   - Negative: the answer rests on a statement missing where the record would have made it.
+  - Limit negative evidence to the record's own place and years, and to people it would hold: a register with no entry for a whole family may show only that the family did not use it.
 - Classify an unfamiliar source by three questions: who made it, how its informant knew, and what it says about the question.
 - Deduce an unnamed informant from the record's keeper, its signer or the people present, and say in the commentary that the informant is inferred; use undetermined only when nothing shows who knew.
-- Treat entries that span years in one hand and one ink as a later copy (derivative); the information stays primary for events its informant saw.
+- Treat entries that span years in one hand and one ink as a later copy (derivative), as is a will copied into a probate record book; the information stays primary for events its informant saw.
 - Look for indirect evidence when a record is silent on the question: a fact it would never hold is not negative evidence, but its other statements may still bound the answer.
 
 ## QUAY
