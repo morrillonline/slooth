@@ -1,0 +1,24 @@
+# The budget
+
+Read this when you set the case's budget, and when you decide whether to stop an avenue.
+
+## The size
+
+- Count one step for each network round-trip: a page, a search or a fetch. A browser batch costs one step for each page that it opens.
+- Give each of the subject's cards 5 steps for each of its points. Raise the cards' total to 10, or cut it to 60, in proportion.
+- Give the family 6 steps for each relative with an open card in scope, when the research purpose lets the case follow the family. Cap the case at 100 steps.
+- Charge a search to the card that it was made for, and a search for a relative to the family's steps. Record each in the plan, because a fresh researcher continues from the steps left.
+- Treat work that needs more than one budget as two cases: answer what this case can answer, and name the next case in the report's recommendations.
+
+## When to stop an avenue
+
+- Work a card to half its budget, then stop if it has no finding: write each search as a dead end, and give the card the status `searched, nothing found`.
+- Stop sooner when no record can exist (`no avenue left: <why>`), or when the records answer the question with a no.
+- Never spend more than half of a card's budget on one record that you still cannot read: record what it needs as a lead, and go to the next record or to the family.
+- Charge a search made only for a biography that the goal does not ask for to the family's steps.
+- Try a new angle, not a stop, when two relatives in a row give nothing.
+
+## A long session
+
+- Hand a long search to a fresh researcher, because each turn reads the whole context again and a long session costs more for each step.
+- Slooth refuses a searching agent's further search after 35 searches, or once its context reaches 150k tokens. The agent then reports a hand-over, and you dispatch a fresh one ([agents.md](agents.md)).

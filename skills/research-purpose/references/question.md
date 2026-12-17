@@ -19,4 +19,4 @@ The settings are under `researchTargets` in `project.json`.
 One question is casework, and it needs no wave.
 
 1. Do not start a wave.
-2. Use `genealogy-casework` with the question as the owner's goal.
+2. Use `slooth:casework` with the question as the owner's goal.

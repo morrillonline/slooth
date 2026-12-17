@@ -34,7 +34,7 @@ Read the work's own files: the findings in the folders of the subject and the re
 | The sources searched | Each finding's `search`: a dead end's found nothing, and any other finding's found its record |
 | The records found | Each finding in those folders: its `source` (name, locator, classes), `extract`, facts, identity argument and `meta.notes` |
 | What was proved | Each proposal's `## Adjudication` (approve, or deny with its reason), its changesets, whether each was applied, and the subject's new biography notes |
-| What stays open | Each lead in a finding's `meta.notes`, each `work:` note, and each denial's reason |
+| What stays open | Each lead in a finding's `meta.notes`, each `work:` note in a finding or the case plan's open work, and each denial's reason |
 
 ## Write the report
 

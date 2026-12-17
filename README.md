@@ -43,6 +43,7 @@ Then paste a record and ask:
 |---|---|
 | `slooth:setup` | Describes your project — name, a GEDCOM file or GEDZIP archive to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder. Then creates the master tree `master.ged`, installs [GedFire](https://github.com/morrillonline/GedFire) if you agree, connects its MCP server to the tree and loads your research purpose. It starts by itself in a folder that has no `project.json`; run it again whenever the project changes. |
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Today only the surname study runs as a full research campaign; the other kinds say what they need and offer casework. |
+| `slooth:casework` | Works one research question or case from start to finish, as a research genealogist would: sets the goal and prices the gaps, plans the records, searches them, correlates and grades what is found, writes the proof, has it reviewed independently, gives you the answer, saves the change only when you say so, and writes the research report. |
 | `slooth:record-research` | Searches record sources for one research gap — vital records, census, probate, deeds, newspapers, cemeteries, pension files and published genealogies, open or behind your own logins — as a professional plans and logs a search, and captures each discovery as a verbatim finding for correlation and review. |
 | `slooth:document-reading` | Reads a record as a careful genealogist does: from the image, not the index; the whole entry, word for word; an uncertain word marked as uncertain; a machine transcript checked against the image; a translation kept beside its original. |
 | `slooth:evidence-grading` | Classifies a source (original, image copy, derivative, authored), its information (primary, secondary, undetermined) and the evidence (direct, indirect, negative); maps the result to GEDCOM `QUAY`; resolves conflicting records. |
@@ -50,9 +51,20 @@ Then paste a record and ask:
 | `slooth:family-history-writing` | Writes what your family page prints, as a Register-style compiled genealogy prints it: each person's life as cited biography notes, in date order and present-day prose, and the commentary in a fact's footnote that weighs records that disagree. |
 | `slooth:proposal-authoring` | Packages correlated findings into a proposal for review: one changeset per person, each carrying its evidence, why this person and not another, and its difficulty, so a reviewer can rule without new research. |
 | `slooth:proposal-review` | Reviews a proposed change to your tree as a senior genealogist peer-reviews a proof argument: checks each claim against its cited evidence, its grade and its identity call, spot-checks one citation against the live record, and approves or denies each changeset, naming the least work a denied changeset needs. |
-| `slooth:research-report` | Writes your research report in the profession's form (BCG *Genealogy Standards*, Standard 74): the question, the earlier research, each source searched and what it showed, every search that found nothing, the conclusions at the strength the evidence supports, and the next records to search, with up to six figures of the key records. |
+| `slooth:research-report` | Writes your research report in the profession's form (BCG *Genealogy Standards*, Standard 74): the question, the earlier research, each source searched and what it showed, every search that found nothing, the conclusions at the strength the evidence supports, and the next records to search, with a figure of each original record found for the subject. |
 | `slooth:scoring` | Scores a research gap — a missing parent, spouse or child, an inexact date or place — or a cited biographical detail, so you can choose what to pursue. |
 | `slooth:gedcom-editing` | Creates, validates, converts and edits your family-tree file safely through GedFire: drafts each change as a changeset from cited findings, validates it, shows it to you, and applies only what you approve. Never edits the file by hand. |
+
+## Agents
+
+A case of research hands each large step to a subagent, so its pages and images stay out of the main conversation. Each takes its task as its prompt.
+
+| Agent | What it does |
+| --- | --- |
+| `slooth:researcher` | Searches record sources for one task, and writes each record found as a finding and each search that found nothing as a dead end. |
+| `slooth:correlator` | Correlates one family's findings and records an identity verdict for each. |
+| `slooth:author` | Writes one proposal package: proof arguments, biography and changesets drafted through GedFire. |
+| `slooth:adjudicator` | Reviews a proposal package independently, on a stronger model, before it can change the tree. |
 
 Before a search reaches a record site, Slooth makes the agent read that site's instructions, and refuses the call until it has.
 

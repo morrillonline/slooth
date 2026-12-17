@@ -36,4 +36,4 @@ The societies share these provisions. Meet them even before you read the standar
 The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
 
 1. Stop and tell the owner that the pipeline runs only a surname study today.
-2. Offer `genealogy-casework` for one generation of the line at a time.
+2. Offer `slooth:casework` for one generation of the line at a time.

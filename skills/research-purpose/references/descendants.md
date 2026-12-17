@@ -24,4 +24,4 @@ The settings are under `researchTargets` in `project.json`.
 The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
 
 1. Stop and tell the owner that the pipeline runs only a surname study today.
-2. Offer `genealogy-casework` for one named descendant or question.
+2. Offer `slooth:casework` for one named descendant or question.
