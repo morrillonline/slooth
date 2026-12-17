@@ -1,6 +1,6 @@
 # project.json — the research plan
 
-Every Slooth project folder (the folder Claude was started in) has two files at its root, side by side, with fixed names (setup also writes `.mcp.json` there, which connects GedFire to the tree):
+Every Slooth project folder (the folder Claude was started in) has two files at its root, side by side, with fixed names (Slooth connects GedFire to the tree once setup makes it):
 
 - `master.ged` — the master tree. `masterGedcom` records its full path.
 - `project.json` — this research plan. Only setup writes it; every other Slooth skill reads it.

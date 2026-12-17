@@ -10,7 +10,7 @@ Work as a professional genealogist keeping a family-tree file to the standards o
 
 ## Tool prerequisite
 
-Slooth setup connects the GedFire MCP server to the master tree, `master.ged` in the project folder (`gedfire mcp --input master.ged`). This skill names its tools by short name (`draft_changeset`); call them on the `gedfire` server (`mcp__gedfire__draft_changeset` in Claude Code).
+Slooth serves the GedFire MCP server on the master tree, `master.ged` in the project folder, from the moment setup makes the tree. This skill names its tools by short name (`draft_changeset`); call them on the `gedfire` server (`mcp__plugin_slooth_gedfire__draft_changeset` in Claude Code, or `mcp__gedfire__draft_changeset` where the project runs its own).
 
 - Read and change an existing document only through MCP, not by grepping, parsing or hand-editing a `.GED` (copies included). GedFire keeps thousands of cross-references intact; a hand edit can silently break one.
 - `--read-only` blocks only `apply_changeset`. Drafting and reporting may still write output files. Omit it when this session needs apply authority.

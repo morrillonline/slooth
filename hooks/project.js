@@ -143,17 +143,23 @@ async function createTree($, root) {
   return `${report}; ${imported}${unmatched}`;
 }
 
-// .mcp.json gets a "gedfire" server on the tree; other servers and other GedFire options are kept.
-async function registerServer($, root) {
+// Whether the project's own .mcp.json lists a gedfire server, which then runs in place of the plugin's.
+export async function projectListsGedfire($, root) {
   const file = `${root}/.mcp.json`;
-  const config = (await $.fs.exists(file)) ? await readJson($, file) : {};
-  config.mcpServers ??= {};
-  const server = config.mcpServers.gedfire;
-  if (!server) {
-    config.mcpServers.gedfire = { command: "gedfire", args: ["mcp", "--input", TREE] };
-    await writeJson($, file, config);
-    return "added the gedfire server to .mcp.json";
+  return (await $.fs.exists(file)) && Boolean((await readJson($, file)).mcpServers?.gedfire);
+}
+
+// The plugin's own gedfire server runs on master.ged, and is held back until the tree exists (register.js); connecting it
+// here lets this session use the tree at once. A project that lists its own gedfire server keeps it, pointed at the tree,
+// with its other servers and GedFire options.
+async function connectServer($, root) {
+  if (!(await projectListsGedfire($, root))) {
+    const result = await $.mcp.connect("gedfire");
+    return result.isConnected ? "connected the gedfire server to master.ged" : `the gedfire server did not connect: ${result.message}`;
   }
+  const file = `${root}/.mcp.json`;
+  const config = await readJson($, file);
+  const server = config.mcpServers.gedfire;
   const at = Array.isArray(server.args) ? server.args.indexOf("--input") : -1;
   if (at < 0 || at + 1 >= server.args.length) throw new Error(`${file}: the gedfire server has no --input argument; fix or remove that entry`);
   const slashed = (path) => path.replace(/\\/g, "/").replace(/^\.\//, "");
@@ -167,5 +173,5 @@ async function registerServer($, root) {
 export async function initProject($) {
   const root = await $.session.root();
   await runGedfire($, ["--version"], root);
-  return [`tree: ${await createTree($, root)}`, `mcp: ${await registerServer($, root)}`];
+  return [`tree: ${await createTree($, root)}`, `mcp: ${await connectServer($, root)}`];
 }

@@ -9,6 +9,7 @@ skills:
   - slooth:evidence-grading
 disallowedTools:
   - mcp__gedfire__apply_changeset
+  - mcp__plugin_slooth_gedfire__apply_changeset
   - Task
   - Agent
   - PowerShell

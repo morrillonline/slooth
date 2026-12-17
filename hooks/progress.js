@@ -5,8 +5,10 @@
 const TICK_MS = 5000;
 const ENDED = new Set(["completed", "failed", "killed"]);
 const FINDING_WRITER = /\bwrite-finding\.js\b/;
+// A GedFire tool, from the plugin's own server or a project's.
+const GEDFIRE_TOOL = /^mcp__(plugin_slooth_)?gedfire__/;
 // A finding written through GedFire (validate_finding with write), or by a project's own script.
-const wroteFinding = (e) => (e.tool === "mcp__gedfire__validate_finding" && e.write !== undefined) || FINDING_WRITER.test(e.command ?? "");
+const wroteFinding = (e) => (GEDFIRE_TOOL.test(e.tool) && /__validate_finding$/.test(e.tool) && e.write !== undefined) || FINDING_WRITER.test(e.command ?? "");
 const ACTION_CHARS = 60;
 
 const clip = (text) => (text.length > ACTION_CHARS ? `${text.slice(0, ACTION_CHARS - 1)}…` : text);
@@ -24,7 +26,7 @@ function describeCall(e) {
   if (tool === "WebFetch") return `reading ${host(e.url)}`;
   if (tool === "Read" || tool === "Grep" || tool === "Glob") return "reading files";
   if (tool === "Write" || tool === "Edit") return "writing a file";
-  if (tool.startsWith("mcp__gedfire__")) return "checking the family tree";
+  if (GEDFIRE_TOOL.test(tool)) return "checking the family tree";
   const opened = tool.endsWith("__navigate") ? e.url : e.actions?.find?.((a) => a.name === "navigate")?.input?.url;
   if (opened) return `opening ${host(opened)}`;
   if (/browser|chrome/i.test(tool)) return "reading a web page";

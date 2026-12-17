@@ -6,6 +6,7 @@ skills:
   - slooth:identity-correlation
 disallowedTools:
   - mcp__gedfire__apply_changeset
+  - mcp__plugin_slooth_gedfire__apply_changeset
   - Agent
   - PowerShell
   - SearchPlugins
