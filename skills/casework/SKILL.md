@@ -27,16 +27,16 @@ Terms: a **card** is one scored research gap (`slooth:scoring`). A **finding** i
 5. Use only the owner's own logins, and take a site's refusal as final.
 6. Never run git or publish anything unless the owner tells you to.
 
-When a tool or a source fails, work around it, and record what you did in the case's plan.
+When a tool or a source fails, work around it, and name any record that you could not get in the report's open questions.
 
 ## Principles
 
 - Let the project's research purpose (`slooth:research-purpose`) set the scope: who is in it, and how far the case may follow the family.
-- Settle the case's work in the case. Leave work open only for a record that you could not get, and name that record in a `work:` note: in the finding when you write it, later in the plan's open work.
+- Settle the case's work in the case. Leave work open only for a record that you could not get, and name that record in the finding's `work:` note when you write it, or later in the report's open questions.
 - Keep every finding as evidence: it stays citable, used or not. Before you cite an earlier finding, Grep `cases/` for its id, and cite none that a review denied as wrong.
 - Never add an unanchored person, a person outside the scope, or a claim from an online tree that cites no record. DNA is a lead, never evidence.
 - Record a negative result as a dead end, never in the tree or a note: a person's notes hold only the life story, as a Register-style genealogy prints it.
-- Put a problem in the tree that the case cannot settle in the plan's open work and in the report's open questions, never in a note.
+- Put a problem in the tree that the case cannot settle in the report's open questions, never in a note.
 
 ## 1 — Intake: the goal, the cards and the price
 
@@ -45,13 +45,13 @@ When a tool or a source fails, work around it, and record what you did in the ca
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, with the study surnames of a surname study. It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
 - Set the budget from the price by [budget.md](references/budget.md).
-- Open the case folder, and write the goal, the cards and the budget in its plan ([case-folder.md](references/case-folder.md)).
+- Tell the owner the goal, the cards and the budget. Keep no ledger and no plan file: the findings and the tree hold the research, and the case folder holds only its proposal and applies ([case-folder.md](references/case-folder.md)).
 
 ## 2 — Plan
 
 - Start from what is known: read the findings folder of the subject and of each relative. It holds their records found and their dead ends, and a finding already held can answer a card with no search.
 - Read each earlier research report on the subject in `research-reports/`, because its open questions, recommendations and searches that found nothing can show the next search.
-- Write the plan before the first search, by `slooth:record-research`: the records that each card calls for, why each should exist, and each fully identified (jurisdiction, title or series, years, where held). Put first the unread parts of records already in hand.
+- Write the plan in the conversation before the first search, by `slooth:record-research`: the records that each card calls for, why each should exist, and each fully identified (jurisdiction, title or series, years, where held). Put first the unread parts of records already in hand.
 
 ## 3 — Research
 
@@ -65,7 +65,7 @@ When a tool or a source fails, work around it, and record what you did in the ca
 ## 4 — Correlate
 
 - Correlate each new finding by `slooth:identity-correlation`, and grade it by `slooth:evidence-grading`. Never correlate a dead end, and cite a finding already applied to the tree as it stands.
-- When identity stays unproved, get the record that would settle it, or record an `unmatched` verdict and name that record in the plan's open work.
+- When identity stays unproved, get the record that would settle it, or record an `unmatched` verdict and name that record in the report's open questions.
 - Dispatch the `slooth:correlator` agent for a large or contested group of findings.
 
 ## 5 — Author

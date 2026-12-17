@@ -13,8 +13,7 @@ Read this before you dispatch an agent. Each agent reads far more than it report
 
 ## The task
 
-- Write each agent's task to a file in `cases/<case>/tasks/`, and give the agent only this prompt: "Read `<file>` and do the task it gives. It is your complete task and the contract for your report."
-- Put in the task the goal, the cards that it works with their points and steps, the files to read first (the plan, the findings folders, the earlier reports), where to write, and what to report.
+- Give each agent its task as its prompt: the goal, the cards that it works with their points and steps, the plan's records for them, the files to read first (the findings folders and the earlier reports), where to write, and what to report.
 - Ask the agent for a short report: each card answered or not, one Register-style paragraph for each person, and each blocker. The findings hold the detail.
 - Pass no model: each agent's definition sets its model, and a model that you pass replaces it.
 
@@ -23,8 +22,8 @@ Read this before you dispatch an agent. Each agent reads far more than it report
 - Name the person in the launch description, and tell the owner who is being worked and that it can take 20 minutes or more, because a silent agent looks like a stall.
 - Run one agent at a time on a case.
 - Never resume an agent that a usage limit stopped: its cache has expired. Dispatch a fresh one on the same task, because the files hold the progress.
-- Treat a researcher that reports a hand-over as not finished: add its note to the plan's log, and dispatch a fresh researcher on the same task.
-- When an agent returns, tell the owner the outcome, and record it in the plan's log.
+- Treat a researcher that reports a hand-over as not finished: dispatch a fresh researcher on the same task, with the hand-over note and the steps left added to it.
+- When an agent returns, tell the owner the outcome and each card's status.
 
 ## Sources that need a sign-in
 

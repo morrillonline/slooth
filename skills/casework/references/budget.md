@@ -7,7 +7,7 @@ Read this when you set the case's budget, and when you decide whether to stop an
 - Count one step for each network round-trip: a page, a search or a fetch. A browser batch costs one step for each page that it opens.
 - Give each of the subject's cards 5 steps for each of its points. Raise the cards' total to 10, or cut it to 60, in proportion.
 - Give the family 6 steps for each relative with an open card in scope, when the research purpose lets the case follow the family. Cap the case at 100 steps.
-- Charge a search to the card that it was made for, and a search for a relative to the family's steps. Record each in the plan, because a fresh researcher continues from the steps left.
+- Charge a search to the card that it was made for, and a search for a relative to the family's steps. Give a fresh researcher the steps left in its task.
 - Treat work that needs more than one budget as two cases: answer what this case can answer, and name the next case in the report's recommendations.
 
 ## When to stop an avenue

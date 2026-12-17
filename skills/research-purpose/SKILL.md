@@ -25,6 +25,17 @@ A project has one kind of research, its **purpose**. The purpose decides who is 
 | `lineage` | [references/lineage.md](references/lineage.md) |
 | `question` | [references/question.md](references/question.md) |
 
+## The research loop
+
+Every purpose runs the same steps. Its file gives what differs: whom to select as targets, the shape of its loop, and when the work is done.
+
+1. Read what is known: the tree with `research_brief`, and the findings and dead ends in `findings/`. A new session starts here, because the files hold the research, not the conversation.
+2. Select the targets by the purpose file.
+3. Work each case with `slooth:casework`.
+4. Apply each case's approved changesets only when the owner says to save.
+5. Test whether the work is done by the purpose file, and start the loop again if it is not.
+6. Write the research report by `slooth:research-report`.
+
 ## Rules
 
 - Let the purpose limit whom you research, never how well: give each person in scope the reasonably exhaustive search and the proof that the Genealogical Proof Standard requires.

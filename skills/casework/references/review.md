@@ -26,4 +26,3 @@ Resolve every denial before you give the answer. Never apply a denied changeset.
 ## Fix passes
 
 - Draft again only the denied changesets, in a fix folder of their own, with `draft_package` and `replaces` naming the denied proposal. Never draft an approved changeset again: apply it from the proposal that approved it.
-- Record each denial, its fix and its new verdict in the plan's log.
