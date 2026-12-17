@@ -15,6 +15,7 @@ Review the finished report as an independent reviewer would: read it through onc
 
 - Calculate every age and interval exactly, including the years married and the time between two records, and name any difference.
 - Take every bound from a record's own date: a will dated 2 May 1823 shows a person alive on that day, not through 1823.
+- Write a date from 1 January to 24 March before 1752 in a British colony double-dated, as 2 February 1750/51, because the year then began on 25 March. Do this for every such date, the subject's own included.
 
 ## 3. One strength per conclusion
 
@@ -54,3 +55,8 @@ Review the finished report as an independent reviewer would: read it through onc
 
 - Weigh the sources of the earlier research as you weigh the records found, and say when their form (original, image or transcription) is not known.
 - Say when no earlier search is recorded.
+- Cite every fact of the earlier research, the family members included, or say that the family file gives no source for it.
+
+## 10. Every record weighed
+
+- Give every record found its weight: its source class, its information and the evidence it gives. "Weight as above" is enough only for a record of the same kind as the one above it.

@@ -13,7 +13,7 @@ Everything the case found about other people goes in one "Additional Findings" s
 
 **Client:** <the owner or client>
 
-**Prepared by:** <the researcher>
+**Prepared by:** Slooth, an AI genealogy research assistant
 
 **Date:** <the date of the report>
 

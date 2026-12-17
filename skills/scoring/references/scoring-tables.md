@@ -8,7 +8,7 @@ Read this when you price a card by hand.
 | --- | --- | --- |
 | New-Parent | The person has zero or one recorded parents. | 10 per parent found |
 | New-Spouse | No recorded spouse family, and the person did not die under 17. | 5 per spouse, or full points for a proven negative |
-| New-Child | A spouse family with no children, where the husband bears a study surname. | 5 per child found |
+| New-Child | The draw deals it for a spouse family with no children, where the husband bears a study surname. A child added to any family of the person pays, drawn or not. | 5 per child found |
 | Enrich-Person | A birth, marriage or death date or place is not exact or has no source, or a name part is unknown. | 1 per date or place made exact, 1 per first source, plus the bonus once; 2 per found name part |
 | Biography | A person in scope, even with existing notes. The draw deals it only to a man: in a random draw only beside another of his cards; always when he is named by xref. A woman's is claimed as extra credit and pays the same. | 3 plus the bonus, once per person per changeset |
 

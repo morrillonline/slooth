@@ -5,7 +5,7 @@ description: Score the point value of a genealogy research gap (a missing parent
 
 # Genealogy Scoring
 
-A card is one gap in the tree (a missing parent, spouse or child, an inexact date or place, or an unknown name part) or a man's biography. Closing it collects its points. Name a card the moment you notice it: `{Difficulty} {Type} +{Points}`, e.g. `Rare New-Child +15` or `Uncommon Biography +8`. GedFire scores drawn cards; this skill is the same math for finds you notice mid-search.
+A card is one gap in the tree (a missing parent, spouse or child, an inexact date or place, or an unknown name part) or a person's biography. Closing it collects its points. Name a card the moment you notice it: `{Difficulty} {Type} +{Points}`, e.g. `Rare New-Child +15` or `Uncommon Biography +8`. GedFire scores drawn cards; this skill is the same math for finds you notice mid-search.
 
 The point tables, difficulty bands, error corrections and examples are in [references/scoring-tables.md](references/scoring-tables.md). Read it when you price a card.
 
@@ -15,10 +15,10 @@ Use only these; record the specific fact beside the card, never in its type.
 
 - **New-Parent** — 10 per parent.
 - **New-Spouse** — 5, or full points when a record states the person never married.
-- **New-Child** — 5 per child; each child is a card of its own.
+- **New-Child** — 5 per child added to a family of the person, whether or not the family already has children; each child is a card of its own.
 - **Enrich-Person** — one card per person: 1 per date or place made exact and 1 per first source on their birth, death and marriages, plus 2 per found name part.
-- **Biography** — 3 per man per changeset, for new cited biography: a fact beyond birth, death and marriage (an occupation, a residence, an immigration) or a note about his life; repeatable.
-  - Offered beside another of his cards in a random draw, and always to a man named by xref. Price it also for a man whose record you opened, as for a census residence.
+- **Biography** — 3 per person per changeset, for new cited biography: a fact beyond birth, death and marriage (an occupation, a residence, an immigration) or a note about the person's life; repeatable.
+  - The draw deals it only to a man: beside another of his cards in a random draw, and always to a man named by xref. A woman's pays the same when the changeset earns it.
 
 Each adds a difficulty bonus (+0, +5, +10, +15) from the era, the region and, for New-* cards, how exactly the subject's birth is known.
 
@@ -36,6 +36,7 @@ Each adds a difficulty bonus (+0, +5, +10, +15) from the era, the region and, fo
 - Correcting a wrong value on the tree pays, using the four gap types.
 - The first source on an uncited birth, marriage, death or burial pays 1.
 - Biography pays for a cited fact beyond birth, death and marriage that adds a value, date, place or source the record did not hold, and for a cited note with information none of the person's notes holds; a restated fact or note pays nothing.
+- Every new piece of information a changeset writes to the tree pays its card, whether or not the card was drawn: a woman's biography, a child added to a family that already has children.
 - A find beside your target is always its own card; it never changes the original card.
 - Collect every supported card, higher value first.
 
