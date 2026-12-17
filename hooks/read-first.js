@@ -28,6 +28,10 @@ export const RULES = [
   { file: "sources/new-brunswick-archives.md", hosts: ["archives.gnb.ca"] },
   { file: "sources/library-archives-canada.md", hosts: ["bac-lac.gc.ca"] },
   { file: "sources/usgenweb.md", hosts: ["usgenweb.org", "usgwarchives.net", "rootsweb.com"] },
+  { file: "sources/ancestry.md", hosts: ["ancestry.com"] },
+  { file: "sources/american-ancestors.md", hosts: ["americanancestors.org"] },
+  { file: "sources/billiongraves.md", hosts: ["billiongraves.com"] },
+  { file: "sources/newspaper-subscriptions.md", hosts: ["genealogybank.com", "newspapers.com"] },
 ];
 
 const FILES = [...new Set(RULES.map((rule) => rule.file))];

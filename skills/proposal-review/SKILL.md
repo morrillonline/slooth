@@ -44,7 +44,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 - Deny wrong only when the evidence excludes a claim or its identity, as for a man already dead, and name no work. This verdict ends the changeset, so use it only when no further record could save it.
 - Let a well-evidenced tree fact stand until better evidence displaces it.
 - Otherwise deny incomplete, and name the least work that makes the claims pass: the exact record, survey or correction, with file-writable values (`/Unknown/`, not underscores). The author can fix only what you name.
-- Name no search that the search logs show was run, and no more than the one record that states the missing fact; more indirect evidence of the same kind does not close the gap.
+- Name no search that the dead ends and findings show was run, and no more than the one record that states the missing fact; more indirect evidence of the same kind does not close the gap.
 - Use "deny — incomplete, no re-review" when the work is an exact correction that you state in full and that needs no new record and no new wording (a grade, a removed sentence, citation or fact, a source title or page, a name spelling), and name every change it needs.
 - Use the plain form for new prose, a new argument, a conflict to weigh, or a sentence with sound content in unsound words.
 - Judge a reasoned departure from a skill's default on its evidence; deny it only when the evidence falls short or a hard limit is broken (unapproved writes, unvalidated or implausible changesets, invented evidence, access violations).

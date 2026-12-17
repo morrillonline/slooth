@@ -9,7 +9,7 @@ Read this for a new place or period, and before you treat an absence as evidence
 - Use these New England statewide start dates: MA 1841, VT 1857, NH 1866, ME 1892, CT 1897.
 - Check the published _Vital Records of <town> to 1850_ series in Massachusetts.
 - Check for county formation and boundary changes, and search the parent county for a record older than a split.
-- Record a known loss in the search log, such as a burned courthouse, a gap in the town books or the destroyed 1890 census.
+- Record a known loss in the dead end of the search it explains, such as a burned courthouse, a gap in the town books or the destroyed 1890 census.
 
 ## Negative evidence — only where coverage existed
 

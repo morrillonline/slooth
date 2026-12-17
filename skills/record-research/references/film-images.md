@@ -15,7 +15,7 @@ A film has no page index, and its page numbers and image numbers drift apart, so
 1. Without a page number read on the film, jump to as many as four images across the book in one batch, and zoom on the page number after each jump.
 2. From two page numbers already read, estimate the image: the page you want lies the same proportion of the way between them. An open book numbered on both pages moves two page numbers an image; a book numbered once a leaf moves one.
 3. Jump to the estimate and zoom on its page number in the same batch. When the page shown differs, move by the difference and read again.
-4. Write each page number you read, with its image number and the volume, in the finding's notes or the search log, so that the next search of the book starts close.
+4. Write each page number you read, with its image number and the volume, in the finding's notes, so that the next search of the book starts close.
 
 - Zoom on the part of the image that holds the page number. Take a full view only to learn where a film puts it.
 - Name a book by its volume number alone.

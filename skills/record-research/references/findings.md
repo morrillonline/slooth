@@ -5,10 +5,22 @@ Read this before you write a finding. A finding is GedFire's finding file: one r
 ## Where it goes
 
 - Write each finding with the command your task names. With none, call GedFire's `validate_finding` with `write: {folder, site, recordKey, finding}`. It computes the id from the site and the record key, refuses a record already written there, and writes only a finding that it finds valid.
-- With no folder named, write findings to the `findings` folder of the project, and log the searches in `findings/search-log.md`.
+- With no folder named, write each finding to the folder of the person or family its `target.xref` names:
+  `findings/<XREF>-<name>/` in the project, where XREF is the xref without its @ signs, such as `findings/I00123-ezra-holt/`.
+  Use the folder named exactly `<XREF>` or beginning `<XREF>-` (the xref, then a hyphen, so that `I1-` is never `I10-`) when one exists; otherwise make it, with the name the tree gives.
+- Find a person's earlier work in that folder: every record found and every search that found nothing. Grep it for a card, a verdict or a `work:` note, and read only the finding you need.
+- GedFire refuses a record already written in the same folder only. Before you write, Grep `findings/` for the record key, and cite the finding that holds it instead of writing it again.
 - Use the source's most stable identifier as `recordKey`, such as a FamilySearch ark (`1:1:M4KW-TM5`) or a memorial number, and never change its form once findings exist.
 - Put the record's own date in `meta.sourceDate`, in GEDCOM form (`5 JUL 1897`), the site and record key in `meta.site` and `meta.recordKey`, and your capture reasoning and leads in `meta.notes`. GedFire never reads `meta`, and it is never published.
 - Add the reading record of `slooth:document-reading` in `meta.transcription` when the text came from a machine transcript or from your own reading of an image.
+
+## A search
+
+- Write a search that found nothing as a dead end: `purpose: "dead-end"`, its `search` (the query as typed, the filters, the number of hits, the place and years covered, and every spelling searched),
+  the results page's own words in `extract`, and the source with its `locator` and `accessed` date.
+  GedFire computes its id from the search, but refuses a repeat only within one folder: before you write, Grep `findings/` for the query, and cite the dead end that holds it instead of writing it again.
+- A search that returned results but none about the person is a dead end too: give the number of hits, and say in `extract` why none was the person.
+- Give every other finding the `search` that found its record, as you ran it: the query (for a film or register read page by page, the part examined), the filters, the number of hits (at least 1), the place and years covered, and every spelling searched.
 
 ## The source and the extract
 

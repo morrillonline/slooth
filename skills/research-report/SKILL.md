@@ -25,14 +25,14 @@ The report is never the compiled genealogy. The family pages and the Register-st
 ## What to read
 
 Write the report only from the files of the work, never from memory: a fact with no file behind it cannot be checked.
-Read the work's own files: its findings, its search log, its proposals and their changesets. When your task gives a facts file gathered from them, read it first, and open a file only where it leaves a question.
+Read the work's own files: the findings in the folders of the subject and the relatives worked, under `findings/`, and the proposals and their changesets. When your task gives a facts file gathered from them, read it first, and open a file only where it leaves a question.
 
 | Part | Read |
 |---|---|
 | The objective | The client's question, and the person each finding's `target` names |
-| The earlier research | The subject's record in the client's family file, with its sources (GedFire `get_record`), and each earlier search in the search log |
-| The sources searched | The search log (`findings/search-log.md`): each search, its terms, its coverage and its result, and each search that found nothing |
-| The records found | Each finding in `findings/`: its `source` (name, locator, classes), `extract`, facts, identity argument and `meta.notes` |
+| The earlier research | The subject's record in the client's family file, with its sources (GedFire `get_record`), and the earlier findings and dead ends in the subject's folder |
+| The sources searched | Each finding's `search`: a dead end's found nothing, and any other finding's found its record |
+| The records found | Each finding in those folders: its `source` (name, locator, classes), `extract`, facts, identity argument and `meta.notes` |
 | What was proved | Each proposal's `## Adjudication` (approve, or deny with its reason), its changesets, and whether each was applied |
 | What stays open | Each lead in a finding's `meta.notes`, each `work:` note, and each denial's reason |
 
