@@ -1,0 +1,56 @@
+# Checks before you finish
+
+Review the finished report as an independent reviewer would: read it through once for each check below, and fix what you find. These apply *Genealogy Standards* (Standards 23–27, 35–50, 58–59 and 67–70) and the rubric indicators in [standards.md](standards.md).
+
+## 1. What a record says, and what you infer
+
+- State only what each record says. A place, a date, a repository, a record series, a count or a form that the record does not state is your inference: label it as one.
+- Say a record was *recorded* at a place unless it says the event happened there.
+- Count what a search returned as results, never as people: one person can have many results, and one result can be someone else.
+- Cite a source only with the elements the files give. Say which elements are missing, and never supply one.
+- Every citation is in the *Evidence Explained* form of [citations.md](citations.md): layers in order, the access date written out, a short form after the first.
+- Keep the marks of omission (…) in every quotation, and say when the files give only part of a record.
+
+## 2. Exact dates and bounds
+
+- Calculate every age and interval exactly, including the years married and the time between two records, and name any difference.
+- Take every bound from a record's own date: a will dated 2 May 1823 shows a person alive on that day, not through 1823.
+
+## 3. One strength per conclusion
+
+- Give each conclusion one strength: proved, probable, possible or not answered.
+- Use the same strength for it in every part: the objective, the summary, the analysis and the conclusions.
+- Say whether the request was met. If it was met only in part, say why, and name the records not yet searched.
+
+## 4. Identity is a conclusion
+
+- When a record is tied to the subject only by agreement of names, places and dates, state that identity as its own conclusion, with its own strength.
+- Never count a record tied to the subject through another record as independent support for that record: that argument is circular.
+- Say what could still show a second person of the same name.
+
+## 5. Proof needs reasonably exhaustive research
+
+- Call a conclusion proved only when the research is reasonably exhaustive: the sources that could challenge it have been searched.
+- Where an obvious source that could overturn it is still unsearched, such as a death record or a census, do not call the conclusion proved: give it the strength its evidence supports, at most probable, and name that source.
+
+## 6. Negative evidence has conditions
+
+- Count a record's silence as evidence only for its own place and years, and only where the record would be expected to hold the event.
+- If a register holds no entry for the whole family, say that the family may not have used it.
+- A search that returned results is a finding: say what the results show, as well as what they do not.
+
+## 7. Words and copies
+
+- Read a relationship word as its period used it: "my daughter" may mean a stepdaughter, and "my wife" does not make her the mother of the testator's children.
+- Weigh a recorded copy, such as a will copied into a record book, as derivative of the original. Its words are the clerk's reading until the original is seen.
+- Before new searches, recommend reading in full the records already in hand: the whole will, or the whole page.
+
+## 8. Figures
+
+- Every figure is of a record about the subject. If a conclusion about the subject rests on a handwritten record whose image was saved, the report shows it ([figures.md](figures.md)), up to six; if no such record was saved, it shows none.
+- Each figure is cropped to its point, sits under its record, and is named in the text.
+
+## 9. The earlier research
+
+- Weigh the sources of the earlier research as you weigh the records found, and say when their form (original, image or transcription) is not known.
+- Say when no earlier search is recorded.
