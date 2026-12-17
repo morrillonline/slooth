@@ -68,7 +68,7 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: Each image complete, cited and cross-referenced; the report's parts safe from separation.
 - Standards: 8, 28, 71; 74 (bullet 10).
-- In the skill: Figures only where a conclusion rests on a reading, at most six, each under its record with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
+- In the skill: A figure under each record found for the subject whose image was saved, with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
 
 ## RR12 Privacy
 

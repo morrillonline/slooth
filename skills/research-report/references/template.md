@@ -33,6 +33,9 @@ Everything the case found about other people goes in one "Additional Findings" s
 
 <The answer in plain words, at the strength the conclusions give it: what was found, whether the request was met (and if not, why), what is proved, and what is still open, for the subject and the relatives worked.>
 
+<When the research added biography prose for the subject to the client's family file, give that prose here, after the answer,
+word for word as the family file holds it, in date order, introduced by one sentence such as "The research added this account of his life to the family file:".>
+
 ## Research and Findings
 
 ### <The subject>
@@ -45,19 +48,19 @@ Everything the case found about other people goes in one "Additional Findings" s
 
 #### Records found
 
-<Each record that bears on the subject, in date order, including any the earlier research already held that a figure shows.>
+<Each record found for the subject, in date order, each in its own section, including any the earlier research already held that a figure shows.>
 
-1. <Full *Evidence Explained* citation>. [F-…]
-   <The record's words, quoted or abstracted, with any old term or abbreviation explained.>
-   <Its weight: original, image copy, derivative or authored source; primary, secondary or undetermined information; direct, indirect or negative evidence; and how it bears on the question.>
+##### Record <N>: <the record in a few words, such as "Will of Jacob Morrill, 1784">
 
-   ![Figure <N>. <the record's full citation, with the film or image number>](figure-<N>.jpg)
+<Full *Evidence Explained* citation>. [F-…]
 
-   <Only for a record the reader must see (figures.md).>
+<The record's words, quoted or abstracted, with any old term or abbreviation explained.>
 
-#### Searches that found nothing
+<Its weight: original, image copy, derivative or authored source; primary, secondary or undetermined information; direct, indirect or negative evidence; and how it bears on the question.>
 
-- <Source and search>: <what it covers, and what its silence does and does not show>.
+![Figure <N>. <the record's full citation, with the film or image number>](figure-<N>.jpg)
+
+<A figure under each original record or image copy whose image was saved; none for an index or a compiled work (figures.md).>
 
 #### Analysis
 
@@ -71,11 +74,19 @@ Use a table where one record or one kind of record serves many people, such as a
 
 #### <One record, or one kind of record>: <the people it shows>
 
-<The record's citation and weight, once; then for each person what it shows, with the finding id, the strength of each conclusion, each conflict and how it was resolved, and any search that found nothing.>
+<The record's citation and weight, once; then for each person what it shows, with the finding id, the strength of each conclusion, and each conflict and how it was resolved.>
 
 | Person | What the record shows | Finding |
 | --- | --- | --- |
 | <name (dates)> | <the record's words, quoted or abstracted> | <F-…> |
+
+### Searches that found nothing
+
+<Each fact sought and not found, for the subject first and then each relative worked, such as "a record of his birth date and place".
+For each, the searches made for it: the source, the search or the part examined, what it covers,
+and what its silence does and does not show. Use a table where one kind of search served several people.>
+
+- <The fact sought>: <each source and search, what it covers, and what its silence does and does not show>.
 
 ## Conclusion
 

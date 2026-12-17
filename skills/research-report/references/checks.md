@@ -48,7 +48,7 @@ Review the finished report as an independent reviewer would: read it through onc
 
 ## 8. Figures
 
-- Every figure is of a record about the subject. If a conclusion about the subject rests on a handwritten record whose image was saved, the report shows it ([figures.md](figures.md)), up to six; if no such record was saved, it shows none.
+- Each original record (or image copy) found for the subject whose image was saved has its figure under it ([figures.md](figures.md)); no figure shows a derivative, an authored work or a relative's record.
 - Each figure is cropped to its point, sits under its record, and is named in the text.
 
 ## 9. The earlier research

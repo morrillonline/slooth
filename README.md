@@ -56,6 +56,10 @@ Then paste a record and ask:
 
 Before a search reaches a record site, Slooth makes the agent read that site's instructions, and refuses the call until it has.
 
+Slooth keeps a copy of every page image a searcher reads, in `page-views/`, so a reading can be checked later without opening the source again, and a research report can show it as a figure.
+
+A searching subagent hands its work to a fresh one after 35 searches, or once its context reaches 150k tokens: every turn rereads the whole context, so a long search session grows dearer with each step.
+
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 
 ## Update

@@ -1,36 +1,22 @@
 # Figures in a research report
 
 A figure is an image of a record, put in the report so that its reader can see the original and judge a reading for themselves.
-The report tells the subject's story and highlights its key evidence, not all of it: a few well-chosen figures, each at a turning point of the subject's life or of the argument.
+As the BCG sample report attaches the records it found, the report shows each original record found for the subject whose image was saved.
+It shows original sources only: "Genealogists give preference to original sources," and "derivative indexes and databases … best serve as finding aids to original sources" (BCG, "Skillbuilding: Grains of Salt: Analyzing Sources, Information, and Evidence").
 These rules apply *Genealogy Standards* Standards 8, 28 and 71 and rubric indicator RR11 ([standards.md](standards.md)).
 
-## When to show a record
+## Which records
 
-Show the key handwritten evidence about the subject: every figure is of a record about the subject, never about a relative worked for extra credit.
-When a conclusion about the subject rests on a handwritten record and its image was saved, show it, unless a figure already shows the same point. Show a record when:
-
-- The record is the direct evidence for a conclusion, such as the will that names the daughter or the register entry that gives the parents.
-- The handwriting is hard, or the page is damaged, and the reading you give is open to question.
-- The record is compared with another by its look, such as two signatures or a mark.
-- The layout carries the meaning, such as a register's order, an entry squeezed in later, or a crossed-out name.
-
-Never show:
-
-- a search results page, a printed or typed index, or a screen that shows a search found nothing
-  (a handwritten court docket may be shown when it carries what no other saved record shows, such as a title or the separation of same-name estates);
-- a printed or typed page whose words you quote in full;
-- a record that no conclusion rests on;
-- the same passage twice.
-
-## How many
-
-- Show up to six figures, all about the subject. A report whose conclusions about the subject rest on handwritten records it saved needs at least one, and a subject with several such records usually needs four to six.
+- Give each record found for the subject a figure when its image was saved and its source class is `original` or `image copy`: the record itself, or an unaltered image of it, such as a register page, a will in a probate book, a deed or a gravestone.
+- Never show a derivative or an authored work, whatever it says: an index, a database entry, an abstract, a transcription, a printed book of vital records, a compiled genealogy or a county history. Quote or abstract it in the text, and show the original record when you have it.
+- Show figures of the subject's records only, never of a record presented only in Additional Findings.
 - Show several crops of one record only when each makes a different point, such as a will's opening, a key bequest and its signature.
-- When you must choose, show the records that carry the most weight and turn the argument: the record that answers the question, and the one that settles a conflict.
+- Never show a search results page or a screen that shows a search found nothing. A handwritten court docket is an original record, and may be shown.
+- Never show the same passage twice.
 
 ## Where and how
 
-- Choose the view from the page images the research saved. Prefer a zoomed view of the entry that keeps enough of the page (its heading or folio) to place it.
+- Choose the view from the page images the research saved: Slooth keeps each one a searcher read in `page-views/<agent>/`, listed in its `views.json` with the address and film image it shows. Prefer a zoomed view of the entry that keeps enough of the page (its heading or folio) to place it.
 - Copy it into the report's folder as `figure-<N>`, keeping its file type; every figure file is kept in the report's folder.
 - Crop the copy to the passage that makes the point, keeping the folio or heading when it places the entry, and say in the caption that it is cropped. Never mark, retouch or alter what the record shows.
 - Put every figure in Research and Findings, directly under the record it shows in the subject's "Records found", after the record's citation and its quotation; never in the Introduction or the Conclusion.

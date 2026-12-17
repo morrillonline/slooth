@@ -33,15 +33,15 @@ Read the work's own files: the findings in the folders of the subject and the re
 | The earlier research | The subject's record in the client's family file, with its sources (GedFire `get_record`), and the earlier findings and dead ends in the subject's folder |
 | The sources searched | Each finding's `search`: a dead end's found nothing, and any other finding's found its record |
 | The records found | Each finding in those folders: its `source` (name, locator, classes), `extract`, facts, identity argument and `meta.notes` |
-| What was proved | Each proposal's `## Adjudication` (approve, or deny with its reason), its changesets, and whether each was applied |
+| What was proved | Each proposal's `## Adjudication` (approve, or deny with its reason), its changesets, whether each was applied, and the subject's new biography notes |
 | What stays open | Each lead in a finding's `meta.notes`, each `work:` note, and each denial's reason |
 
 ## Write the report
 
 Read [the template](references/template.md) before you write, and write one report per case or research question.
 Its subject is the case's person. Write its three parts: an Introduction (client, date, subject, scope, problem, background and summary of findings),
-Research and Findings (the subject's records, then one "Additional Findings" subsection for other people, grouped by record, each cited once), and a Conclusion (conclusions, open questions, recommendations).
-Give each section the detail its work needs, however long the report becomes: never shorten a report to fit a length.
+Research and Findings (the subject's records, then one "Additional Findings" subsection for other people, grouped by record, each cited once, and last "Searches that found nothing" for everyone worked), and a Conclusion (conclusions, open questions, recommendations).
+Give each section the detail its work needs: never shorten a report to fit a length.
 
 - State the objective as a question: the person, the place, the period and the relationship or fact sought. Say whether the request was met, and if not, why.
 - Give the earlier research: what the client's family file recorded and what earlier searches had found, with their sources.
@@ -59,8 +59,8 @@ Give each section the detail its work needs, however long the report becomes: ne
   Take each strength from the evidence, never from a review: name the reviewer's verdict on each change to the tree as its own fact, and where a part of an approved change rests on weaker evidence, give that part its own strength and name the research that could raise it toward proof or overturn it.
 - Name each denial and its reason, and what would answer it.
 - End the report's Conclusion with recommendations: the next records to search, in the order most likely to answer, each with why it should exist. Include any record that could prove a conclusion wrong.
-- Show the key handwritten evidence about the subject as figures, cropped to their point, to tell the subject's story, not all the evidence:
-  Up to six, never of a relative, and at least one when a conclusion rests on a saved handwritten image. Read [the figure rules](references/figures.md) before you choose them.
+- Show each original record found for the subject whose image was saved as a figure under it, cropped to its point; never an index, a compiled genealogy or a relative's record.
+  Read [the figure rules](references/figures.md) before you choose them.
 
 ## Never
 
