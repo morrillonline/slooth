@@ -88,6 +88,7 @@ A correction is its own claim, using the four gap types. The wrong value must ha
 | --- | --- | --- |
 | a birth, marriage or death date or place corrected | Enrich-Person | 1 per date, 1 per place |
 | the first source on a birth, marriage, death or burial | Enrich-Person | 1 per fact (`citation-birth`, …) |
+| a source that raises a birth, marriage, death or burial's best QUAY, such as a record on a fact cited only to the owner's statement | Enrich-Person | 1 per fact, each time the best QUAY rises |
 | a child moved to a different parent | New-Parent | 10 per parent |
 | a spouse link moved to the right person | New-Spouse | 5 |
 | sex corrected | Enrich-Person | 1 |
@@ -95,7 +96,7 @@ A correction is its own claim, using the four gap types. The wrong value must ha
 | a duplicate merged | Enrich-Person | 5 |
 
 - Add the difficulty bonus; for a moved child the subject is the child.
-- A first source pays on top of any improvement to that fact. A second source, a corrected citation or a regrade pays nothing. A removal alone pays nothing.
+- A first source pays on top of any improvement to that fact, and so does a source that raises its best QUAY. A second source that does not raise the best QUAY, a corrected citation or a regrade of a citation already held pays nothing. A removal alone pays nothing.
 - For a moved child or spouse, use `mint: false` with the moved person and the new family in `linkedXrefs`. The changeset must state the before-value.
 
 ## Interest tiebreaker

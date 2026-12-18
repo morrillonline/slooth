@@ -34,7 +34,7 @@ Each adds a difficulty bonus (+0, +5, +10, +15) from the era, the region and, fo
 
 - A date or place pays when it closes its gap: the value becomes exact, or the date becomes an honest range. A value that is better but still inexact, a less specific one or a respelling pays nothing.
 - Correcting a wrong value on the tree pays, using the four gap types.
-- The first source on an uncited birth, marriage, death or burial pays 1.
+- The first source on an uncited birth, marriage, death or burial pays 1, and a source that raises the fact's best QUAY pays 1 again.
 - Biography pays for a cited fact beyond birth, death and marriage that adds a value, date, place or source the record did not hold, and for a cited note with information none of the person's notes holds; a restated fact or note pays nothing.
 - Every new piece of information a changeset writes to the tree pays its card, whether or not the card was drawn: a woman's biography, a child added to a family that already has children.
 - A find beside your target is always its own card; it never changes the original card.

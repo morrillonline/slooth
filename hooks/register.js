@@ -1,7 +1,7 @@
 // Slooth's mod: runs inside Claude Code, so users install no runtime for it (no Node). At the start, resume, clear and
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
-// GedFire alone edits a GEDCOM file, and serves GedFire on the project's tree once it exists. It refuses a call to a record source until the agent has read that source's
+// GedFire alone edits a GEDCOM file, and lets the plugin's GedFire server stand aside for a project that runs its own. It refuses a call to a record source until the agent has read that source's
 // record-research reference. It hands a long search session to a fresh subagent (handoff.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
 
 import { registerHandoff } from "./handoff.js";
@@ -40,13 +40,12 @@ export const register = (on) => {
     /\.ged$/i.test(e.file_path) ? { deny: GEDCOM_RULE } : next(e),
   ).catch(($, e, next) => (next.called ? next(e) : { deny: GEDCOM_RULE }));
 
-  // The plugin's gedfire server needs the project's tree: hold it back at session start until the tree exists, and in a
-  // project whose own .mcp.json runs a gedfire server. init_project connects it once it has made the tree.
+  // GedFire's server makes the tree when it starts, so it needs no holding back, except in a project whose own .mcp.json
+  // runs a gedfire server: two servers writing one tree would overwrite each other's changes.
   on("mcp.connect", async ($, e, next) => {
     if (!/^plugin:[^:]+:gedfire$/.test(String(e.server))) return next(e);
-    const root = await $.session.root();
-    if ((await $.fs.exists(`${root}/master.ged`)) && !(await projectListsGedfire($, root))) return next(e);
-    return { value: { isConnected: false, reason: "failed", message: "Slooth holds its gedfire server until this project has a tree, or because the project runs its own." } };
+    if (!(await projectListsGedfire($, await $.session.root()))) return next(e);
+    return { value: { isConnected: false, reason: "failed", message: "This project runs its own gedfire server, so Slooth's stands aside." } };
   }).catch(($, e, next) => next(e));
 
   on("session.start", async ($, e, next) => {
@@ -57,7 +56,7 @@ export const register = (on) => {
     });
     await $.tool.register({
       name: "init_project",
-      description: "Creates the master tree master.ged for a saved Slooth project, without ever overwriting it, merges a pending GEDCOM or GEDZIP import into it, and registers the GedFire MCP server for it in .mcp.json. Used by the slooth:setup skill after it writes project.json.",
+      description: "Merges a saved Slooth project's pending GEDCOM or GEDZIP import into its master tree, master.ged, through GedFire's server, once. GedFire makes the tree itself. Used by the slooth:setup skill after it writes project.json.",
     });
     return next(e);
   });

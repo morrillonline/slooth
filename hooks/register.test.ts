@@ -2,15 +2,15 @@ import { expect, test } from "claude-code/testing";
 
 const COUNTS = { matchedPeople: 1, newPeople: 2, ambiguousPeople: 0, heldPeople: 0, conflictingPeople: 0, filesMissing: 0 };
 
-// A project folder /p in memory: `files` holds its files by path, and `runs` records each gedfire command. `imports`
-// is what GedFire answers to an import.
-function folder(on, files: Record<string, string>, { gedfire = "installed", imports = { success: true, errors: [] as string[], counts: COUNTS } } = {}) {
-  const runs: string[][] = [];
-  const connects: string[] = [];
+// A project folder /p in memory: `files` holds its files by path, and `calls` records each call to GedFire's server.
+// `imports` is what GedFire answers to an import; `connected: false` is a server that did not start.
+function folder(on, files: Record<string, string>, { connected = true, imports = { success: true, errors: [] as string[], counts: COUNTS } } = {}) {
+  const calls: { server: string; tool: string; args: Record<string, unknown> }[] = [];
   const at = (path: string) => path.replace(/\\/g, "/").replace(/^.*?\/p\//, "/p/");
-  on("mcp.connect", ($, e) => {
-    connects.push(e.server);
-    return { value: { isConnected: true, server: "plugin:slooth:gedfire" } };
+  on("mcp.connect", () => ({ value: connected ? { isConnected: true, server: "plugin:slooth:gedfire" } : { isConnected: false, reason: "failed", message: "Connection closed" } }));
+  on("mcp.call", ($, e) => {
+    calls.push(e);
+    return { value: { content: [{ type: "text", text: JSON.stringify(imports) }], isError: !imports.success } };
   });
   on("session.root", () => ({ value: "/p" }));
   on("fs.exists", ($, e) => ({ value: at(e.path) in files }));
@@ -19,16 +19,7 @@ function folder(on, files: Record<string, string>, { gedfire = "installed", impo
     files[at(e.path)] = e.text;
     return { value: undefined };
   });
-  on("process.run", ($, e) => {
-    if (gedfire === "missing") return { deny: "spawn gedfire ENOENT" };
-    runs.push(e.argv.slice(1));
-    const output = e.argv.indexOf("--output");
-    if (output >= 0) files[`/p/${e.argv[output + 1]}`] = "0 HEAD\n0 TRLR\n";
-    const call = e.argv.includes("import_gedcom");
-    const exitCode = call && !imports.success ? 1 : 0;
-    return { value: { exitCode, stdout: call ? JSON.stringify(imports) : "", stderr: "", isStdoutTruncated: false, isStderrTruncated: false } };
-  });
-  return { files, runs, connects };
+  return { files, calls };
 }
 
 const project = (targets: object) => JSON.stringify({ researchTargets: { purpose: "surnameStudy", importGedcom: null, ...targets } });
@@ -78,103 +69,56 @@ test("the purpose tool sends a folder with no project file to setup", async ($, 
   expect(JSON.stringify(await readPurpose($))).toContain("run the slooth:setup skill first");
 });
 
-test("a new surname study gets a tree with the named person, and the plugin's gedfire server connects in the same session", async ($, on) => {
-  const { files, runs, connects } = folder(on, { "/p/project.json": project({ startingPoint: { person } }) });
-  expect(JSON.stringify(await init($))).toContain("connected the gedfire server to master.ged");
-  expect(runs[1]).toEqual(["create", "--output", "master.ged", "--name", "Sarah Jane /Ashby/"]);
-  expect(connects).toEqual(["gedfire"]);
-  expect("/p/.mcp.json" in files).toBe(false);
-});
-
-test("a name suffix stays after the surname", async ($, on) => {
-  const { runs } = folder(on, { "/p/project.json": project({ startingPoint: { person: { ...person, name: "John Ashby Jr." } } }) });
-  await init($);
-  expect(runs[1]).toContain("John /Ashby/ Jr.");
+test("with no file to import, setup writes nothing to the tree, which GedFire makes", async ($, on) => {
+  const { files, calls } = folder(on, { "/p/project.json": project({ startingPoint: { person } }) });
+  expect(JSON.stringify(await init($))).toContain("by a reviewed changeset");
+  expect(calls).toEqual([]);
+  expect(Object.keys(files)).toEqual(["/p/project.json"]);
 });
 
 const pendingImport = (path: string) => ({ path, status: "pending", importedOn: null });
-const importCall = ["tools", "call", "import_gedcom", "--input", "master.ged", "--args", ".slooth/import.json"];
 const importOf = (files: Record<string, string>) => JSON.parse(files["/p/project.json"]).researchTargets.importGedcom;
 
-test("a new tree is seeded, the pending file is merged into it, and it is marked imported", async ($, on) => {
-  const { files, runs } = folder(on, {
+test("a pending file is merged through GedFire's server, once, and marked imported", async ($, on) => {
+  const { files, calls } = folder(on, {
     "/p/project.json": project({ startingPoint: { person }, importGedcom: pendingImport("/p/in/family.gdz") }),
     "/p/in/family.gdz": "zip",
   });
   const report = JSON.stringify(await init($));
-  expect(runs[1]).toEqual(["create", "--output", "master.ged", "--name", "Sarah Jane /Ashby/"]);
-  expect(runs[2]).toEqual(importCall);
-  expect(JSON.parse(files["/p/.slooth/import.json"]).sourcePath).toBe("/p/in/family.gdz");
+  expect(calls).toEqual([{ server: "plugin:slooth:gedfire", tool: "import_gedcom", args: { sourcePath: "/p/in/family.gdz", reportPath: "import-report.json", overwrite: true } }]);
   expect(report).toContain("2 new people, 1 already in the tree");
   expect(importOf(files).status).toBe("imported");
   expect(importOf(files).importedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
 
-test("a pending file is merged into a tree that already exists", async ($, on) => {
-  const { files, runs } = folder(on, {
-    "/p/project.json": project({ importGedcom: pendingImport("/p/source.ged") }),
-    "/p/source.ged": "0 HEAD\n0 TRLR\n",
-    "/p/master.ged": "mine",
-  });
-  await init($);
-  expect(runs).toEqual([["--version"], importCall]);
-  expect(importOf(files).status).toBe("imported");
-});
-
 test("an imported file is not imported again", async ($, on) => {
-  const { runs } = folder(on, {
-    "/p/project.json": project({ importGedcom: { path: "/p/source.ged", status: "imported", importedOn: "2026-01-02" } }),
-    "/p/master.ged": "mine",
-  });
+  const { calls } = folder(on, { "/p/project.json": project({ importGedcom: { path: "/p/source.ged", status: "imported", importedOn: "2026-01-02" } }) });
   await init($);
-  expect(runs).toEqual([["--version"]]);
+  expect(calls).toEqual([]);
 });
 
 test("a file GedFire refuses stays pending and its errors are reported", async ($, on) => {
   const { files } = folder(on, {
     "/p/project.json": project({ importGedcom: pendingImport("/p/source.ged") }),
     "/p/source.ged": "bad",
-    "/p/master.ged": "mine",
   }, { imports: { success: false, errors: ["a pointer does not resolve"], counts: null } });
   expect(JSON.stringify(await init($))).toContain("a pointer does not resolve");
   expect(importOf(files).status).toBe("pending");
 });
 
-test("a first person who is not in the file is reported", async ($, on) => {
-  folder(on, {
-    "/p/project.json": project({ startingPoint: { person }, importGedcom: pendingImport("/p/source.ged") }),
-    "/p/source.ged": "0 HEAD\n0 TRLR\n",
-  }, { imports: { success: true, errors: [], counts: { ...COUNTS, matchedPeople: 0 } } });
-  expect(JSON.stringify(await init($))).toContain("Sarah Jane Ashby was not found in the file");
-});
-
-test("a file to import that does not exist stops setup before the tree is made", async ($, on) => {
-  const { runs } = folder(on, { "/p/project.json": project({ startingPoint: { person }, importGedcom: pendingImport("/p/none.ged") }) });
+test("a file to import that does not exist is reported, and nothing is called", async ($, on) => {
+  const { calls } = folder(on, { "/p/project.json": project({ importGedcom: pendingImport("/p/none.ged") }) });
   expect(JSON.stringify(await init($))).toContain("does not exist");
-  expect(runs).toEqual([["--version"]]);
+  expect(calls).toEqual([]);
 });
 
-test("an existing tree is never overwritten, and other servers and options are kept", async ($, on) => {
-  const config = { mcpServers: { other: { command: "x" }, gedfire: { command: "gedfire", args: ["mcp", "--input", "old/tree.ged", "--policy", "p.json"] } } };
-  const { files, runs, connects } = folder(on, { "/p/project.json": project({}), "/p/master.ged": "mine", "/p/.mcp.json": JSON.stringify(config) });
-  await init($);
-  expect(files["/p/master.ged"]).toBe("mine");
-  expect(runs).toEqual([["--version"]]);
-  expect(connects).toEqual([]);
-  const servers = JSON.parse(files["/p/.mcp.json"]).mcpServers;
-  expect(servers.other).toEqual({ command: "x" });
-  expect(servers.gedfire.args).toEqual(["mcp", "--input", "master.ged", "--policy", "p.json"]);
-});
-
-test("a project naming no person cannot start an empty tree", async ($, on) => {
-  folder(on, { "/p/project.json": project({}) });
-  expect(JSON.stringify(await init($))).toContain("names no person");
-});
-
-test("a missing GedFire is reported and nothing is written", async ($, on) => {
-  const { files } = folder(on, { "/p/project.json": project({ startingPoint: { person } }) }, { gedfire: "missing" });
-  expect(JSON.stringify(await init($))).toContain("check that GedFire is installed");
-  expect(Object.keys(files)).toEqual(["/p/project.json"]);
+test("a gedfire server that did not start stops the import, which stays pending", async ($, on) => {
+  const { files } = folder(on, {
+    "/p/project.json": project({ importGedcom: pendingImport("/p/source.ged") }),
+    "/p/source.ged": "0 HEAD\n0 TRLR\n",
+  }, { connected: false });
+  expect(JSON.stringify(await init($))).toContain("not connected: Connection closed");
+  expect(importOf(files).status).toBe("pending");
 });
 
 test("every session is told that only GedFire edits a GEDCOM file", async ($, on) => {

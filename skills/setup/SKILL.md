@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up or change a Slooth family-history project — its name, a GEDCOM file or GEDZIP archive to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser saves the answers to project.json in the project folder, creates the master tree, connects the GedFire MCP server to it and loads the research purpose. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, the web sites, FamilySearch access or the tree to import.
+description: Set up or change a Slooth family-history project — its name, a GEDCOM file or GEDZIP archive to import once into the master tree, the kind of research (my ancestors, descendants, a surname study, a lineage proof or one question) with the people it starts from, an optional generations limit and surname restriction, and FamilySearch access — which every other Slooth skill works from. Opens a Welcome to Slooth page in Claude's browser saves the answers to project.json in the project folder, merges a file to import into the master tree through GedFire, and loads the research purpose. Use when the project folder has no project.json yet (another Slooth skill sends the user here first), when the user starts a new genealogy project, asks to set up or configure Slooth, or wants to change the kind of research, the people or surnames it covers, the web sites, FamilySearch access or the tree to import.
 ---
 
 # Slooth setup
@@ -33,9 +33,9 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
    - Claude reads the parts of the tree that it works on, and those go to Anthropic like the rest of the conversation.
 
    If the user agrees, run `dotnet tool install --global GedFire`, or without the .NET SDK the one-line installer at https://github.com/morrillonline/GedFire. If the user declines, say that setup cannot finish and that they can run it again, and stop.
-8. **Create the tree and connect GedFire.** Call the `mcp__slooth__init_project` tool. It never overwrites `master.ged`, and it merges a pending import into it. Tell the user what it reported, including a failure. After an import, read `project.json` again and run `sloothOpen` as in step 3 with it, so the page shows the file as processed; then tell the user that the people GedFire left out and the facts that differ are listed in `import-report.json`. Then delete the `.slooth` folder.
+8. **Merge a file to import.** Call the `mcp__slooth__init_project` tool. GedFire's server made `master.ged`, empty, when the session started, and this tool merges a pending import into it through that server; the research adds every other person by a reviewed changeset. Tell the user what it reported, including a failure. After an import, read `project.json` again and run `sloothOpen` as in step 3 with it, so the page shows the file as processed; then tell the user that the people GedFire left out and the facts that differ are listed in `import-report.json`. Then delete the `.slooth` folder.
 9. **Load the research purpose.** Run the research-purpose skill, on every run of setup. Its instructions replace any purpose file read earlier in this session, because the kind of research may have changed.
-10. **Confirm and begin.** Tell the user what was saved and describe the project in one sentence. Then begin the research at once, by the purpose file the research-purpose skill loaded: never ask the user to start a new session. If `init_project` reported that the gedfire server did not connect, tell the user why, and stop.
+10. **Confirm and begin.** Tell the user what was saved and describe the project in one sentence. Then begin the research at once, by the purpose file the research-purpose skill loaded: never ask the user to start a new session. If the GedFire tools are not available, because GedFire was installed in step 7 after this session started, ask the user to start a new session once, and stop.
 
 ## When the browser cannot open the page
 
@@ -43,7 +43,7 @@ If the browser is not available or refuses the `file:///` URL, ask the page's qu
 
 ## Rules
 
-- Write only `project.json` yourself; only the `init_project` tool writes `master.ged`. Never edit `project.json` outside setup: a change to the project means running setup again.
+- Write only `project.json` yourself; only GedFire writes `master.ged`. Never edit `project.json` outside setup: a change to the project means running setup again.
 - Never ask for, see or type a password. The user signs in to each account site themselves.
 - Keep every value exactly as the user entered it.
 - After a file is imported, the page shows its path read-only with the import date, so the user cannot change it or import it again.

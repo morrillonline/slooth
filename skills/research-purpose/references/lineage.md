@@ -25,6 +25,8 @@ Each lineage society publishes its own standard of proof, and the application mu
 The societies share these provisions. Meet them even before you read the standard:
 
 - Prove every parent-child link of the line, and the birth, marriage and death of each person on it, with dates and places.
+- Give each parent-child relationship of the line an elevated QUAY: at least one citation at QUAY 3, a record with primary information that states or clearly implies the link. A link whose best citation is lower, such as the owner's statement alone, is a gap in the application.
+- Other kinds of research do not track this directly: they cite the best source they know of.
 - Prove each fact with a record that traces back to a person who knew of the event, or to an institution that kept records at the time (a government, a church, a court, a funeral home). A family tree, a GEDCOM file or an index entry without its record is not proof.
 - For the recent generations, from about 1900, the societies ask for civil certificates of birth, marriage and death. These records are private: ask the owner for them.
 - Document the spouse of each person on the line, not only the person.
