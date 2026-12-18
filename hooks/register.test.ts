@@ -3,14 +3,20 @@ import { expect, test } from "claude-code/testing";
 const COUNTS = { matchedPeople: 1, newPeople: 2, ambiguousPeople: 0, heldPeople: 0, conflictingPeople: 0, filesMissing: 0 };
 
 // A project folder /p in memory: `files` holds its files by path, and `calls` records each call to GedFire's server.
-// `imports` is what GedFire answers to an import; `connected: false` is a server that did not start.
-function folder(on, files: Record<string, string>, { connected = true, imports = { success: true, errors: [] as string[], counts: COUNTS } } = {}) {
+// `imports` is what GedFire answers to an import; `answers` holds what other tools answer, by tool name, as a value or a
+// function of the call's arguments. `connected: false` is a server that did not start. A plugin file is at /plugin/.
+function folder(on, files: Record<string, string>, { connected = true, imports = { success: true, errors: [] as string[], counts: COUNTS }, answers = {} as Record<string, unknown> } = {}) {
   const calls: { server: string; tool: string; args: Record<string, unknown> }[] = [];
-  const at = (path: string) => path.replace(/\\/g, "/").replace(/^.*?\/p\//, "/p/");
+  const at = (path: string) => {
+    const p = path.replace(/\\/g, "/");
+    return p.includes("/p/") ? p.replace(/^.*?\/p\//, "/p/") : p.replace(/^.*\/skills\//, "/plugin/skills/");
+  };
   on("mcp.connect", () => ({ value: connected ? { isConnected: true, server: "plugin:slooth:gedfire" } : { isConnected: false, reason: "failed", message: "Connection closed" } }));
   on("mcp.call", ($, e) => {
     calls.push(e);
-    return { value: { content: [{ type: "text", text: JSON.stringify(imports) }], isError: !imports.success } };
+    const answer = answers[e.tool];
+    const value = answer === undefined ? imports : typeof answer === "function" ? answer(e.args) : answer;
+    return { value: { content: [{ type: "text", text: JSON.stringify(value) }], isError: answer === undefined && !imports.success } };
   });
   on("session.root", () => ({ value: "/p" }));
   on("fs.exists", ($, e) => ({ value: at(e.path) in files }));
@@ -134,6 +140,38 @@ test("a gedfire server that did not start stops the import, which stays pending"
   }, { connected: false });
   expect(JSON.stringify(await init($))).toContain("not connected: Connection closed");
   expect(importOf(files).status).toBe("pending");
+});
+
+// A starting person, @I1@, whose parents @I2@ and @I3@ are in the tree; her birth cites a record at QUAY 3.
+const PEDIGREE_RECORDS: Record<string, object> = {
+  "@I1@": { recordType: "person", xref: "@I1@", name: "Ann </script> Kelly", sex: "F", birth: { date: "3 SEP 1900", place: "Boston", citations: [{ quay: 3 }, { quay: null }] }, death: null, familyAsChild: { xref: "@F1@" } },
+  "@I2@": { recordType: "person", xref: "@I2@", name: "John Kelly", sex: "M", birth: { date: "1870", citations: [] }, death: null, familyAsChild: null },
+  "@I3@": { recordType: "person", xref: "@I3@", name: "Mary Byrne", sex: "F", birth: null, death: null, familyAsChild: null },
+  "@F1@": { recordType: "family", xref: "@F1@", husband: { xref: "@I2@" }, wife: { xref: "@I3@" } },
+};
+const pedigreeAnswers = {
+  research_brief: { generations: { people: [{ xref: "@I2@", generation: 1 }, { xref: "@I3@", generation: 1 }] } },
+  get_records: (args) => ({ records: args.xrefs.map((x: string) => PEDIGREE_RECORDS[x]) }),
+};
+const chartData = (html: string) => JSON.parse(html.match(/var DATA = (.*);/)[1]);
+const pedigree = ($, args) => $.tool.call({ tool: "mcp__slooth__pedigree_chart", ...args });
+
+test("the pedigree chart is written from GedFire's records into the chart page, with each parent link's evidence", async ($, on) => {
+  const { files, calls } = folder(on, { "/plugin/skills/research-purpose/assets/pedigree.html": "<script>var DATA = /*PEDIGREE_DATA*/null;</script>" }, { answers: pedigreeAnswers });
+  const { result } = await pedigree($, { xref: "@I1@", generations: 2, folder: "ann-ancestors" });
+  expect(result).toBe("/p/research-reports/ann-ancestors/pedigree.html");
+  expect(calls[0].args).toEqual({ xref: "@I1@", generations: { direction: "ancestors", count: 2 } });
+  const html = files["/p/research-reports/ann-ancestors/pedigree.html"];
+  expect(html).not.toContain("</script> Kelly");
+  const data = chartData(html);
+  expect(data.people["@I1@"]).toMatchObject({ name: "Ann </script> Kelly", generation: 0, birthQuay: 3, father: "@I2@", mother: "@I3@", birth: { date: "3 SEP 1900", place: "Boston" } });
+  expect(data.people["@I2@"]).toMatchObject({ generation: 1, birthQuay: 0, father: null, mother: null });
+});
+
+test("the pedigree chart refuses a folder outside research-reports/", async ($, on) => {
+  const { files } = folder(on, {}, { answers: pedigreeAnswers });
+  expect(JSON.stringify(await pedigree($, { xref: "@I1@", generations: 2, folder: "../elsewhere" }))).toContain("folder must be one folder name");
+  expect(Object.keys(files)).toEqual([]);
 });
 
 test("every session is told that only GedFire edits a GEDCOM file", async ($, on) => {

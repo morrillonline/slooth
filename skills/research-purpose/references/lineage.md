@@ -11,13 +11,47 @@ The settings are under `researchTargets` in `project.json`.
 - `ancestor`: the ancestor the society requires. The proof is done when a documented link reaches this person. Prove who the ancestor was, as the society defines that ancestor: name, dates, places and, where the society requires it, the service or event that qualifies them.
 - `society`: the lineage society the proof is for. Its standard of proof decides what the application needs (see "Society standards").
 
+## Intake
+
+- Say the line back to the owner, one generation to a line, from the applicant up to the ancestor, with each person's dates and places as the owner states them.
+- Find each person of the line in the tree with `find_person`. Add each person the tree does not hold from the owner's statement, cited as the owner's statement, by a changeset that casework drafts and the reviewer approves.
+- Ask the owner whether a society has already approved part of the line, and look for one yourself (see "Society standards"). Prove only the links below it, and cite the approval for the rest.
+- Ask the owner, in one message, for the applicant's own vital records and for the private civil records of recent generations. Cite each one as the owner gives it.
+
 ## Selecting targets
 
 - Pick the target people yourself, then pass them to GedFire, which makes each person's cards. Take GedFire's cards and points as given.
-- Find each person of the line in the tree. A person who is not in the tree yet is the first target: add them from the owner's statement, cited as the owner's statement.
-- The targets are the links of `line`, in order from the applicant: each target is the child of a link not yet proved. A pack holds the next links in order.
+- The targets are the links of `line`, in order from the applicant. A link is a child of the line and the child's parents.
 - Research the spouses and children of the people on the line as evidence for the line. Their records create points of correspondence (shared names, places, dates and associates) that tell a person of the line apart from others of the same name. Pick no other person.
 - The scope is the applicant, each person of `line`, the `ancestor`, and their spouses and children. Ask GedFire for the line's cards with `belowQuay: 3`, so that each birth, marriage and death of the line whose best citation is below QUAY 3 is a card (see "Society standards").
+
+## The loop
+
+Each link is one case, worked in order from the applicant.
+
+1. Work the next link not yet proved with `slooth:casework`. Its goal is the link: records that state or clearly imply that the child was the child of these parents, and the birth, marriage and death of each of them, with dates and places.
+2. Apply the case's approved changesets when the owner says to save, then take the next link.
+3. When a link cannot be proved, or the records contradict it, stop the line there: report the gap or the conflict, and never search for another parent.
+
+## Done
+
+- The proof is done when every link from the applicant to the `ancestor` rests on a citation at QUAY 3 that states or clearly implies it, and each person on the line has a documented birth, marriage and death, with the society's own requirements met.
+- The proof stops early when a link has no avenue left. Report it with each search that found nothing and the records that could still prove it.
+- In both cases, write the lineage report ("The lineage report"). It is the product of the proof. The research report that casework writes for each link stays with the case, as the record of how the link was researched.
+
+## The lineage report
+
+Write it in a form that the major societies accept (DAR, NSSAR and the General Society of Mayflower Descendants share it), and meet any rule of `society` that differs. Write it to `research-reports/<applicant>-lineage/lineage.md`.
+
+- Number the generations from the applicant, generation 1, up to the `ancestor`. Write nothing above the ancestor.
+- Give each generation the person's full name; the date and place of birth, marriage and death; and the spouse's full name with the dates and places of the spouse's birth and death. Write dates as `12 Oct 1788` and places from town to state or country, without abbreviations.
+- Give full dates and places for generations 1 to 3. From generation 4 up, give at least a date and place of birth or of death for each person.
+- Under each generation, list its documents. For each, give the full citation, the facts it proves (birth, marriage, death, or the link to the child in the generation below), and its QUAY.
+- Prove the child through whom descent is claimed in every generation. When a link rests on indirect evidence, give the proof argument after its documents.
+- For a generation that a society has already approved, cite the approved application or published genealogy, by its national number where it has one, and the record that connects it to the generation below.
+- Name each red flag and explain it in a note: a birth before the parents' marriage, or an age that does not fit, such as a father who died before the child's birth.
+- List each gap at the end: the generation, the fact or link not proved, and the record that could prove it. Name the records only the owner can supply, such as the applicant's birth certificate with the parents' names.
+- Keep a copy of each record in `research-reports/<applicant>-lineage/documents/`, from the page images the research saved in `page-views/`: one full-page image for each, without marks, with a file name that starts with its generation number.
 
 ## Society standards
 
@@ -33,10 +67,3 @@ The societies share these provisions. Meet them even before you read the standar
 - Document the spouse of each person on the line, not only the person.
 - A generation the society has already approved (in an earlier member's application, or in a society's published genealogy such as the Mayflower *Silver Books*) may not need proof again. Check for one first, and prove only the links below it.
 - DNA can support one link at most. It never replaces the records for the line.
-
-## Status: not supported yet
-
-This purpose's loop is not built yet.
-
-1. Stop and tell the owner that this kind of research is not ready yet.
-2. Offer `slooth:casework` for one generation of the line at a time.

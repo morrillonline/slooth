@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedigree chart</title>
+<style>
+  /* The setup page's paper, ink and teal; amber marks the frontier. */
+  :root {
+    --paper: #f8f5ed;
+    --ink: #182526;
+    --muted: #5c6862;
+    --line: #cdd3cb;
+    --accent: #0f6b63;
+    --accent-soft: #d9ebe4;
+    --frontier: #b45309;
+    --frontier-soft: #fdf1dc;
+    --font-serif: 'Times New Roman', Times, serif;
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+  main { padding: 28px 24px; }
+  header { border-bottom: 2px solid var(--ink); margin-bottom: 18px; padding-bottom: 14px; max-width: 1200px; }
+  h1 { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; margin: 0 0 6px; }
+  .summary { color: var(--muted); margin: 0; line-height: 1.45; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; align-items: center; }
+  .legend svg { vertical-align: middle; margin-right: 6px; }
+  .swatch { display: inline-block; width: 18px; height: 12px; border: 1px solid var(--frontier); background: var(--frontier-soft); vertical-align: middle; margin-right: 6px; }
+  .toolbar { margin: 0 0 14px; min-height: 34px; }
+  button { background: #fffef9; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); cursor: pointer; font: 600 0.9rem var(--font-sans); padding: 6px 12px; }
+  button:hover { background: var(--accent-soft); }
+  #chart { position: relative; }
+  #chart svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .box { position: absolute; width: 200px; height: 58px; background: #fffef9; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 3px; padding: 5px 8px; overflow: hidden; font-size: 0.78rem; line-height: 1.3; }
+  .box.female { border-left-color: #7a5c8f; }
+  .box.frontier { background: var(--frontier-soft); border-color: var(--frontier); border-left-color: var(--frontier); }
+  .box.empty { background: transparent; border: 1px dashed var(--line); color: var(--muted); font-style: italic; }
+  .name { font-weight: 700; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fact { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .more { position: absolute; right: 4px; bottom: 3px; padding: 0 6px; font-size: 0.75rem; }
+  @media print {
+    .toolbar, .more { display: none; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Pedigree chart</h1>
+    <p class="summary" id="summary"></p>
+    <div class="legend">
+      <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#182526" stroke-width="2"/></svg>Strong evidence for the link: the child's birth rests on a strong record</span>
+      <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#182526" stroke-width="2" stroke-dasharray="5 4"/></svg>Weaker evidence, or your own word</span>
+      <span><span class="swatch"></span>Frontier: parents not yet found</span>
+    </div>
+  </header>
+  <div class="toolbar" id="toolbar"></div>
+  <div id="chart"></div>
+  <noscript>This chart needs JavaScript to draw.</noscript>
+</main>
+<script>
+(function () {
+  "use strict";
+  // Written by Slooth's pedigree_chart tool from the tree, through GedFire.
+  var DATA = /*PEDIGREE_DATA*/null;
+  var COLUMNS = 5, BOX_W = 200, BOX_H = 58, GAP_X = 36, SLOT_H = 66;
+  var SVG = "http://www.w3.org/2000/svg";
+  var people = DATA ? DATA.people : {};
+  var trail = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function fact(label, f) {
+    if (!f || (!f.date && !f.place)) return null;
+    return label + " " + [readable(f.date), f.place].filter(Boolean).join(", ");
+  }
+
+  // A GEDCOM date as people write it: "03 SEP 1711" as "3 Sep 1711", "ABT 1614" as "about 1614".
+  var WORDS = { ABT: "about", EST: "estimated", CAL: "calculated", BEF: "before", AFT: "after", BET: "between", AND: "and", FROM: "from", TO: "to", INT: "interpreted" };
+  function readable(date) {
+    if (!date) return date;
+    return date.split(/\s+/).map(function (w) {
+      if (WORDS[w]) return WORDS[w];
+      if (/^[A-Z]{3}$/.test(w)) return w.charAt(0) + w.slice(1).toLowerCase();
+      if (/^0\d$/.test(w)) return w.slice(1);
+      return w;
+    }).join(" ");
+  }
+
+  // On the frontier: within the study's generations, with neither parent found.
+  function onFrontier(p) {
+    return !p.father && !p.mother && p.generation < DATA.generations;
+  }
+
+  function lifespan(p) {
+    var b = p.birth && p.birth.date, d = p.death && p.death.date;
+    return b || d ? " (" + (readable(b) || "?") + " – " + (readable(d) || "") + ")" : "";
+  }
+
+  // The chart from `root`, COLUMNS generations deep: each person with a known parent gets both parent slots (an unknown
+  // one is an empty box); a person with no parent known, or in the last column, is a leaf. Leaves take one row each, in
+  // order, and each person sits midway between the parents drawn beside it, so the chart is only as tall as the tree.
+  function layout(root) {
+    var nodes = [], row = 0;
+    function place(xref, c) {
+      var p = xref && people[xref];
+      var node = { xref: xref, p: p, c: c, parents: [] };
+      nodes.push(node);
+      if (p && c < COLUMNS - 1 && (p.father || p.mother)) {
+        node.parents = [place(p.father, c + 1), place(p.mother, c + 1)];
+        node.parents.forEach(function (parent) { parent.child = node; });
+        node.y = (node.parents[0].y + node.parents[1].y) / 2;
+      } else {
+        node.y = (row++ + 0.5) * SLOT_H;
+      }
+      return node;
+    }
+    place(root, 0);
+    return { nodes: nodes, rows: row };
+  }
+
+  function line(svg, d, dashed) {
+    var path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#182526");
+    path.setAttribute("stroke-width", "1.5");
+    if (dashed) path.setAttribute("stroke-dasharray", "5 4");
+    svg.appendChild(path);
+  }
+
+  function place(box, x, y) {
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+  }
+
+  function personBox(p, xref, root, isLast) {
+    var box = el("div", "box" + (p.sex === "F" ? " female" : "") + (onFrontier(p) ? " frontier" : ""));
+    box.title = p.name + lifespan(p);
+    box.appendChild(el("div", "name", p.name));
+    [fact("b.", p.birth), fact("d.", p.death)].forEach(function (t) { if (t) box.appendChild(el("div", "fact", t)); });
+    if (isLast && (p.father || p.mother)) {
+      var more = el("button", "more", "▸");
+      more.title = "Show the ancestors of " + p.name;
+      more.addEventListener("click", function () { trail.push(root); show(xref); });
+      box.appendChild(more);
+    }
+    return box;
+  }
+
+  function draw(root) {
+    var chart = document.getElementById("chart");
+    chart.textContent = "";
+    var tree = layout(root);
+    var columns = 1 + Math.max.apply(null, tree.nodes.map(function (n) { return n.c; }));
+    var height = tree.rows * SLOT_H;
+    var width = columns * (BOX_W + GAP_X);
+    chart.style.height = height + "px";
+    chart.style.width = width + "px";
+    var svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+    chart.appendChild(svg);
+
+    tree.nodes.forEach(function (node) {
+      var x = node.c * (BOX_W + GAP_X);
+      var box = node.p
+        ? personBox(node.p, node.xref, root, node.c === COLUMNS - 1)
+        : el("div", "box empty", node === node.child.parents[0] ? "Father not found" : "Mother not found");
+      place(box, x, node.y - BOX_H / 2);
+      chart.appendChild(box);
+      node.parents.forEach(function (parent) {
+        // An elbow from this box to the parent's: solid only when this person's birth record proves the link.
+        var x0 = x + BOX_W, mid = x0 + GAP_X / 2;
+        line(svg, "M" + x0 + " " + node.y + " H" + mid + " V" + parent.y + " H" + (x0 + GAP_X), !parent.p || node.p.birthQuay < 3);
+      });
+    });
+  }
+
+  function toolbar() {
+    var bar = document.getElementById("toolbar");
+    bar.textContent = "";
+    if (!trail.length) return;
+    var back = el("button", null, "◂ Back to " + people[trail[trail.length - 1]].name);
+    back.addEventListener("click", function () { show(trail.pop()); });
+    bar.appendChild(back);
+    if (trail.length > 1) {
+      var home = el("button", null, "Back to " + people[DATA.root].name);
+      home.style.marginLeft = "8px";
+      home.addEventListener("click", function () { trail = []; show(DATA.root); });
+      bar.appendChild(home);
+    }
+  }
+
+  function show(root) {
+    draw(root);
+    toolbar();
+    window.scrollTo(0, 0);
+  }
+
+  function summarize() {
+    var list = Object.keys(people).map(function (k) { return people[k]; });
+    var ancestors = list.filter(function (p) { return p.generation > 0; });
+    var links = list.filter(function (p) { return p.father || p.mother; });
+    var proved = links.filter(function (p) { return p.birthQuay >= 3; });
+    var frontier = list.filter(onFrontier);
+    var rootP = people[DATA.root];
+    // Generations as genealogists count them: the starting person is generation 1.
+    var depth = 1 + Math.max.apply(null, list.map(function (p) { return p.generation; }));
+    document.title = "Ancestors of " + rootP.name;
+    document.getElementById("title").textContent = "Ancestors of " + rootP.name + lifespan(rootP);
+    document.getElementById("summary").textContent =
+      depth + " generations: " + rootP.name + " and " + ancestors.length + (ancestors.length === 1 ? " ancestor. " : " ancestors. ") +
+      proved.length + " of " + links.length + " parent links rest on strong evidence. " +
+      frontier.length + (frontier.length === 1 ? " person is" : " people are") + " on the frontier.";
+  }
+
+  if (!DATA || !people[DATA.root]) {
+    document.getElementById("summary").textContent = "This chart holds no data. Ask Claude to write it again with Slooth's pedigree_chart tool.";
+    return;
+  }
+  summarize();
+  show(DATA.root);
+})();
+</script>
+</body>
+</html>

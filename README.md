@@ -74,6 +74,8 @@ A searching subagent hands its work to a fresh one after 35 searches, or once it
 
 Once a case has written its first finding, Slooth keeps it going: a turn that ends to ask whether to continue is sent back, until the question is answered, the budget is spent or the case waits on you for a sign-in, the save or a decision.
 
+At the end of each session of an ancestor study, Slooth draws your pedigree chart from the tree in `research-reports/<starting person>-ancestors/pedigree.html` and opens it: a solid line for each parent link that rests on strong evidence, a dashed one for weaker evidence, and the people whose parents are not yet found marked as the frontier. Click the arrow on a person in the last column to see their own ancestors.
+
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 
 ## Update
