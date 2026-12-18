@@ -17,6 +17,7 @@ The settings are under `researchTargets` in `project.json`.
 - Find each person of the line in the tree. A person who is not in the tree yet is the first target: add them from the owner's statement, cited as the owner's statement.
 - The targets are the links of `line`, in order from the applicant: each target is the child of a link not yet proved. A pack holds the next links in order.
 - Research the spouses and children of the people on the line as evidence for the line. Their records create points of correspondence (shared names, places, dates and associates) that tell a person of the line apart from others of the same name. Pick no other person.
+- The scope is the applicant, each person of `line`, the `ancestor`, and their spouses and children. Ask GedFire for the line's cards with `belowQuay: 3`, so that each birth, marriage and death of the line whose best citation is below QUAY 3 is a card (see "Society standards").
 
 ## Society standards
 
@@ -35,7 +36,7 @@ The societies share these provisions. Meet them even before you read the standar
 
 ## Status: not supported yet
 
-The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
+This purpose's loop is not built yet.
 
-1. Stop and tell the owner that the pipeline runs only a surname study today.
+1. Stop and tell the owner that this kind of research is not ready yet.
 2. Offer `slooth:casework` for one generation of the line at a time.

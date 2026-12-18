@@ -19,6 +19,10 @@ function folder(on, files: Record<string, string>, { connected = true, imports =
     files[at(e.path)] = e.text;
     return { value: undefined };
   });
+  on("fs.copy", ($, e) => {
+    files[at(e.to)] = files[at(e.from)];
+    return { value: undefined };
+  });
   return { files, calls };
 }
 
@@ -89,6 +93,17 @@ test("a pending file is merged through GedFire's server, once, and marked import
   expect(report).toContain("2 new people, 1 already in the tree");
   expect(importOf(files).status).toBe("imported");
   expect(importOf(files).importedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("a file outside the project folder is copied into imports/ and that copy is merged", async ($, on) => {
+  const { files, calls } = folder(on, {
+    "/p/project.json": project({ importGedcom: pendingImport("C:\\Users\\me\\Downloads\\family.ged") }),
+    "C:/Users/me/Downloads/family.ged": "0 HEAD\n0 TRLR\n",
+  });
+  await init($);
+  expect(files["/p/imports/family.ged"]).toBe("0 HEAD\n0 TRLR\n");
+  expect(calls[0].args.sourcePath).toBe("/p/imports/family.ged");
+  expect(importOf(files)).toMatchObject({ path: "C:\\Users\\me\\Downloads\\family.ged", status: "imported" });
 });
 
 test("an imported file is not imported again", async ($, on) => {

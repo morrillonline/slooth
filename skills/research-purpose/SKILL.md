@@ -30,11 +30,21 @@ A project has one kind of research, its **purpose**. The purpose decides who is 
 Every purpose runs the same steps. Its file gives what differs: whom to select as targets, the shape of its loop, and when the work is done.
 
 1. Read what is known: the tree with `research_brief`, and the findings and dead ends in `findings/`. A new session starts here, because the files hold the research, not the conversation.
-2. Select the targets by the purpose file.
+2. Select the targets by the purpose file, and get their cards from GedFire within the purpose's scope.
 3. Work each case with `slooth:casework`.
 4. Apply each case's approved changesets only when the owner says to save.
 5. Test whether the work is done by the purpose file, and start the loop again if it is not.
 6. Write the research report by `slooth:research-report`.
+
+## The scope in GedFire
+
+Pass the purpose's scope to each GedFire call that takes one, so that a card outside the scope is never dealt or paid.
+
+- A surname study passes its surnames as `studySurnames`.
+- Every other purpose passes `scopeXrefs` to `select_targets` (with `xrefs`) and `research_brief`: the people its file names as its scope.
+- To list ancestors or descendants, call `research_brief` on the person the study starts from with `generations` (`direction`, `count`, `surnames`). The listed people and their spouses are the scope.
+- Pass `belowQuay` only when the purpose file says to, because a low QUAY alone is no reason to research a fact again. A source that raises a fact's QUAY is paid in every purpose.
+- For a purpose without surnames, give `validate_changeset` and `draft_changeset` the cards of the scoped draw and no `studySurnames`.
 
 ## Rules
 

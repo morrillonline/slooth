@@ -17,10 +17,11 @@ The settings are under `researchTargets` in `project.json`.
 - Walk each line up from the starting person. On each line, the target is the earliest person whose parents are missing from the tree or rest only on the owner's statement. Pick the nearest generation first, across all lines, so the tree grows evenly.
 - Then pick the ancestors already in the tree who still have open cards (a missing date, place or spouse), nearest generation first.
 - Never pick a person beyond `generations`, or above a spouse whose surname `surnames` leaves out.
+- The scope is the starting person, the ancestors that `research_brief` lists for that person with `generations` `{ "direction": "ancestors", "count": <generations, or 30 when it is null>, "surnames": <surnames, when not empty> }`, and their spouses.
 
 ## Status: not supported yet
 
-The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
+This purpose's loop is not built yet.
 
-1. Stop and tell the owner that the pipeline runs only a surname study today.
+1. Stop and tell the owner that this kind of research is not ready yet.
 2. Offer `slooth:casework` for one named ancestor or question.

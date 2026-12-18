@@ -75,6 +75,19 @@ function describeImport(sourcePath, counts) {
   return `imported ${sourcePath} into ${TREE}: ${parts.join(", ")}; details in ${IMPORT_REPORT}`;
 }
 
+// GedFire reads only inside the tree's folder (4.2.28), so a file from elsewhere is first copied into imports/.
+function inside(root, path) {
+  const norm = (p) => p.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
+  return norm(path).startsWith(norm(root) + "/");
+}
+
+async function importable($, root, path) {
+  if (inside(root, path)) return path;
+  const copy = `${root}/imports/${path.split(/[\\/]/).pop()}`;
+  await $.fs.copy(path, copy);
+  return copy;
+}
+
 // The tree is GedFire's: its server makes an empty master.ged when the session starts (GedFire 4.2.27), and every person
 // in it comes by an import or a reviewed changeset. A pending GEDCOM import is merged into it, once.
 async function mergeImport($, root) {
@@ -84,7 +97,7 @@ async function mergeImport($, root) {
   const pending = targets.importGedcom?.status === "pending" ? targets.importGedcom : null;
   if (!pending) return `no file to import; the research adds each person to ${TREE} by a reviewed changeset`;
   if (!(await $.fs.exists(pending.path))) throw new Error(`the file to import does not exist: ${pending.path}`);
-  const counts = await importGedcom($, pending.path);
+  const counts = await importGedcom($, await importable($, root, pending.path));
   targets.importGedcom = { path: pending.path, status: "imported", importedOn: localDate(new Date()) };
   await writeJson($, projectFile, project);
   return describeImport(pending.path, counts);

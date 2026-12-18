@@ -8,13 +8,14 @@ The goal is an answer that meets the Genealogical Proof Standard, or a clear sta
 The settings are under `researchTargets` in `project.json`.
 
 - `question.about`: the person the question is about. Establish who this person was before you answer the question, because an answer about the wrong person of the same name is worse than no answer. What the owner states about the person is evidence; grade it with the evidence-grading skill.
-- `question.text`: the question as the owner wrote it.
+- `question.text`: the question as the owner wrote it, often followed by what the owner knows about the person: parents, spouses, children, places and family stories.
 
 ## Intake
 
 - Say the question back in precise words, with a name, a date range and a place.
 - If the question can be read in more than one way, ask the owner which one they mean before you search.
 - Find `question.about` in the tree with `find_person`. If the tree does not hold the person, make their record from the owner's statement, cited as the owner's statement, the first change of the case.
+- Take every fact the owner wrote in `question.text` as the owner's statement. Ask the owner at intake, in one message, only for a fact the search needs and the text does not give; do not stop later to ask what the owner already wrote.
 
 ## Selecting targets
 

@@ -189,7 +189,8 @@
         <span></span><span class="colhead">Name: first middle last</span><span class="colhead">Born</span><span class="colhead">Died</span>
       </div>
       <label class="label" for="questionText">Your question</label>
-      <textarea id="questionText" placeholder="e.g. Who were her parents?"></textarea>
+      <p class="help">Ask your question, then tell Slooth all you know about the person: their parents, spouses and children, where they were born, where they lived and moved, their work and religion, and any family stories. Slooth starts from what you write here, so the more you give, the fewer questions it asks you later.</p>
+      <textarea id="questionText" rows="6" placeholder="e.g. Who were his parents? He was born about 1842 in Ireland and came to Boston as a boy. He married Mary Walsh in 1866 in Lowell, Massachusetts, worked in the mills, and had five children. Family stories say his father died in the famine."></textarea>
     </div>
 
     <div class="block" data-for="ancestors descendants" hidden>
@@ -234,7 +235,7 @@
 
   <section>
     <h2><span class="step">2<span class="sr">.</span></span> Start from a tree you already have <span class="optional">(optional)</span></h2>
-    <p class="help">A GEDCOM file (.ged) or a GEDZIP archive (.gdz) with its photos, exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth merges it into your tree once, matching the people already there, and never changes the file itself.</p>
+    <p class="help">A GEDCOM file (.ged) or a GEDZIP archive (.gdz) with its photos, exported from Ancestry, FamilySearch, RootsMagic or any family-tree program. Slooth copies it into your project folder and merges it into your tree once, matching the people already there, and never changes your file itself.</p>
     <label class="label" for="importGedcom">Full path of the file</label>
     <input type="text" id="importGedcom">
     <p class="help" style="margin-top: 6px">Tip: in File Explorer, hold Shift, right-click the file and choose <b>Copy as path</b>, then paste it here.</p>
@@ -284,7 +285,8 @@
 
   <section>
     <h2><span class="step">4<span class="sr">.</span></span> About this project</h2>
-    <label class="label" for="project">Project name</label>
+    <label class="label" for="project">Project name <span class="optional">(optional)</span></label>
+    <p class="help">Leave it empty to use the name shown in the box.</p>
     <input type="text" id="project">
     <label class="label" for="website">Your family-tree website <span class="optional">(optional)</span></label>
     <p class="help">If you publish this tree online, name the site. Slooth never cites it as evidence, because it shows your conclusions, not the records behind them.</p>
@@ -572,27 +574,40 @@
   function collect() {
     var startingPoint = {};
     PEDIGREE.forEach(function (p) { startingPoint[p[0]] = readPerson(p[0]); });
+    var researchTargets = {
+      purpose: purpose(),
+      importGedcom: collectImport(),
+      startingPoint: startingPoint,
+      ancestor: readPerson("d-ancestor"),
+      spouse: readPerson("d-spouse"),
+      applicant: readPerson("l-applicant"),
+      line: collectLine(),
+      question: { about: readPerson("q-about"), text: $("questionText").value.trim() || null },
+      generations: collectGenerations(),
+      surnames: collectSurnames(),
+      region: $("region").value.trim() || null,
+      society: $("society").value.trim().replace(/\s+/g, " ") || null
+    };
+    $("project").placeholder = defaultProject(researchTargets);
     return {
       slooth: 1,
-      project: $("project").value.trim(),
+      project: $("project").value.trim() || defaultProject(researchTargets),
       masterGedcom: masterPath || null,
       website: collectWebsite(),
-      researchTargets: {
-        purpose: purpose(),
-        importGedcom: collectImport(),
-        startingPoint: startingPoint,
-        ancestor: readPerson("d-ancestor"),
-        spouse: readPerson("d-spouse"),
-        applicant: readPerson("l-applicant"),
-        line: collectLine(),
-        question: { about: readPerson("q-about"), text: $("questionText").value.trim() || null },
-        generations: collectGenerations(),
-        surnames: collectSurnames(),
-        region: $("region").value.trim() || null,
-        society: $("society").value.trim().replace(/\s+/g, " ") || null
-      },
+      researchTargets: researchTargets,
       webResources: collectSites()
     };
+  }
+
+  // The name a project gets when the user leaves Project name empty, made from the research it does.
+  function defaultProject(t) {
+    var who = function (person) { return person && person.name; };
+    if (t.purpose === "ancestors" && who(t.startingPoint.person)) return "Ancestors of " + t.startingPoint.person.name;
+    if (t.purpose === "descendants" && who(t.ancestor)) return "Descendants of " + t.ancestor.name;
+    if (t.purpose === "surnameStudy" && t.surnames.length) return listed(t.surnames.map(function (n) { return n.name; })) + " surname study";
+    if (t.purpose === "lineage" && who(t.ancestor)) return "Lineage proof to " + t.ancestor.name;
+    if (t.purpose === "question" && who(t.question.about)) return "Question about " + t.question.about.name;
+    return "My family history";
   }
 
   var TWINS = [["person", "s-person"], ["d-ancestor", "l-ancestor"]];
@@ -668,7 +683,6 @@
     }
     if (uses("ancestors descendants") && t.generations !== null && (typeof t.generations !== "number" || t.generations < 1 || t.generations > 30)) add("generations", "Use a whole number from 1 to 30, or leave it empty.");
     if (t.importGedcom && !/\.(ged|gdz|gedzip)$/i.test(t.importGedcom.path)) add("importGedcom", "The file name must end in .ged, .gdz or .gedzip.");
-    if (!s.project) add("project", "Give the project a name.");
     if (s.website && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s.website)) add("website", "Give the site's address, such as ashbyfamily.org.");
     var known = s.webResources.filter(function (w) { return w.group !== "added"; }).map(function (w) { return { name: w.name, host: siteHost(w.url) }; });
     addedRows().forEach(function (r) {

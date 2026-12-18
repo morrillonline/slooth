@@ -2,9 +2,8 @@
 
 ## Access
 
-- **Check the sign-in before the first search of a session.** Open `https://www.familysearch.org/en/` in the browser. A signed-in page shows the owner's name or initials at the top right; a signed-out one shows **Sign In**.
-- **When it shows Sign In, search nothing:** ask the owner to sign in in the browser, wait, and check again. A subagent reports "FamilySearch sign-in needed" and stops. Never sign in yourself or read a password.
-- **Use the signed-in browser** for search, record details, ark URLs, and attached images (`../access-lanes.md`). Stop and report a CAPTCHA or lockout.
+- **Sign-in check:** open `https://www.familysearch.org/en/` in the browser. A signed-in page shows the owner's name or initials at the top right; a signed-out one shows **Sign In**. Run it and act on it as the sign-in check in `../access-lanes.md` says.
+- **Use the signed-in browser** for search, record details, ark URLs, and attached images (`../access-lanes.md`).
 - **Do not script** login: the React SPA uses an Incapsula challenge and has no server-rendered form. Do not pursue the developer API: the free tier is sandbox-only, and production data requires partner certification (verified 2026-10-15).
 
 ## What to research

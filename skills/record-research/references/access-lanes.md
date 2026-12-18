@@ -22,5 +22,12 @@ Read this before the first search, and again before you call a source blocked.
 - Save a page image to a file and read the file when the source allows a direct fetch. A large image opened in the browser can freeze its screenshots.
 - Find a record through the site's index or transcription where one exists, and open the images that hold it. Never page through a whole collection image by image to look for a name.
 - Give expensive image reading to a subagent as one bounded task that returns the reading, the confidence and the reason for any doubt, so that the images stay out of your own context.
-- Check that the browser is signed in before the first browser task of a session. Never read or type a password. On a failed sign-in, a captcha or a challenge, show the owner the Browser pane and say what to do.
+
+## Sign-in check
+
+- Check the sign-in yourself before the first search of a session on a site that needs one, because a signed-out search returns less and looks like a negative.
+- Use the check in the site's source file. For a site without one, open a known record page and run one search in the same tab, and confirm both.
+- When the check fails, search nothing on that site: show the owner the Browser pane, name the site and the sign-in to do, wait, and check again. The owner's word alone does not replace the check.
+- A subagent cannot wait for the owner: it reports "<site> sign-in needed" and stops.
+- Never sign in yourself, and never read or type a password. On a captcha, a challenge or a lockout, show the owner the Browser pane, say what to do, and stop.
 - Pause a target that needs a sign-in while open-source work continues; never skip it silently. Use the owner's account as the owner would use it, and say in each such finding's notes that it came through the account. Name once any rule of the site that puts the account at risk, then follow the owner's direction.

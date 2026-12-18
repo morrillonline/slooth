@@ -107,6 +107,6 @@ and what its silence does and does not show. Use a table where one kind of searc
 <Copy this paragraph exactly; the owner approved it, and it never changes:>
 
 This report was prepared by an AI research assistant working at the client's direction. Every statement of fact in it rests on a record cited here, which the assistant read; no fact was drawn from the assistant's memory, and no source, search or result was invented.
-Each change to the client's family file was checked against its records by a second, independent AI reviewer before it was made.
+Before any change was made to the client's family file, a second, independent AI reviewer evaluated the evidence and reasoning for it against the Genealogical Proof Standard.
 The work follows the Board for Certification of Genealogists' *Genealogy Standards* and Code of Ethics, and, like any researcher's, its conclusions stand or fall on the evidence cited for them.
 ```

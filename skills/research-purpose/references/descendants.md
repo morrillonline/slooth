@@ -18,10 +18,12 @@ The settings are under `researchTargets` in `project.json`.
 - Work one generation at a time. The targets are the people of the earliest generation whose family is not complete: a person who lived to adulthood and whose marriages and children are not yet searched.
 - Pick the next generation only when every family of the generation before it is complete or has no avenue left.
 - Never pick a person beyond `generations`, or a person `surnames` leaves out (a daughter's spouse is in scope; her children are not).
+- The scope is the `ancestor` and `spouse`, the descendants that `research_brief` lists for the ancestor with `generations` `{ "direction": "descendants", "count": <generations, or 30 when it is null>, "surnames": <surnames, when not empty> }`, and their spouses.
+- A family is complete when GedFire deals it no New child card within the scope, or when no avenue is left.
 
 ## Status: not supported yet
 
-The pipeline cannot run this purpose yet, because its scripts select cards only by surname.
+This purpose's loop is not built yet.
 
-1. Stop and tell the owner that the pipeline runs only a surname study today.
+1. Stop and tell the owner that this kind of research is not ready yet.
 2. Offer `slooth:casework` for one named descendant or question.
