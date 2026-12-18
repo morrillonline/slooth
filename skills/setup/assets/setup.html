@@ -452,31 +452,58 @@
   var PERSON_RULES = "<span>Write a woman under her last name at birth.</span>" +
     "<span>Dates: <i>12 Mar 1861</i> · <i>Mar 1861</i> · <i>1861</i> · <i>about 1790</i> · <i>before 1800</i> · <i>after 1800</i> · <i>between 1790 and 1795</i></span>";
 
-  // Dates follow one grammar, saved in one spelling: [about|before|after] [[D] Mon] YYYY, or between DATE and DATE.
+  // Dates are read forgivingly and saved in one spelling: [about|before|after] [[D] Mon] YYYY, or between DATE and DATE.
+  // "18 december1937", "December 18, 1937", "18th Dec. 1937", "1937-12-18", "abt 1790", "c. 1790" and "1790-1795" all
+  // read; a date written all in numbers with slashes ("12/03/1937") is refused, because its day and month are ambiguous.
   var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  var MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  var QUALIFIERS = {
+    about: "about", abt: "about", circa: "about", ca: "about", c: "about", approx: "about", approximately: "about", around: "about",
+    before: "before", bef: "before", after: "after", aft: "after",
+  };
+  // A month named by at least its first three letters.
+  function monthOf(word) {
+    if (word.length < 3) return 0;
+    for (var i = 0; i < 12; i++) if (MONTH_NAMES[i].indexOf(word) === 0) return i + 1;
+    return 0;
+  }
   function parseDay(text) {
-    var m = /^(?:(\d{1,2}) +)?(?:([a-z]+)\.? +)?(\d{3,4})$/.exec(text);
-    if (!m || (m[1] && !m[2])) return null;
-    var year = +m[3], month = 0, day = m[1] ? +m[1] : 0;
-    if (m[2]) {
-      month = MONTHS.indexOf(m[2].slice(0, 3)) + 1;
-      var full = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"][month - 1];
-      if (!month || (m[2].length > 3 && m[2] !== full && m[2] !== "sept")) return null;
+    var iso = /^(\d{3,4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(text);
+    var year, month = 0, day = 0;
+    if (iso) {
+      year = +iso[1]; month = +iso[2]; day = iso[3] ? +iso[3] : 0;
+      if (month < 1 || month > 12) return null;
+    } else {
+      var w = text.split(" "), last = w.pop();
+      if (!/^\d{3,4}$/.test(last)) return null;
+      year = +last;
+      if (w.length === 2 && /^\d{1,2}$/.test(w[0])) { day = +w[0]; month = monthOf(w[1]); }
+      else if (w.length === 2 && /^\d{1,2}$/.test(w[1])) { month = monthOf(w[0]); day = +w[1]; }
+      else if (w.length === 1) month = monthOf(w[0]);
+      else if (w.length > 0) return null;
+      if (w.length > 0 && !month) return null;
     }
     if (day && (day < 1 || day > new Date(year, month, 0).getDate())) return null;
     var name = month ? MONTHS[month - 1].charAt(0).toUpperCase() + MONTHS[month - 1].slice(1) : "";
     return { text: (day ? day + " " : "") + (name ? name + " " : "") + year, key: year * 10000 + month * 100 + day };
   }
+  // Lower case; ordinals, commas and periods dropped; a space put between letters and digits that run together.
+  function tidy(text) {
+    return text.toLowerCase().replace(/^~\s*/, "about ").replace(/(\d)(st|nd|rd|th)\b/g, "$1")
+      .replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2")
+      .replace(/[,.]/g, " ").replace(/\s+/g, " ").trim();
+  }
   function parseDate(text) {
-    var s = text.trim().toLowerCase().replace(/\s+/g, " ");
-    var between = /^between (.+) and (.+)$/.exec(s);
-    if (between) {
-      var from = parseDay(between[1]), to = parseDay(between[2]);
+    var s = tidy(text);
+    var range = /^(?:between|bet|btw) (.+) (?:and|to|&|-) (.+)$/.exec(s) || /^(\d{3,4}) ?- ?(\d{3,4})$/.exec(s);
+    if (range) {
+      var from = parseDay(range[1]), to = parseDay(range[2]);
       return from && to && from.key < to.key ? "between " + from.text + " and " + to.text : null;
     }
-    var q = /^(about|before|after) (.+)$/.exec(s);
-    var day = parseDay(q ? q[2] : s);
-    return day ? (q ? q[1] + " " : "") + day.text : null;
+    var q = /^(\S+) (.+)$/.exec(s);
+    var qualifier = q && Object.prototype.hasOwnProperty.call(QUALIFIERS, q[1]) ? QUALIFIERS[q[1]] : null;
+    var day = parseDay(qualifier ? q[2] : s);
+    return day ? (qualifier ? qualifier + " " : "") + day.text : null;
   }
 
   // A date in the grammar is saved in its one spelling; anything else is kept as typed so problems() can name it.
@@ -605,7 +632,7 @@
       if (!person.name) add(id + "-name", "Give a name for the " + LABEL[id].toLowerCase() + ", or clear the dates.");
       else if (person.name.indexOf(",") >= 0) add(id + "-name", "Write the name of the " + LABEL[id].toLowerCase() + " first middle last, without a comma.");
       ["born", "died"].forEach(function (f) {
-        if (person[f] && parseDate(person[f]) !== person[f]) add(id + "-" + f, "Write the " + (f === "born" ? "birth" : "death") + " date of the " + LABEL[id].toLowerCase() + " like one of the examples below.");
+        if (person[f] && parseDate(person[f]) !== person[f]) add(id + "-" + f, "Slooth cannot read this " + (f === "born" ? "birth" : "death") + " date. Write the month as a word, such as 18 Dec 1937, or a year alone.");
       });
     };
     if (!t.purpose) add("purposes", "Choose who you are researching.");
