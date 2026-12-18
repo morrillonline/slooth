@@ -45,7 +45,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, with the study surnames of a surname study. It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
 - Set the budget from the price by [budget.md](references/budget.md).
-- Tell the owner the goal, the cards and the budget, and ask the owner to sign in to each account site the research will use ([agents.md](references/agents.md)). Keep no ledger and no plan file ([case-folder.md](references/case-folder.md)).
+- In one message, tell the owner the goal, the cards and the budget, and ask the owner to sign in to each account site the research will use and say "done", or say "skip" to search without it ([agents.md](references/agents.md)); never ask whether to start. Keep no ledger and no plan file ([case-folder.md](references/case-folder.md)).
 
 ## 2 — Plan
 

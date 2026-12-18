@@ -27,7 +27,8 @@ Read this before you dispatch an agent. Each agent reads far more than it report
 
 ## Sources that need a sign-in
 
-- Before the first search of a case, ask the owner to sign in in the browser to each account site the plan uses, and confirm it there, while the owner is present: a researcher agent cannot wait for a sign-in.
+- Before the first search of a case, ask the owner to sign in in the browser to each account site the plan uses and say "done", or say "skip" to leave that site out, while the owner is present: a researcher agent cannot wait for a sign-in.
+- After "done", confirm the sign-in in the browser; after "skip", search the other sites and name the skipped site in the report as a source not searched.
 - Run at most 6 browser searches at once, and only on sources that need no sign-in.
 - Run a search of a source that needs a sign-in only when no other agent uses that source, because such sources limit each account.
 - Before such a search, open one known record page and confirm the record, then run one search in the same tab and confirm the results.
