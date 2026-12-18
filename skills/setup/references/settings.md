@@ -49,6 +49,9 @@ Never rename or move either file, and never look for them anywhere else.
     { "name": "Internet Archive", "url": "https://archive.org/", "group": "free", "available": true },
     { "name": "National Archives Catalog", "url": "https://catalog.archives.gov/", "group": "unconfirmed", "available": false },
     { "name": "Find a Grave", "url": "https://www.findagrave.com/", "group": "blocked", "available": false }
+  ],
+  "sourceNotes": [
+    "The Ashby wills of 1700-1800 are printed in full in The Ashby Family, vol. 1 (archive.org: ashbyfamily01)"
   ]
 }
 ```
@@ -82,6 +85,7 @@ A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` 
 | `researchTargets.region` | string or `null` | A surname study: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
 | `researchTargets.society` | string or `null` | A lineage proof: the lineage society the proof is for, as the user wrote it (for example `Sons of the American Revolution`). Required for `lineage`. |
 | `webResources` | array | Every web site on the setup page, in page order, then every site the user added, each `{ "name", "url", "group", "available" }`. `name` is not empty and `url` is a full `http` or `https` address. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested), `blocked` (refuses automated searching, or asks AI agents to stay away) or `added` (a site the user added with **Add a website**; if it needs a login, the user signs in to it in Claude's browser). `available` is `true` for every `free` and `added` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
+| `sourceNotes` | array | The user's notes on where the study's records are, one string to a note, each not empty: a book that prints the family's wills, the page of an index where the study's surname begins. `[]` when there are none. Slooth gives them to each search as leads to records, never as evidence. |
 
 Each purpose uses these fields and no others:
 

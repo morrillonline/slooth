@@ -29,6 +29,14 @@ Read by `slooth:document-reading`. In the viewer:
 - When a region zoom does not magnify or the hand stays unreadable, use the viewer's own controls, found by reference (`find`): Zoom In, Zoom Out, Next Image and the image-number box. Some browsers ignore clicks and drags by position on the viewer, so do not try a position again after it fails once.
 - Make the viewer window large (`resize_window`, for example 1400 by 1000) before you judge an image. It can show a blank image for about four seconds, so read once more before you judge it blank, and stop after one retry.
 
+## When the viewer fails
+
+- An image address with `?i=N` can reload at another image. Open the film grid, open one thumbnail, then jump with the Image box. A double-click on a thumbnail can open a different image: read its number and type yours again.
+- The `zoom` action can freeze the viewer or time out. Use the Zoom In button found by reference, wait, then take a screenshot. A large image needs about nine seconds after a jump.
+- When screenshots come back grey or stop, resize the window and try once more, then open a new tab.
+- A film with locked thumbnails cannot be read online. Record it as work left undone: the owner can view it at a FamilySearch center or affiliate library.
+- On a marriage card, open the `3:1:` address without its `view=index` part. Close the Image Index panel at the foot, so that the whole card shows.
+
 ## A record's own image
 
 - Open the image that an indexed record links (its address holds `3:1:`) for each record you capture: the index leaves out whole columns and misreads names.

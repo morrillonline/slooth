@@ -254,6 +254,10 @@
     <div id="addedSites"></div>
     <button type="button" class="secondary" id="addSite">Add a website</button>
 
+    <h3><label for="sourceNotes">Notes on your sources</label> <span class="optional">(optional)</span></h3>
+    <p class="help">What you know about where your family's records are, one note to a line: a book that prints their wills, the page of an index where their surname begins. Slooth gives these notes to each search.</p>
+    <textarea id="sourceNotes" rows="4" placeholder="e.g. The Ashby wills of 1700-1800 are printed in full in The Ashby Family, vol. 1 (archive.org: ashbyfamily01)"></textarea>
+
     <details>
       <summary>Slooth also searches 8 free sites — see the list</summary>
       <h3>Works with Slooth</h3>
@@ -595,7 +599,8 @@
       masterGedcom: masterPath || null,
       website: collectWebsite(),
       researchTargets: researchTargets,
-      webResources: collectSites()
+      webResources: collectSites(),
+      sourceNotes: $("sourceNotes").value.split("\n").map(function (line) { return line.trim(); }).filter(Boolean)
     };
   }
 
@@ -891,6 +896,7 @@
     });
     $("addedSites").innerHTML = "";
     (s.webResources || []).filter(function (w) { return w.group === "added"; }).forEach(function (w) { addSite(w.name, w.url); });
+    $("sourceNotes").value = (s.sourceNotes || []).join("\n");
     applied = current();
     refresh();
     return "loaded";

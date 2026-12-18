@@ -4,7 +4,7 @@
 
 - **Sign-in check:** open `https://www.familysearch.org/en/` in the browser. A signed-in page shows the owner's name or initials at the top right; a signed-out one shows **Sign In**. Run it and act on it as the sign-in check in `../access-lanes.md` says.
 - **Use the signed-in browser** for search, record details, ark URLs, and attached images (`../access-lanes.md`).
-- **Do not script** login: the React SPA uses an Incapsula challenge and has no server-rendered form. Do not pursue the developer API: the free tier is sandbox-only, and production data requires partner certification (verified 2026-10-15).
+- **Do not script** login: the React SPA uses an Incapsula challenge and has no server-rendered form. Do not pursue the developer API: the free tier is sandbox-only, and production data requires partner certification.
 
 ## What to research
 
@@ -12,7 +12,7 @@
 - **Vital indexes:** state and county BMD indexes, including NH births to 1900 and MA and ME series.
 - **Find a Grave Index:** the legal bulk path to memorial names, dates, and places.
 - **Catalog microfilm:** search by place and record type for E1 town-clerk, probate, and deed images. Go straight to Catalog place+keyword search for a pre-1850 birth/baptism in a state with no vital-registration collection (e.g. colonial/early-republic New York): the structured record-search UI has nothing to index there, and its parent-name facets return tens of thousands of unfiltered hits.
-- **Never** use FamilySearch Full-Text Search, by script or by page. FamilySearch allows an account only a small number of full-text searches a day (owner's report, 2026-12-08), and nothing here counts them, so one search session can pass the limit; a refusal puts the owner's whole account at risk. Read probate, deed, and court records through the Catalog and the image viewer.
+- **Never** use FamilySearch Full-Text Search, by script or by page. FamilySearch allows an account only a small number of full-text searches a day, and nothing here counts them, so one search session can pass the limit; a refusal puts the owner's whole account at risk. Read probate, deed, and court records through the Catalog and the image viewer.
 - **Research Wiki** county and place articles (`familysearch.org/wiki/en/<County>,_<State>_Genealogy`): FamilySearch's own place-authority source. Use it whenever a lead asks you to verify a place name against a county or gazetteer authority. It is already in scope; never reach outside it for Wikipedia or a Census lookup.
 
 ## Structured search
@@ -22,12 +22,13 @@
 - **Countertest** each facet before you trust it: note the hit count, remove the facet, re-run, compare. Do this before treating a 0-hit as a real negative or a small list as complete. Log a zero-hit query and retry broadly before concluding absence.
 - **Pad** `q.birthLikeDate` and `q.deathLikeDate` windows by at least ±2 years.
 - **Do not let** an uncited `ABT` estimate narrow the first query. Add it only after a broad name and padded-year query overflows.
-- **Do not use** `q.birthLikePlace`, `q.deathLikePlace`, or unselected free-text place combobox values. Search by name and padded year, then inspect place in the results.
+- **Do not use** `q.birthLikePlace`, `q.deathLikePlace`, or unselected free-text place combobox values. Search by name and padded year, then inspect place in the results. The exceptions are the shapes in [familysearch-searches.md](familysearch-searches.md).
 - **Use** `q.residenceLikePlace` as a state filter when census residence provides an anchor, and to disambiguate a top same-name hit (never trust rank alone). Countertest it — it can collapse a county name to one same-named township inside it.
 - **Do not trust** the combined `q.fatherGivenName`/`q.motherGivenName` filters. They return 0 hits, even against records verified to carry both fields. Search by given name and surname alone. Read the Parents column by eye.
+- **Use** a parent facet only in the shapes of [familysearch-searches.md](familysearch-searches.md).
 - **Verify** that each parent facet appears as an active filter chip; when it does not, load 100 results and search the page for the parent's name instead of paging.
 - **Do not trust** a `q.spouseGivenName`/`q.spouseSurname`/`q.marriageLikeDate`+`q.marriageLikePlace` facet's result count, or a `q.deathLikeDate` facet's, without a countertest.
-- **Scope a census search** with `f.collectionId`: 1910 = 1727033, 1920 = 1488411, 1930 = 1810731, Find a Grave Index = 2221801 (verified 2026-09-30; read the id from the page's own facet if a filter returns nothing).
+- **Scope a census search** with `f.collectionId`, from the verified ids in [familysearch-searches.md](familysearch-searches.md); read the id from the page's own facet if a filter returns nothing.
 - **Skip** the cross-collection Historical Record Search for a rare given name — it silently mishandles it: `q.givenName=<rare>&q.surname=<surname>` (no exact) can return hundreds of thousands of loose fuzzy matches on similar-sounding names with the target name itself nowhere visible; both fields `.exact=true` can return 0; surname-only-exact can collapse the given name to first-initial matching. Go straight to (a) a collection-scoped search inside a specific title opened via its own catalog page, or (b) Family Tree search, treating any tree hit as a lead only. Sanity-check every navigate on this endpoint with a manual results-count check — narrowing facets (marriage-date+place, spouse-surname) can intermittently redirect to a bare homepage or a generic error page instead of results, independent of the given-name issue.
 
 ## Reading results and pages

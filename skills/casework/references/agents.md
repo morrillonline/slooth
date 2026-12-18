@@ -14,6 +14,7 @@ Read this before you dispatch an agent. Each agent reads far more than it report
 ## The task
 
 - Give each agent its task as its prompt: the goal, the cards that it works with their points and steps, the plan's records for them, the files to read first (the findings folders and the earlier reports), where to write, and what to report.
+- Give a researcher, in its task, each of the project's `sourceNotes` that bears on its search, as leads to records.
 - Ask the agent for a short report: each card answered or not, one Register-style paragraph for each person, and each blocker. The findings hold the detail.
 - Pass no model: each agent's definition sets its model, and a model that you pass replaces it.
 

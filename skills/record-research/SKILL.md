@@ -17,6 +17,9 @@ Read each file at its moment, and follow it.
 |---|---|
 | Before the first search | [access-lanes.md](references/access-lanes.md); again before you call a source blocked |
 | Planning a gap | [record-selection.md](references/record-selection.md), the gap's section; [locality-analysis.md](references/locality-analysis.md) for a new place or period, and before you treat absence as evidence |
+| A gap in Massachusetts or New Hampshire before about 1800 | [new-england-colonial.md](references/new-england-colonial.md), then [new-england-films.md](references/new-england-films.md) for the film of a volume |
+| A gap after 1850, or an index entry that looks complete | [collections-by-place.md](references/collections-by-place.md) |
+| A FamilySearch name search that finds nothing, or too much | [familysearch-searches.md](references/sources/familysearch-searches.md) |
 | Choosing a source | [source-catalog.md](references/source-catalog.md), then the source's own file below |
 | Reading a record | `slooth:document-reading` |
 | A FamilySearch film or record image | [film-images.md](references/film-images.md) |
@@ -39,6 +42,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 ## Search
 
 - Climb the record ladder for the gap, in the person's place and period, before you call it a failure. A good find that does not answer the gap does not end the ladder.
+- Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
 - Start from the anchors, not from a national name search: a national search buries the person among namesakes.
 - Try maiden and married surnames and the spellings the study lists.
 - Read the full record before you reject a candidate; a snippet is not a record.

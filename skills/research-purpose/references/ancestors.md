@@ -1,6 +1,7 @@
 # My ancestors
 
-An ancestor study traces one person's family back through all of their lines: two parents, four grandparents, eight great-grandparents, and so on. The goal is depth on every line. Prove each parent link before you research the parents above it on that line, because a wrong parent puts every ancestor above that person in the wrong family. Siblings, cousins and other relatives are evidence, not targets: research them when their records name or identify an ancestor.
+An ancestor study traces one person's family back through all of their lines: two parents, four grandparents, eight great-grandparents, and so on. The goal is depth on every line.
+Prove each parent link before you research the parents above it on that line. A wrong parent puts every ancestor above that person in the wrong family. Siblings, cousins and other relatives are evidence, not targets: research them when their records name or identify an ancestor.
 
 ## Settings
 
@@ -12,8 +13,8 @@ The settings are under `researchTargets` in `project.json`.
 
 ## Intake
 
-- Say the starting person, and the parents and grandparents the owner knows, back to the owner, with each one's dates and places as the owner states them.
-- Find each of them in the tree with `find_person`. Add each person the tree does not hold from the owner's statement, cited as the owner's statement, by a changeset that casework drafts and the reviewer approves.
+- Tell the owner the starting person and the parents and grandparents that the owner knows. Give each one's dates and places as the owner states them.
+- Find each of them in the tree with `find_person`. Add each person that the tree does not hold, cited as the owner's statement, by a changeset that casework drafts and the reviewer approves.
 - Ask the owner, in one message, for the private records of the living and the recent generations: birth, marriage and death certificates the family holds.
 
 ## Selecting targets
@@ -23,7 +24,7 @@ The settings are under `researchTargets` in `project.json`.
 - The frontier is the people of the scope whose parents are missing from the tree: GedFire's New parent cards. Parents that a reviewed changeset adds are proved by that review, and join the frontier then.
 - Never wait for the rest of the generation: the rule to prove each parent link first holds on each line, not across a generation.
 - Take the targets from the frontier nearest generation first, so the tree grows evenly, and by GedFire's points within a generation. Then take the open cards (a missing date, place or source) of the ancestors already proved, nearest generation first.
-- The number of ancestors doubles with each generation, so never select a whole generation. Ask GedFire for the cards of the nearest open generation, at most 500 people at a time, and take only the cases the session's budget allows.
+- The number of ancestors doubles with each generation, so never select a whole generation. Ask GedFire for the cards of the nearest open generation, at most 500 people at a time. Take only the cases that the session's budget allows.
 - Never pick a person beyond `generations`, or above a spouse whose surname `surnames` leaves out.
 
 ## The loop
@@ -39,7 +40,8 @@ A new session starts from the tree, so the work needs no list of its own.
 ## Done
 
 - The study is done when every line has reached `generations`, or has no avenue left. With no limit, it is never done: each session ends at its budget.
-- At the end of each session, write the casework research report for each case, then the ancestor summary ("The ancestor summary"), then the pedigree chart: call `mcp__slooth__pedigree_chart` with the starting person's xref, `generations` (30 when it is null) and the summary's folder name, and open the file it returns in Claude's browser.
+- At the end of each session, write the casework research report for each case. Then write the ancestor summary ("The ancestor summary").
+- Then draw the pedigree chart: call `mcp__slooth__pedigree_chart` with the starting person's xref, `generations` (30 when it is null) and the summary's folder name. Open the file that it returns in Claude's browser.
 
 ## The ancestor summary
 

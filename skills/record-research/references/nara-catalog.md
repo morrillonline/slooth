@@ -22,6 +22,7 @@ Best for: Revolutionary War pension and bounty-land files (each holds sworn decl
 - One page costs one `navigate` and one read. Never read a whole file. Open page 1 for the jacket (soldier, file number, residence), then the first narrative page (usually page 3), then only pages whose needs are clear from the names line or the jacket.
 - Jacket and index cards say what the pages hold; declarations, affidavits by neighbors, and widow's applications name the family.
 - A page with no transcription has no text in the panel: log `no transcription` and read the whole page on the image, by `slooth:document-reading`. The header's `X / N have Transcriptions` count can be wrong: the panel may hold only the names line, so every page is an image read.
+- A page can answer "The requested image could not be found": record that page as not read.
 
 ## Read a page image
 

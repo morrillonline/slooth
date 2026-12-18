@@ -2,7 +2,7 @@
 
 - **Use** the unsigned browser lane. Never fetch Find a Grave by a script or a shell command: not a search, a memorial page or a photo file.
 - **Respect** robots.txt, site terms, and the scripted search endpoint's 403 response.
-- **Expect** an intermittent Cloudflare challenge in the browser (it blocked one run and not another on 2026-09-30). Stop on a challenge and never bypass it; use the FamilySearch Find a Grave Index ([familysearch.md](familysearch.md)) for the same names and dates.
+- **Expect** an intermittent Cloudflare challenge in the browser. Stop on a challenge and never bypass it; use the FamilySearch Find a Grave Index ([familysearch.md](familysearch.md)) for the same names and dates.
 - **Use** the Find a Grave Index in [familysearch.md](familysearch.md) (or Ancestry, with an account) for bulk work, and live memorials only for targeted stone-photo and inscription review.
 - **Search** `/memorial/search` with `firstname`, `lastname`, and `deathyear`.
 - **Adjust** years with `deathyearfilter=<±n>` or the equivalent birth-year fields.
@@ -16,3 +16,10 @@
 - **Search** married women under married surnames derived from their FAM records.
 - **Use** an exact known spouse on the memorial as corroboration with the date match.
 - **Read** result and cemetery sweeps with `read_page(filter:'all')`, never `filter:'interactive'`: it omits rendered memorial links.
+- **Open** every photo on a memorial, also on one with no text: a photo can hold a printed obituary, a pension card, a shared stone with the spouse's exact dates, or a family monument with every spouse.
+- **Open** a photo by clicking its thumbnail on the memorial page, wait about nine seconds, then take a screenshot and zoom. A direct image address can stall the browser.
+- **Read** the stone, not the memorial's heading or typed inscription: they can differ from the stone in a name or a year.
+- **Read** a long biography in full from the `#fullBio` element: the page cuts it at "Read More".
+- **Never** guess a `locationId`: a guessed county code returns another county, and a `location=` text without a valid id is ignored. A sponsored "Honoring" row can be the only hit of an empty search.
+- **Add** `includeMaidenName=true` to find a wife under her maiden and married names together.
+- **Follow** a child's memorial to the parents: its family block links them, and a parent with no family links can still share a stone on the `/photo` tab.

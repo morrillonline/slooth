@@ -17,6 +17,8 @@ Read this before the first search, and again before you call a source blocked.
 - Add to the same batch the other pages you already mean to open, such as several records from one results list.
 - Take page text from `get_page_text`, not from `javascript_tool` output, which stops at about 1,000 characters. For a FamilySearch results page or a long page, use the page readers ([page-readers.md](page-readers.md)).
 - Never change or re-encode text to get it past a `[BLOCKED: …]` answer, because the block is a safety control. Read the page with `get_page_text`, or return only the identifier you need, and report the block.
+- Write a script or a long capture spec to a file with the Write tool, then run it. A shell here-document that holds apostrophes can fail to parse, and one with no body can hang the shell.
+- On Windows, set `PYTHONIOENCODING=utf-8` before a script prints page text: the default code page fails on many characters.
 - To read a long script result, write it into an `<article>` at the top of the page, then call `get_page_text` in the same batch.
 - Keep script state on `window`, never in a `const`, which does not last between calls. A navigation removes the page's scripts, so search in one tab and open records in a second tab.
 - Save a page image to a file and read the file when the source allows a direct fetch. A large image opened in the browser can freeze its screenshots.

@@ -55,3 +55,29 @@ Read this before you write a finding. A finding is GedFire's finding file: one r
 "persons": [ { "role": "subject", "name": "Moses Marlow", "sex": "M", "deceased": true },
              { "role": "witness", "name": "Ezra Marlow", "sex": "M", "minAge": 14 } ]
 ```
+
+## A record already held
+
+- Before the first search, Grep `findings/` for the person's xref, the spouse's xref and the key of each record you mean to open. Another task can hold the record, or have claimed the card, without the index showing it yet.
+- To give another person or another fact a source from a record already held, write a new finding from that record with the person as `subject`. Use the held key with a suffix (`<key>#<given-name>`), and fetch nothing again.
+- On FamilySearch, a record's `1:1:` ark is one key and its `3:1:` image is another: capture every person and fact you need from a record in its first finding.
+- Write a finding for each record that your notes name before you finish, or leave the record out of the notes.
+
+## Shapes GedFire refuses
+
+Each of these costs a refused write and a retry. Write it right the first time.
+
+- `record.persons` holds exactly one `role: "subject"`; "head" and "other" do not count. Give each person `age` or `birthYear`, never both, and never a `birth` or `birthDate` key.
+- A placeholder `@NewI_…@` goes in `people` and as `placeholder` on the person, never as the person's `xref`.
+- `extract` holds no line break. A fact's `excerpt` is one unbroken phrase of the extract.
+- One quoted text carries one grade across facts, relations and cites: give each differently graded item its own `excerpt`.
+- A birth from a death, census, marriage or gravestone record is QUAY 1, information secondary. A derivative with secondary information is QUAY 1 at most; a derivative with primary information is QUAY 2 at most.
+- A text fact (`OCCU`, `RELI`, `PROP`, `DSCR`) with a `value` takes no place, and its date names a year, never a day.
+- An event without its own tag is `EVEN` with a `value` and `substructures: [{"tag": "TYPE", "value": "<kind>"}]`, such as "Military service". Put no date or place on the value.
+- `meta.sourceDate` is one date or one year, never a range such as `BET 1917 AND 1918`.
+- `source.name` holds no person's name and no parentheses: put a volume or years in `source.locator`.
+- `meta.transcription` always holds `disagreements`, an empty list when there are none. With `method: "agent-image-read"`, set `machineText: false`.
+- Each year a note names must stand in full in a cited extract: "1713-37" does not hold 1737, and a year spelled in words does not count.
+- A record whose `event.type` is death or burial needs a `DEAT` or `BURI` fact. For a citation-only capture of a marriage, give the event another type.
+- A marriage with no date and no place is `MARR` with `value: "Y"`. A fact does not take a dual date such as 1737/38: keep it in the extract and the note.
+- A finding needs at least one fact, relation or note. A biography note needs `cites`, also when it cites its own finding, and tells the life, never the record ("The census lists…").

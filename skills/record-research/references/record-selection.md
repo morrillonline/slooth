@@ -48,6 +48,10 @@ Read this when you plan a gap. A card names the gap; this page names the records
 
 For every record you rely on, open the image and read the entry yourself, by `slooth:document-reading`. Machine text finds the page; your reading, checked against it, is what you cite.
 
+- A compiled genealogy, a town history, a typescript, an abstract and an index are guides to records, not records. Find the record each one rests on, read it, and capture that record. Capture the guide alone only when the record is lost or out of reach, and name the record as work left undone.
+- Guides go wrong in known ways. A typescript misreads worn digits, and an abstract reads shillings as pounds. A compiled genealogy misdates a will by a year, and an index misreads a name past recognition.
+- An index place can be another place than the event's: the license county for a marriage held elsewhere, the land office for land in another county, the burial town for a death.
+
 ## By era (what exists)
 
 - **Before 1700:** town books, published vital records, probate, deeds, published genealogies and town histories (leads; cite what they cite).
