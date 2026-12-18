@@ -2,9 +2,10 @@
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
 // GedFire alone edits a GEDCOM file, and lets the plugin's GedFire server stand aside for a project that runs its own. It refuses a call to a record source until the agent has read that source's
-// record-research reference. It hands a long search session to a fresh subagent (handoff.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
+// record-research reference. It hands a long search session to a fresh subagent (handoff.js), keeps an open case going until its question is answered or its budget is spent (keep-going.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the two tools the skills call: research_purpose and init_project.
 
 import { registerHandoff } from "./handoff.js";
+import { registerKeepGoing } from "./keep-going.js";
 import { registerPageViews } from "./page-views.js";
 import { registerProgress } from "./progress.js";
 import { registerReadFirst } from "./read-first.js";
@@ -28,6 +29,7 @@ export const register = (on) => {
   registerProgress(on);
   registerReadFirst(on);
   registerHandoff(on);
+  registerKeepGoing(on);
   registerPageViews(on);
 
   on("classic.SessionStart", async ($, e, next) => {

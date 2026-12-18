@@ -72,6 +72,8 @@ Slooth keeps a copy of every page image a searcher reads, in `page-views/`, so a
 
 A searching subagent hands its work to a fresh one after 35 searches, or once its context reaches 150k tokens: every turn rereads the whole context, so a long search session grows dearer with each step.
 
+Once a case has written its first finding, Slooth keeps it going: a turn that ends to ask whether to continue is sent back, until the question is answered, the budget is spent or the case waits on you for a sign-in, the save or a decision.
+
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 
 ## Update

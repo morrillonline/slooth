@@ -45,7 +45,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, with the study surnames of a surname study. It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
 - Set the budget from the price by [budget.md](references/budget.md).
-- Tell the owner the goal, the cards and the budget. Keep no ledger and no plan file: the findings and the tree hold the research, and the case folder holds only its proposal and applies ([case-folder.md](references/case-folder.md)).
+- Tell the owner the goal, the cards and the budget, and ask the owner to sign in to each account site the research will use ([agents.md](references/agents.md)). Keep no ledger and no plan file ([case-folder.md](references/case-folder.md)).
 
 ## 2 — Plan
 
@@ -55,7 +55,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 
 ## 3 — Research
 
-- Research by `slooth:record-research`, and read each record by `slooth:document-reading`.
+- Research by `slooth:record-research`, and read each record by `slooth:document-reading`. Never stop to ask whether to continue: a finding is a step, not an end, and the case goes on to the answer or the end of its budget.
 - Dispatch the `slooth:researcher` agent for a search that is large or needs a sign-in, so that its pages and images stay out of your context ([agents.md](references/agents.md)).
 - Read every record for every person on it, because one record often answers the cards of several people.
 - Work the relatives' open cards, planned with the subject's cards, as far as the scope allows, until the budget is spent or no lead remains.
