@@ -1,6 +1,6 @@
 # Chronicling America — LOC newspapers, 1789–1963
 
-- **Call** the open LOC API. The classic `chroniclingamerica.loc.gov` API is retired and returns 404.
+- **Call** the open LOC API from the browser: open the API address in a tab, or fetch it from the page's own JavaScript. A direct fetch (`curl`) gets a Cloudflare 403. The classic `chroniclingamerica.loc.gov` API is retired and returns 404.
 - **GET** `https://www.loc.gov/collections/chronicling-america/?q=<terms>&fo=json&c=20&sp=<n>`: `c` is results per page and `sp` the page number.
 - **Read** hit count from `pagination.of`. `pagination.total` is the page count.
 - **Filter** years with `&dates=<y1>/<y2>`.

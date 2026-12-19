@@ -24,5 +24,11 @@ To choose which record to seek for a gap, read [record-selection.md](record-sele
 | Immigration / naturalization | NARA Catalog + AAD, FamilySearch collections | Ancestry passenger lists & naturalizations |
 | Canadian vitals (New Brunswick) | PANB vital statistics (index + images) | Ancestry Canada |
 | Canadian census (1851–1921) | Library and Archives Canada (index + images) | Ancestry Canada; FamilySearch |
+| Published town history, genealogy, printed vital records | Internet Archive, HathiTrust | Google Books |
+| Items held by libraries and archives across the US | DPLA (leads to the holding archive) | — |
+| County transcriptions: cemeteries, wills, town records | USGenWeb county sites | — |
+
+Read down the row for the record before you search: the first column is where the record is best held. Go to FamilySearch for a record it holds well (census, vital indexes, filmed probate and deeds), and to the row's other sites first when the record is theirs.
+Two empty searches on one site send you to the next site in the row.
 
 Each source's access, search mechanics, `recordKey`, citation form and pitfalls are in its own file under `sources/`, listed in SKILL.md.

@@ -26,7 +26,7 @@ The settings are under `researchTargets` in `project.json`.
 The question is one case, so the loop runs once.
 
 1. Work the case with `slooth:casework`, with the question as the owner's goal.
-2. Do not start a wave.
+2. Do not start a selection loop: the question is the only case.
 
 ## Done
 

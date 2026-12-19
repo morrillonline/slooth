@@ -12,5 +12,5 @@
 - **Search** Ancestry, Fold3, or FamilySearch for partner-indexed genealogy series, and cite the NARA record group as the original source.
 - **Retry** `www.archives.gov` over IPv4 if IPv6 resets.
 - **Use** the browser lane for AAD. Its web UI returns 403 to scripted clients.
-- **Use** DPLA (`dp.la`) only as a lead-generating aggregator.
-- **Call** the keyed `api.dp.la` API: the scripted web UI returns HTTP 202 with an empty body, and a missing or bad key returns 403 `invalid_api_key`.
+- **Use** DPLA (`dp.la`) only as a lead-generating aggregator. Its search and item pages load in the browser; an item from the National Archives links to its Catalog record ("View Full Item"), so read and cite the record there.
+- **Call** the keyed `api.dp.la` API from a script: the scripted web UI returns HTTP 202 with an empty body, and a missing or bad key returns 403 `invalid_api_key`.

@@ -42,21 +42,27 @@ Read a source's file before your first call to it in each session; Slooth refuse
 
 1. **State the question as a researcher would.** Name the person, the place, the period and the evidence already in hand: "Sarah, wife of Amos Chase of Gilmanton, born about 1812: who were her parents?"
 2. **Start from what is known.** Read the tree's record of the person and the family with `research_brief`, `get_record` and `find_person`, and read the findings your task lists. A finding already held can answer the gap with no search.
-3. **Write the plan before the first search.** List the records the gap calls for, each with the reason it should exist. A plan written after the search tends to justify what the search happened to find.
-4. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan. The plan never ends the search while there is more to learn.
+3. **Survey the place and period.** Find which records were kept there, by whom, and which survive: the jurisdiction and its boundary changes, the law, the churches and the migrations of the time ([locality-analysis.md](references/locality-analysis.md), the FamilySearch Research Wiki).
+4. **Write the plan before the first search.** List the records the gap calls for, each with the reason it should exist and the site that holds it best ([source-catalog.md](references/source-catalog.md)). A plan written after the search tends to justify what the search happened to find.
+5. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan. The plan never ends the search while there is more to learn.
 
 ## Search
 
 - Climb the record ladder for the gap, in the person's place and period, before you call it a failure. A good find that does not answer the gap does not end the ladder.
+- Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
+- Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
 - Start from the anchors, not from a national name search: a national search buries the person among namesakes.
 - Try maiden and married surnames and the spellings the study lists.
 - Read the full record before you reject a candidate; a snippet is not a record.
 - Sweep a structured source to exhaustion, in parts below its result limit.
+- Go past the indexes: most records are not indexed. When an index finds nothing for the place and period, browse the record itself, on film or in scans (the FamilySearch Catalog, an archive's images).
+- Seek also the record that could prove the working answer wrong, such as a death before the event or a second person of the name, because a conclusion stands only after it has been tested.
 - Record every search in a finding: a search that found nothing as a dead end, and the search that found a record in that record's finding ([findings.md](references/findings.md)). A search that failed or was blocked found nothing about the record: name it as work left undone.
 - Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)).
 - Move to the next source on the ladder when a source fails, and note the blocker.
-- Work the family before you finish ([family.md](references/family.md)).
+- Work the family before you finish ([family.md](references/family.md)). When direct searches fail, widen to the person's associates and neighbors: witnesses, sureties, the families on the census page, the people who moved with them.
+- Capture a widened search's record as a card of its own when it answers an in-scope person's gap: widening for the target also earns that person's points.
 - Make one or two requests a second at most, and back off after a 429 or 5xx answer.
 
 ## Finish a gap

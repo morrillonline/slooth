@@ -1,5 +1,5 @@
 // A subagent that searches for long hands its work to a fresh one. Every turn reads the whole context again, so a search
-// session grows dearer with each step: one researcher that ran to 294k tokens cost a third of a wave. A skill can tell a
+// session grows dearer with each step: one researcher that ran to 294k tokens cost a third of a session. A skill can tell a
 // searcher to hand over; it cannot skip a refused call. This refuses a subagent's further search once it has taken
 // MAX_STEPS searches, or once one of its turns reads MAX_CONTEXT tokens, and lets every other call run, so the searcher can
 // still write its findings and report back.
