@@ -50,12 +50,12 @@ export function caseBudget(brief, { goalCardTypes = [], followFamily = true } = 
   ];
 
   const researcher = [
-    `GOAL (${goalPoints} points, ${goalSteps} steps): ${subject.name} (${subject.xref}): ${listed(goalCards)}.`,
+    `GOAL (${goalPoints} points): ${subject.name} (${subject.xref}): ${listed(goalCards)}.`,
     ...(people.length
-      ? [`FAMILY (${familyPoints} points, ${familySteps} steps): work these cards with the goal's, and capture each one that a record you read answers.`,
+      ? [`FAMILY (${familyPoints} points): capture each of these cards that a record you read answers, and search for them too.`,
         ...people.map((p) => `- ${p.relation}, ${p.name} (${p.xref}): ${listed(p.cards)}`)]
       : []),
-    `BUDGET: ${totalSteps} steps (${goalSteps} for the goal, ${familySteps} for the family), and up to ${RECORDS_IN_HAND} more to read records already located.`,
+    `BUDGET: ${totalSteps} steps for all these cards, and up to ${RECORDS_IN_HAND} more to read records already located. Spend them to capture as many points as possible: some cards are hard or cannot be answered, and the points are in the ones that can.`,
   ].join("\n");
 
   return {

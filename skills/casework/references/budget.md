@@ -1,20 +1,18 @@
 # The budget
 
-Read this when you set the case's budget, and when you decide whether to stop an avenue. The `case_budget` tool computes "The size" from GedFire's brief: use its answer, not your own sum.
+Read this when you set the case's budget, and when you decide where to spend it. The `case_budget` tool computes "The size" from GedFire's brief: use its answer, not your own sum.
 
 ## The size
 
 - Count one step for each network round-trip: a page, a search or a fetch. A browser batch costs one step for each page that it opens.
 - Give each of the subject's cards 5 steps for each of its points. Raise the cards' total to 10, or cut it to 60, in proportion.
-- Give the family 6 steps for each relative with an open card in scope, when the research purpose lets the case follow the family. Cap the case at 100 steps, the goal's steps first.
-- Charge a search to the card that it was made for, and a search for a relative to the family's steps. Give a fresh researcher the steps left in its task.
+- Give the family 6 steps for each relative with an open card in scope, when the research purpose lets the case follow the family. Cap the case at 100 steps.
+- Count the steps of every researcher on the case together, because a hand-over never renews the budget. A fresh researcher never repeats an avenue that came back empty.
 - Treat work that needs more than one budget as two cases: answer what this case can answer, and name the next case in the report's recommendations.
 
-## Spread the budget
+## Spend the budget
 
-- Aim for the most points the case can earn, the family's extra credit included. Spend most of the budget on the cards that are easiest to capture, and little on a hard card that records may not answer.
-- Work every card on the list: when a card gives nothing in its share, write its dead ends, give it the status `searched, nothing found`, and go on to the next card.
-- Count the steps of every researcher on the case together. A hand-over never renews a budget, and a fresh researcher never repeats an avenue that came back empty.
+- Spend the budget to capture as many points as possible, the family's extra credit included. The goal's cards and the family's are one pool: some are hard or cannot be answered, and the points are in the ones that can.
 
 ## Records in hand
 

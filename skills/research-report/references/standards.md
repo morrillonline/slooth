@@ -14,7 +14,7 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: Sources relevant to the problem, and those that might challenge the findings, searched in a logical order; efficient next steps proposed.
 - Standards: 9, 11–19, 41; 58 (bullets 1–2); with DNA, 51, 53.
-- In the skill: The research itself is done before the report. Casework reads the record that tells a same-name rival apart while budget remains. The report shows its sources in order and proposes the next records, including any that could prove a conclusion wrong.
+- In the skill: The research itself is done before the report. Record-research reads the record that tells a same-name rival apart. The report shows its sources in order and proposes the next records, including any that could prove a conclusion wrong.
 
 ## RR3 Citations
 
@@ -68,7 +68,7 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: Each image complete, cited and cross-referenced; the report's parts safe from separation.
 - Standards: 8, 28, 71; 74 (bullet 10).
-- In the skill: Figures under each record found for the subject whose image was saved, together showing the whole entry, each with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
+- In the skill: Figures under each record found for the subject that the research saw on an image, together showing the whole entry, each with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
 
 ## RR12 Privacy
 

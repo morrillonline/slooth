@@ -1,14 +1,14 @@
 # Figures in a research report
 
 A figure is an image of a record, put in the report so that its reader can see the original and judge a reading for themselves.
-As the BCG sample report attaches the records it found, the report shows each original record found for the subject whose image was saved.
-It shows original sources only: "Genealogists give preference to original sources," and "derivative indexes and databases … best serve as finding aids to original sources" (BCG, "Skillbuilding: Grains of Salt: Analyzing Sources, Information, and Evidence").
+As the BCG sample report attaches the records it found, the report shows each record found for the subject that the research saw on an image.
+It shows the records themselves: "Genealogists give preference to original sources," and "derivative indexes and databases … best serve as finding aids to original sources" (BCG, "Skillbuilding: Grains of Salt: Analyzing Sources, Information, and Evidence").
 These rules apply *Genealogy Standards* Standards 8, 28 and 71 and rubric indicator RR11 ([standards.md](standards.md)).
 
 ## Which records
 
-- Give each record found for the subject a figure when its image was saved and its source class is `original` or `image copy`: the record itself, or an unaltered image of it, such as a register page, a will in a probate book, a deed or a gravestone.
-- Never show a derivative or an authored work, whatever it says: an index, a database entry, an abstract, a transcription, a printed book of vital records, a compiled genealogy or a county history. Quote or abstract it in the text, and show the original record when you have it.
+- Give a figure to each record found for the subject that the research saw on an image of the record itself, whatever its source class: a register page, a clerk's record book, a court file, a census sheet or a gravestone.
+- Never show an index, a database entry or a printed book, whatever it says. Quote or abstract it in the text, and show the record it points to when you have that record's image.
 - Show figures of the subject's records only, never of a record presented only in Additional Findings.
 - Show the whole item of interest: the entire entry, from its heading to its signatures, acknowledgment and recording. When it runs over pages or is too long for one view, show it in several figures, in order, that together leave nothing out.
 - Never show the same passage twice.

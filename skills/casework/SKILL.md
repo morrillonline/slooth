@@ -59,7 +59,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Dispatch the `slooth:researcher` agent for a search that is large or needs a sign-in, so that its pages and images stay out of your context ([agents.md](references/agents.md)).
 - Read every record for every person on it, because one record often answers the cards of several people.
 - Work the relatives' open cards with the subject's, as far as the scope allows. They are the case's extra credit, often most of its points, and the records found for the subject usually name them.
-- Stop an avenue by the rules in [budget.md](references/budget.md): never spend the whole budget on one record. Before research ends, read every record that a finding or a hand-over already points to ([budget.md](references/budget.md), "Records in hand").
+- Spend the budget by [budget.md](references/budget.md): capture as many points as possible, the family's included. Before research ends, read every record that a finding or a hand-over already points to ([budget.md](references/budget.md), "Records in hand").
 - Write each record as a finding at once, and each search that found nothing as a dead end with its terms, filters, range and the part read. A dead end shows only that the part read holds no entry, never that the event did not happen.
 
 ## 4 — Correlate

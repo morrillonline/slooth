@@ -24,12 +24,13 @@ test("the goal gets five steps a point, held to its ceiling, and each relative w
   expect(b.suppressed).toEqual([{ xref: "@I4@", name: "Person @I4@", cardType: "New child", reason: "out of study scope" }]);
 });
 
-test("the researcher's lines carry every family card and the step split", () => {
+test("the researcher's lines carry every family card and one budget for all of them", () => {
   const lines = caseBudget(brief()).researcher.split("\n");
-  expect(lines[0]).toBe("GOAL (16 points, 60 steps): Ezra Holt (@I1@): Enrich person 8, Biography 8.");
-  expect(lines[1]).toContain("FAMILY (40 points, 18 steps)");
+  expect(lines[0]).toBe("GOAL (16 points): Ezra Holt (@I1@): Enrich person 8, Biography 8.");
+  expect(lines[1]).toContain("FAMILY (40 points)");
   expect(lines).toContain("- child, Person @I3@ (@I3@): New spouse 10, Biography 8");
-  expect(lines.at(-1)).toBe(`BUDGET: 78 steps (60 for the goal, 18 for the family), and up to ${RECORDS_IN_HAND} more to read records already located.`);
+  expect(lines.at(-1)).toContain(`BUDGET: 78 steps for all these cards, and up to ${RECORDS_IN_HAND} more`);
+  expect(lines.at(-1)).toContain("capture as many points as possible");
 });
 
 test("a large household is held to the case's ceiling, after the goal", () => {

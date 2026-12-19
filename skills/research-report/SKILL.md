@@ -63,8 +63,8 @@ Give each section the detail its work needs: never shorten a report to fit a len
   Take each strength from the evidence, never from a review: name the reviewer's verdict on each change to the tree as its own fact, and where a part of an approved change rests on weaker evidence, give that part its own strength and name the research that could raise it toward proof or overturn it.
 - Name each denial and its reason, and what would answer it.
 - End the report's Conclusion with recommendations: the next records to search, in the order most likely to answer, each with why it should exist. Include any record that could prove a conclusion wrong.
-- Show each original record found for the subject whose image was saved as figures under it that show the whole entry; never an index, a compiled genealogy or a relative's record.
-  Read [the figure rules](references/figures.md) before you choose them.
+- Show each record found for the subject that the research saw on an image as figures under it that show the whole entry; never an index, a printed book or a relative's record.
+  Read [the figure rules](references/figures.md) first.
 
 ## Never
 

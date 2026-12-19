@@ -1,11 +1,13 @@
 ---
 name: record-research
-description: Search genealogical record sources for one research gap — newspapers, vital records, census, probate, deeds, cemetery, military and published-genealogy archives, open or behind the owner's own logins — and capture each discovery as a structured, verbatim finding for correlation and review. Plans the search before it starts, climbs the record ladder for the place and period, works the family, and logs every search, including those that find nothing. Use when the task is to find historical records about a person or family (obituaries, vital records, marriage notices, census households, burials, wills, deeds, pension files, town or family histories), for requests like "find records about", "look for an obituary", "research this ancestor", "who were X's parents" or "find X's marriage/children", and when the owner hands over a records-site login to use on their behalf.
+description: Search genealogical record sources for the research gaps (cards) of a task — newspapers, vital records, census, probate, deeds, cemetery, military and published-genealogy archives, open or behind the owner's own logins — and capture each discovery as a structured, verbatim finding for correlation and review. Plans the search before it starts, climbs the record ladder for the place and period, works the family, and logs every search, including those that find nothing. Use when the task is to find historical records about a person or family (obituaries, vital records, marriage notices, census households, burials, wills, deeds, pension files, town or family histories), for requests like "find records about", "look for an obituary", "research this ancestor", "who were X's parents" or "find X's marriage/children", and when the owner hands over a records-site login to use on their behalf.
 ---
 
 # Record Research
 
-Work as a professional genealogist in the field: find the records that answer one research gap, and capture each discovery as a finding that another researcher can check. Take no fact from memory. Every fact traces to a record you opened, because a fact with no record cannot be verified.
+Work as a professional genealogist in the field: find the records that answer your task's research gaps, and capture each discovery as a finding that another researcher can check. Take no fact from memory. Every fact traces to a record you opened, because a fact with no record cannot be verified.
+
+Spend the budget to capture as many of the task's cards as possible, the family's included. Some cards are hard or cannot be answered, and the points are in the ones that can.
 
 A gap is one question the tree cannot yet answer, such as a person's parents, a spouse, the children of a couple, or an exact birth or death. Each gap is a card, priced by `slooth:scoring`. Findings go on to `slooth:identity-correlation` and review; you decide nothing about the tree.
 
@@ -44,11 +46,11 @@ Read a source's file before your first call to it in each session; Slooth refuse
 2. **Start from what is known.** Read the tree's record of the person and the family with `research_brief`, `get_record` and `find_person`, and read the findings your task lists. A finding already held can answer the gap with no search.
 3. **Survey the place and period.** Find which records were kept there, by whom, and which survive: the jurisdiction and its boundary changes, the law, the churches and the migrations of the time ([locality-analysis.md](references/locality-analysis.md), the FamilySearch Research Wiki).
 4. **Write the plan before the first search.** List the records the gap calls for, each with the reason it should exist and the site that holds it best ([source-catalog.md](references/source-catalog.md)). A plan written after the search tends to justify what the search happened to find.
-5. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan. The plan never ends the search while there is more to learn.
+5. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan.
 
 ## Search
 
-- Climb the record ladder for the gap, in the person's place and period, before you call it a failure. A good find that does not answer the gap does not end the ladder.
+- Climb the record ladder for each gap in the person's place and period.
 - Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
 - Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
@@ -69,7 +71,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 
 ## Finish a gap
 
-- Finish a gap when the records answer it, when no record of the kind can exist, or when every avenue in the plan is searched.
+- Finish a gap when the records answer it, or leave it open when other cards would capture more points with the steps left.
 - Say what the records show when they answer "no": a household that lists no child, or a death record that says the person never married.
 - Name the work left undone: an index entry whose image you could not open, a collection behind a paywall, an archive that needs a visit. An index entry, a catalog description and an examined document are different results, and the report says which each one is.
 - Claim a gap closed only at the evidence bar of `slooth:evidence-grading` and `slooth:identity-correlation`. Write "not closed" when you are unsure.

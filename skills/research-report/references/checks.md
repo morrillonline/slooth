@@ -48,7 +48,7 @@ Review the finished report as an independent reviewer would: read it through onc
 
 ## 8. Figures
 
-- Each original record (or image copy) found for the subject whose image was saved has its figure under it ([figures.md](figures.md)); no figure shows a derivative, an authored work or a relative's record.
+- Each record found for the subject that the research saw on an image has its figure under it ([figures.md](figures.md)); no figure shows an index, a printed book or a relative's record.
 - Each figure, or each set of figures for one record, shows the whole entry, sits under its record, and is named in the text.
 
 ## 9. The earlier research

@@ -62,7 +62,7 @@ word for word as the family file holds it, in date order, introduced by one sent
 
 ![Figure <N>. <the record's full citation, with the film or image number>](figure-<N>.jpg)
 
-<A figure under each original record or image copy whose image was saved; none for an index or a compiled work (figures.md).>
+<A figure under each record the research saw on an image; none for an index or a printed book (figures.md).>
 
 #### Analysis
 
