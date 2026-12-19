@@ -76,6 +76,8 @@ Once a case has written its first finding, Slooth keeps it going: a turn that en
 
 At the end of each session of an ancestor study, Slooth draws your pedigree chart from the tree in `research-reports/<starting person>-ancestors/pedigree.html` and opens it: a solid line for each parent link that rests on strong evidence, a dashed one for weaker evidence, and the people whose parents are not yet found marked as the frontier. Click the arrow on a person in the last column to see their own ancestors.
 
+A descendant study works family by family, and judges a family complete by a record of the number of children, such as the 1900 or 1910 census count, recorded on the family in the tree. At the end of each session Slooth writes `research-reports/<ancestor>-descendants/descendants.md`, a descendants report in the Register system: each family numbered, each couple's life told, and each family's completeness stated with its record.
+
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 
 ## Update

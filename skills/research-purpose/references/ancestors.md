@@ -26,6 +26,7 @@ The settings are under `researchTargets` in `project.json`.
 - Take the targets from the frontier nearest generation first, so the tree grows evenly, and by GedFire's points within a generation. Then take the open cards (a missing date, place or source) of the ancestors already proved, nearest generation first.
 - The number of ancestors doubles with each generation, so never select a whole generation. Ask GedFire for the cards of the nearest open generation, at most 500 people at a time. Take only the cases that the session's budget allows.
 - Never pick a person beyond `generations`, or above a spouse whose surname `surnames` leaves out.
+- Skip a person of the frontier whose parents were searched with no avenue left, as the person's findings record, unless a finding newer than that search gives a new lead. Name the person in the summary's frontier with the records searched.
 
 ## The loop
 
@@ -35,7 +36,7 @@ Each case is one couple of the frontier: their parents, or the open cards of one
 2. Apply the case's approved changesets when the owner says to save. The parents it proves join the frontier.
 3. Select again from the tree, and work the next case, until the session's budget is spent.
 
-A new session starts from the tree, so the work needs no list of its own.
+A new session starts from the tree and the findings, so the work needs no list of its own.
 
 ## Done
 

@@ -174,6 +174,43 @@ test("the pedigree chart refuses a folder outside research-reports/", async ($, 
   expect(Object.keys(files)).toEqual([]);
 });
 
+// An ancestor, @I1@, and his wife @I2@ (@F1@) have two children: @I3@, who married @I6@ (@F2@) and had @I5@, and @I4@,
+// who has no family.
+const OUTLINE_RECORDS: Record<string, object> = {
+  "@I1@": { recordType: "person", xref: "@I1@", name: "Ezra Holt", sex: "M", birth: { date: "1712" }, death: null, familiesAsSpouse: [
+    { xref: "@F1@", spouseName: "Ann Lane", marriage: { date: "1738", place: "Andover" }, children: [{ xref: "@I3@", name: "Asa Holt", birthYear: 1739 }, { xref: "@I4@", name: "Ruth Holt", birthYear: 1742 }] }] },
+  "@I3@": { recordType: "person", xref: "@I3@", name: "Asa Holt", sex: "M", birth: null, death: null, familiesAsSpouse: [
+    { xref: "@F2@", spouseName: "Lucy Abbot", marriage: null, children: [{ xref: "@I5@", name: "Asa Holt", birthYear: 1765 }] }] },
+  "@I4@": { recordType: "person", xref: "@I4@", name: "Ruth Holt", sex: "F", birth: null, death: null, familiesAsSpouse: [] },
+  "@I5@": { recordType: "person", xref: "@I5@", name: "Asa Holt", sex: "M", birth: null, death: null, familiesAsSpouse: [] },
+  "@F1@": { recordType: "family", xref: "@F1@", husband: { xref: "@I1@" }, wife: { xref: "@I2@" } },
+  "@F2@": { recordType: "family", xref: "@F2@", husband: { xref: "@I3@" }, wife: { xref: "@I6@" } },
+};
+const outlineAnswers = {
+  research_brief: { generations: { people: [{ xref: "@I3@", generation: 1 }, { xref: "@I4@", generation: 1 }, { xref: "@I5@", generation: 2 }] } },
+  get_records: (args) => ({ records: args.xrefs.map((x: string) => OUTLINE_RECORDS[x]) }),
+};
+const outline = ($, args) => $.tool.call({ tool: "mcp__slooth__descendants_outline", ...args });
+
+test("the descendants outline numbers the carried-forward families in the Register system and lists every child", async ($, on) => {
+  const { files, calls } = folder(on, {}, { answers: outlineAnswers });
+  const { result } = await outline($, { xref: "@I1@", generations: 2, surnames: ["Holt"], folder: "ezra-holt-descendants" });
+  expect(result).toBe("/p/research-reports/ezra-holt-descendants/register-outline.json (2 numbered people)");
+  expect(calls[0].args).toEqual({ xref: "@I1@", generations: { direction: "descendants", count: 2, surnames: ["Holt"] } });
+  const data = JSON.parse(files["/p/research-reports/ezra-holt-descendants/register-outline.json"]);
+  expect(data.people.map((p) => [p.number, p.xref, p.generation])).toEqual([[1, "@I1@", 1], [2, "@I3@", 2]]);
+  expect(data.people[0].families[0]).toMatchObject({ spouse: { xref: "@I2@", name: "Ann Lane" }, marriage: { date: "1738", place: "Andover" } });
+  expect(data.people[0].families[0].children.map((c) => [c.roman, c.number])).toEqual([["i", 2], ["ii", null]]);
+  expect(data.people[1].line).toEqual([{ xref: "@I1@", name: "Ezra Holt", generation: 1 }]);
+  expect(data.people[1].families[0].children).toEqual([{ xref: "@I5@", name: "Asa Holt", birthYear: 1765, roman: "i", number: null, inStudy: true }]);
+});
+
+test("the descendants outline refuses a folder outside research-reports/", async ($, on) => {
+  const { files } = folder(on, {}, { answers: outlineAnswers });
+  expect(JSON.stringify(await outline($, { xref: "@I1@", generations: 2, folder: "../elsewhere" }))).toContain("folder must be one folder name");
+  expect(Object.keys(files)).toEqual([]);
+});
+
 test("every session is told that only GedFire edits a GEDCOM file", async ($, on) => {
   expect(await start($, on)).toContain("Never edit a GEDCOM file by hand");
 });
