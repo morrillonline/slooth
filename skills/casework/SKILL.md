@@ -44,7 +44,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Treat "find", "check" and "look into" as a request for an answer, and "add", "fix" and "record" as a request for a change to the tree too.
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, within the purpose's scope (`slooth:research-purpose`, "The scope in GedFire"). It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
-- Set the budget from the price by [budget.md](references/budget.md).
+- Set the budget with the `case_budget` tool, and give its GOAL, FAMILY and BUDGET lines to the first researcher unchanged. A budget sized by hand drops the household, which often holds most of the points.
 - Tell the owner the goal, the cards and the budget, and start; never ask whether to start. Before the first search of a site that needs a sign-in, check the sign-in yourself ([agents.md](references/agents.md)). Keep no ledger and no plan file ([case-folder.md](references/case-folder.md)).
 
 ## 2 — Plan

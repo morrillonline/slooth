@@ -27,7 +27,7 @@ Each case is one person and the household around them, with every card GedFire d
 
 - Take the cases of a session in this order, and stop at the session's budget:
   1. People the owner names for the session, or in `sourceNotes`. When the owner names a list instead (a file of people in order), take its next people whose last column is empty, and write the session's date in that column for each person worked.
-     - Make the card types the list names each person's goal.
+     - Make the card types the list names each person's goal: pass them to `case_budget` as `goalCardTypes`.
      - Keep the household's cards in the case. A record that answers the goal often opens points for the family.
   2. The people that the last session's applies added to the tree, from the study summary's "Next" list: new bearers are the freshest leads.
   3. A person whose last research report names a record not yet searched in its recommendations, when that record is on a site the project lists as available.

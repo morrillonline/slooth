@@ -211,6 +211,17 @@ test("the descendants outline refuses a folder outside research-reports/", async
   expect(Object.keys(files)).toEqual([]);
 });
 
+test("the case budget reads the household brief in the purpose's scope and returns the researcher's lines", async ($, on) => {
+  const brief = { xref: "@I1@", person: { name: "Ezra Holt" }, gaps: [{ cardType: "Biography", score: 8 }],
+    household: [{ xref: "@I3@", name: "Asa Holt", relation: "child", cards: [{ cardType: "New spouse", score: 10 }], suppressedCards: [] }] };
+  const { calls } = folder(on, {}, { answers: { research_brief: brief } });
+  const { result } = await $.tool.call({ tool: "mcp__slooth__case_budget", xref: "@I1@", followFamily: true, studySurnames: ["Holt"] });
+  expect(calls[0]).toMatchObject({ tool: "research_brief", args: { xref: "@I1@", household: true, studySurnames: ["Holt"] } });
+  const budget = JSON.parse(result);
+  expect([budget.goal.steps, budget.family.steps, budget.totalSteps]).toEqual([40, 6, 46]);
+  expect(budget.researcher).toContain("- child, Asa Holt (@I3@): New spouse 10");
+});
+
 test("every session is told that only GedFire edits a GEDCOM file", async ($, on) => {
   expect(await start($, on)).toContain("Never edit a GEDCOM file by hand");
 });

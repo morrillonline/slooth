@@ -57,6 +57,7 @@ Pass the purpose's scope to each GedFire call that takes one, so that a card out
 - Every other purpose passes `scopeXrefs` to `select_targets` (with `xrefs`) and `research_brief`: the people its file names as its scope.
 - To list ancestors or descendants, call `research_brief` on the person the study starts from with `generations` (`direction`, `count`, `surnames`). The listed people and their spouses are the scope.
 - Pass `belowQuay` only when the purpose file says to, because a low QUAY alone is no reason to research a fact again. A source that raises a fact's QUAY is paid in every purpose.
+- Pass `case_budget` the same scope, with `followFamily: false` for one question only, because every other purpose follows the family.
 - For a purpose without surnames, give `validate_changeset` and `draft_changeset` the cards of the scoped draw and no `studySurnames`.
 
 ## Rules

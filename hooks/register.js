@@ -2,7 +2,7 @@
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
 // GedFire alone edits a GEDCOM file, and lets the plugin's GedFire server stand aside for a project that runs its own. It refuses a call to a record source until the agent has read that source's
-// record-research reference. It hands a long search session to a fresh subagent (handoff.js), keeps an open case going until its question is answered or its budget is spent (keep-going.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the four tools the skills call: research_purpose, init_project, pedigree_chart and descendants_outline.
+// record-research reference. It hands a long search session to a fresh subagent (handoff.js), keeps an open case going until its question is answered or its budget is spent (keep-going.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the five tools the skills call: research_purpose, init_project, pedigree_chart, descendants_outline and case_budget.
 
 import { registerHandoff } from "./handoff.js";
 import { registerKeepGoing } from "./keep-going.js";
@@ -12,6 +12,7 @@ import { registerReadFirst } from "./read-first.js";
 import { initProject, projectListsGedfire, readPurpose } from "./project.js";
 import { writePedigree } from "./pedigree.js";
 import { writeDescendantsOutline } from "./descendants.js";
+import { caseBudgetTool } from "./case-budget.js";
 
 const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a script; make every edit through the GedFire MCP tools, because they check a change before they write it.";
 
@@ -93,6 +94,24 @@ export const register = (on) => {
         },
       },
     });
+    await $.tool.register({
+      name: "case_budget",
+      description: "Sizes one case from GedFire's research_brief by casework's budget rules: the goal's cards, the household's cards, the steps for each with the arithmetic, and the GOAL, FAMILY and BUDGET lines to give the first researcher unchanged. Used by the slooth:casework skill at intake.",
+      isReadOnly: true,
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["xref", "followFamily"],
+        properties: {
+          xref: { type: "string", description: "The case's subject, such as \"@I1@\"." },
+          followFamily: { type: "boolean", description: "Whether the research purpose lets the case follow the family. False only for a purpose that keeps the case to its question." },
+          goalCardTypes: { type: "array", items: { type: "string", minLength: 1 }, description: "The card types an owner's list names as the goal, such as [\"Biography\", \"Enrich person\"]; leave out to make every card of the subject the goal." },
+          studySurnames: { type: "array", items: { type: "string", minLength: 1 }, description: "A surname study's surnames and their spellings." },
+          scopeXrefs: { type: "array", items: { type: "string", minLength: 1 }, description: "The people another purpose names as its scope." },
+          belowQuay: { type: "integer", minimum: 1, maximum: 3, description: "Pass only when the purpose file says to." },
+        },
+      },
+    });
     return next(e);
   });
 
@@ -124,6 +143,14 @@ export const register = (on) => {
   on("tool.run", { tool: "mcp__slooth__descendants_outline" }, async ($, e) => {
     try {
       return { result: await writeDescendantsOutline($, e) };
+    } catch (err) {
+      return { deny: err.message };
+    }
+  });
+
+  on("tool.run", { tool: "mcp__slooth__case_budget" }, async ($, e) => {
+    try {
+      return { result: await caseBudgetTool($, e) };
     } catch (err) {
       return { deny: err.message };
     }
