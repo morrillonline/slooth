@@ -10,14 +10,11 @@ Read this when you set the case's budget, and when you decide whether to stop an
 - Charge a search to the card that it was made for, and a search for a relative to the family's steps. Give a fresh researcher the steps left in its task.
 - Treat work that needs more than one budget as two cases: answer what this case can answer, and name the next case in the report's recommendations.
 
-## When to stop an avenue
+## Spread the budget
 
-- Work a card to half its budget, then stop if it has no finding: write each search as a dead end, and give the card the status `searched, nothing found`.
-- Stop sooner when no record can exist (`no avenue left: <why>`), or when the records answer the question with a no.
-- Never spend more than half of a card's budget on one record that you still cannot read: record what it needs as a lead, and go to the next record or to the family.
-- Charge a search made only for a biography that the goal does not ask for to the family's steps.
-- Try a new angle, not a stop, when two relatives in a row give nothing.
-- Keep steps for the record that tells a found record's person from a same-name rival, and read it before you open a new avenue. A pointer in an index you hold costs few steps, and a report may recommend only what the budget could not reach.
+- Aim for the most points the case can earn, the family's extra credit included. Spend most of the budget on the cards that are easiest to capture, and little on a hard card that records may not answer.
+- Work every card on the list: when a card gives nothing in its share, write its dead ends, give it the status `searched, nothing found`, and go on to the next card.
+- Count the steps of every researcher on the case together. A hand-over never renews a budget, and a fresh researcher never repeats an avenue that came back empty.
 
 ## Records in hand
 
