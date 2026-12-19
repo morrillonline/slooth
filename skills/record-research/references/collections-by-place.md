@@ -6,7 +6,7 @@ Read this when a gap lies in a place below, or when an index entry looks complet
 
 - **The South:** many county courthouses burned, in the Civil War and in other fires. Find out first which records survive: the FamilySearch Research Wiki names the "burned counties". Use the records of the state, the church and the neighbors to fill a loss.
 - **The South, counties:** counties were formed from parent counties. Search the parent county for any record made before the new county's date.
-- **The South, substitutes:** tax lists, court order books, estray and road records, and chancery suits place a man year by year where vital records do not exist. Virginia's chancery causes are indexed and online at the Library of Virginia.
+- **The South, substitutes:** tax lists, court order books, estray and road records, and chancery suits place a man year by year where vital records do not exist. Virginia's chancery causes are indexed and online at the Library of Virginia ([library-of-virginia.md](sources/library-of-virginia.md)).
 - **Virginia chancery index:** give a county and a name, a year or an index number. The surname field matches every name in the case, not only the parties.
 - **Pennsylvania:** the state did not register births and deaths until 1906, apart from some county registers of 1852-1854. Use church records, which are rich in German congregations, and the orphans' court records of each county.
 - **New York:** the state registered births, marriages and deaths from 1880 outside New York City, but many towns complied only years later. The Dutch Reformed church records of the 17th and 18th centuries are printed. The state censuses give the county of birth ([us-census.md](us-census.md)).

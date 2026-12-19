@@ -18,6 +18,8 @@ To choose which record to seek for a gap, read [record-selection.md](record-sele
 | Birth/death/marriage index | FamilySearch collections | Ancestry; NEHGS (esp. MA 1841–1910) |
 | Probate / wills | FamilySearch Catalog and probate image collections | Ancestry wills & probate |
 | Land / deeds | MassLandRecords, salemdeeds.com, county registry portals | FamilySearch Catalog |
+| Federal land patent / bounty-land warrant | BLM General Land Office Records | — |
+| Virginia court suits (chancery) | Library of Virginia Chancery Records Index | — |
 | Military / pension | NARA Catalog + AAD | Fold3; FamilySearch |
 | Immigration / naturalization | NARA Catalog + AAD, FamilySearch collections | Ancestry passenger lists & naturalizations |
 | Canadian vitals (New Brunswick) | PANB vital statistics (index + images) | Ancestry Canada |

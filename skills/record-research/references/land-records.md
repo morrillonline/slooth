@@ -10,7 +10,7 @@ Read this when a person owned or claimed land. A deed or a grant places a person
 
 ## Federal land
 
-- Search the land patents in the Bureau of Land Management's General Land Office Records (glorecords.blm.gov). A patent gives the name, the land office, the date, the legal description and the kind of entry.
+- Search the land patents in the Bureau of Land Management's General Land Office Records ([blm-glo.md](sources/blm-glo.md)). A patent gives the name, the land office, the date, the legal description and the kind of entry.
 - Use the advanced search, with the name, the state and the document type: a plain search matches any one word of a name. The results also hold military warrants and state volumes, not only patents.
 - Ask for the land entry case file from the National Archives (Record Group 49). Credit files run to about 1820, cash files from 1820 and homestead files from 1862. A homestead file can hold proof of residence, witnesses' testimony and naturalization papers.
 - In the BLM Tract Books, the place in the index is the land office, not the land. The page gives the entry date, the final certificate and the section, township and range.

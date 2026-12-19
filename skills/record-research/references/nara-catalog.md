@@ -8,7 +8,7 @@ Best for: Revolutionary War pension and bounty-land files (each holds sworn decl
 
 - Open one `navigate`: `https://catalog.archives.gov/search?q=<url-encoded terms>&typeOfMaterials=Textual%20Records&availableOnline=true`.
 - `typeOfMaterials` must be an exact value (`Textual Records`); `text` is rejected with HTTP 422 `INVALID_FILTERS`.
-- Put the series title in the query to narrow (for example `"Revolutionary War Pension" "<surname>"`). Do not rely on an `f.ancestorNaIds` filter: it is accepted but does not narrow.
+- Put the series words and the surname in the query without quotation marks (for example `Revolutionary War Pension <surname>`). A query with two quoted phrases returns no results. Do not rely on an `f.ancestorNaIds` filter: it is accepted but does not narrow.
 - Read a results page with `get_page_text` (~3,000 tokens per 20 hits). Each hit gives title, pensioner/applicant, state of service, NAID, series.
 - A file-unit title names the soldier and the file id (`R. 7399`, `S. 22,412`, `W. 9210`: R rejected, S soldier's own pension, W widow's pension). A widow's or heir's file (`W.`) names the soldier's family.
 - The hit count covers every surname-like match; add given name and state.
