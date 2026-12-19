@@ -26,7 +26,9 @@ The settings are under `researchTargets` in `project.json`.
 Each case is one person and the household around them, with every card GedFire deals them (`slooth:casework`).
 
 - Take the cases of a session in this order, and stop at the session's budget:
-  1. People the owner names for the session, or in `sourceNotes`. When the owner names a list instead (a file of people in order), take its next people whose last column is empty, work only the card types the list names, and write the session's date in that column for each person worked.
+  1. People the owner names for the session, or in `sourceNotes`. When the owner names a list instead (a file of people in order), take its next people whose last column is empty, and write the session's date in that column for each person worked.
+     - Make the card types the list names each person's goal.
+     - Keep the household's cards in the case. A record that answers the goal often opens points for the family.
   2. The people that the last session's applies added to the tree, from the study summary's "Next" list: new bearers are the freshest leads.
   3. A person whose last research report names a record not yet searched in its recommendations, when that record is on a site the project lists as available.
   4. A new draw.
@@ -50,7 +52,7 @@ A new session starts from the tree, the findings and the study summary, so the w
 
 Write it to `research-reports/<project>-surname-study/summary.md`, and update it at the end of each session. It is the record of the study's progress, for the owner and for whoever improves the method.
 
-- A table with one row for each session: the date, the cases worked, the card points possible and the points earned, from the line that ends each case.
+- A table with one row for each session: the date, the cases worked, and the points possible and earned for the goals' cards and for the families' cards, from the line that ends each case.
 - Under the table, three to five sentences on the session: what it found, and why its points rose or fell against the sessions before it. Name the step that left points unearned before you blame the records.
 - "Next": the people the session's applies added, with each one's xref, for the next session to work first.
 - Under each session's sentences, a table of its cases in the order worked: the person, with birth and death years; the cards and their points, possible and earned; the outcome in a few words; and a link to the case's research report (`../<case folder>/report.md`).

@@ -46,7 +46,7 @@ word for word as the family file holds it, in date order, introduced by one sent
 
 | Source | Search or part examined | Coverage | Result |
 | --- | --- | --- | --- |
-| <collection or work> | <terms, filters, or volume and pages> | <place, years> | <what it showed; or "nothing for this person"> |
+| <collection or work> | <terms, filters, or volume and pages; for a word search of machine-read text, "word search for <terms>", never page numbers that were not read> | <place, years> | <what it showed; or "nothing for this person"> |
 
 #### Records found
 

@@ -33,7 +33,7 @@ Read the work's own files: the findings in the folders of the subject and the re
 | The request | The project's research purpose and its people in `project.json` (`researchTargets`), and the case's person; for one question, `question.text` |
 | The objective | The client's question, and the person each finding's `target` names |
 | The earlier research | The subject's record in the client's family file, with its sources (GedFire `get_record`), and the earlier findings and dead ends in the subject's folder |
-| The sources searched | Each finding's `search`: a dead end's found nothing, and any other finding's found its record |
+| The sources searched | Each finding's `search`: a dead end's found nothing, and any other finding's found its record. A word search of machine-read text stays one |
 | The records found | Each finding in those folders: its `source` (name, locator, classes), `extract`, facts, identity argument and `meta.notes` |
 | What was proved | Each proposal's `## Adjudication` (approve, or deny with its reason), its changesets, whether each was applied, and the subject's new biography notes |
 | What stays open | Each lead in a finding's `meta.notes`, each `work:` note, and each denial's reason |

@@ -19,6 +19,12 @@ Read this when you set the case's budget, and when you decide whether to stop an
 - Try a new angle, not a stop, when two relatives in a row give nothing.
 - Keep steps for the record that tells a found record's person from a same-name rival, and read it before you open a new avenue. A pointer in an index you hold costs few steps, and a report may recommend only what the budget could not reach.
 
+## Records in hand
+
+- Before research ends, list every record that a finding, a dead end or a researcher's hand-over points to exactly: an ark, a film and image, a book and page, a case or index number.
+- Read each one that bears on a card, even after the budget is spent: allow up to 10 more steps for them. Opening a located record takes a step or two, and it is often the record that decides the case, such as a census household that tells a man from a namesake.
+- Leave a record in hand for the report's recommendations only when it cannot be read now: offline, behind a sign-in, or unreadable on the image. Say which.
+
 ## A long session
 
 - Hand a long search to a fresh researcher, because each turn reads the whole context again and a long session costs more for each step.

@@ -31,8 +31,8 @@ When a tool or a source fails, work around it, and name any record that you coul
 
 ## Principles
 
-- Let the project's research purpose (`slooth:research-purpose`) set the scope: who is in it, and how far the case may follow the family.
-- Settle the case's work in the case. Leave work open only for a record that you could not get, and name that record in the finding's `work:` note when you write it, or later in the report's open questions.
+- Let the project's research purpose (`slooth:research-purpose`) set the scope: who is in it, and how far the case may follow the family. For one question, work and propose only what bears on it, and tell the owner of other discoveries.
+- Settle the case's work in the case: leave open only a record that you could not get, named in the finding's `work:` note or the report's open questions. A record that you could reach but did not read is work left undone, never a next step.
 - Keep every finding as evidence: it stays citable, used or not. Before you cite an earlier finding, Grep `cases/` for its id, and cite none that a review denied as wrong.
 - Never add an unanchored person, a person outside the scope, or a claim from an online tree that cites no record. DNA is a lead, never evidence.
 - Record a negative result as a dead end, never in the tree or a note: a person's notes hold only the life story, as a Register-style genealogy prints it.
@@ -51,22 +51,21 @@ When a tool or a source fails, work around it, and name any record that you coul
 
 - Start from what is known: read the findings folder of the subject and of each relative. It holds their records found and their dead ends, and a finding already held can answer a card with no search.
 - Read each earlier research report on the subject in `research-reports/`, because its open questions, recommendations and searches that found nothing can show the next search.
-- Write the plan in the conversation before the first search, by `slooth:record-research`: the records that each card calls for, why each should exist, and each fully identified (jurisdiction, title or series, years, where held). Put first the unread parts of records already in hand.
+- Before the first search, write the plan by `slooth:record-research`: the records each card calls for, why each should exist, and its series, years, holder and the office of the event's year (such as a province, never today's county), because records are filed under the office that kept them.
 
 ## 3 — Research
 
 - Research by `slooth:record-research`, and read each record by `slooth:document-reading`. Never stop to ask whether to continue: a finding is a step, not an end, and the case goes on to the answer or the end of its budget.
 - Dispatch the `slooth:researcher` agent for a search that is large or needs a sign-in, so that its pages and images stay out of your context ([agents.md](references/agents.md)).
 - Read every record for every person on it, because one record often answers the cards of several people.
-- Work the relatives' open cards, planned with the subject's cards, as far as the scope allows, until the budget is spent or no lead remains.
-- Stop an avenue by the rules in [budget.md](references/budget.md): never spend the whole budget on one record.
-- Write each record as a finding at once, and each search that found nothing as a dead end. When a same-name rival could be a record's person, search next for the record that tells them apart, because a record tied to no one proves nothing.
+- Work the relatives' open cards with the subject's, as far as the scope allows. They are the case's extra credit, often most of its points, and the records found for the subject usually name them.
+- Stop an avenue by the rules in [budget.md](references/budget.md): never spend the whole budget on one record. Before research ends, read every record that a finding or a hand-over already points to ([budget.md](references/budget.md), "Records in hand").
+- Write each record as a finding at once, and each search that found nothing as a dead end with its terms, filters, range and the part read. A dead end shows only that the part read holds no entry, never that the event did not happen.
 
 ## 4 — Correlate
 
-- Correlate each new finding by `slooth:identity-correlation`, and grade it by `slooth:evidence-grading`. Never correlate a dead end, and cite a finding already applied to the tree as it stands.
+- Correlate each new finding by `slooth:identity-correlation`, and grade it by `slooth:evidence-grading`; dispatch the `slooth:correlator` agent for a large or contested group. Never correlate a dead end, and cite a finding already applied to the tree as it stands.
 - When identity stays unproved, get the record that would settle it, or record an `unmatched` verdict and name that record in the report's open questions.
-- Dispatch the `slooth:correlator` agent for a large or contested group of findings.
 
 ## 5 — Author
 
@@ -82,6 +81,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 
 - Lead with the answer, labeled preliminary until the reviewer approves it, then say what the family file held and which of it has no source: an unsourced fact is part of the question, never support for the answer.
 - Give each conclusion the strength its evidence supports, and state why each rival is excluded. Never call a list complete, a probable fact proved, or a denied or unreviewed conclusion established, and draft nothing on a probable identity.
+- Rest each conclusion on the exact words of its strongest record, such as the person's own act in a primary record, and test each source's independence. Leave a record unassigned while a same-name relative of age could be its person, and use an authored work that cites no record only as a lead.
 - Ask the owner whether to save the approved changesets, and apply them only when the owner says so.
 - Apply them unchanged, in one `apply_changeset` call with a `plan` that gives each changeset with its finding files and a report path, then verify the tree by `slooth:gedcom-editing` and tell the owner what changed.
 

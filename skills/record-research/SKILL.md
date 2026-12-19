@@ -52,6 +52,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 - Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
 - Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
+- Spend no more than a quarter of the budget in guides: the points are in the original, since a compiled source alone cannot add a person and is the weakest support for any other card.
 - Start from the anchors, not from a national name search: a national search buries the person among namesakes.
 - Try maiden and married surnames and the spellings the study lists.
 - Read the full record before you reject a candidate; a snippet is not a record.
@@ -59,10 +60,11 @@ Read a source's file before your first call to it in each session; Slooth refuse
 - Go past the indexes: most records are not indexed. When an index finds nothing for the place and period, browse the record itself, on film or in scans (the FamilySearch Catalog, an archive's images).
 - Seek also the record that could prove the working answer wrong, such as a death before the event or a second person of the name, because a conclusion stands only after it has been tested.
 - Record every search in a finding: a search that found nothing as a dead end, and the search that found a record in that record's finding ([findings.md](references/findings.md)). A search that failed or was blocked found nothing about the record: name it as work left undone.
-- Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)).
+- Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)). A word search of a book's machine-read text does not examine it whole: name it as a word search in the finding.
 - Move to the next source on the ladder when a source fails, and note the blocker.
-- Work the family before you finish ([family.md](references/family.md)). When direct searches fail, widen to the person's associates and neighbors: witnesses, sureties, the families on the census page, the people who moved with them.
-- Capture a widened search's record as a card of its own when it answers an in-scope person's gap: widening for the target also earns that person's points.
+- Capture each in-scope person on a record you read who has an open gap ([family.md](references/family.md)). One record often pays several people's points.
+- When direct searches fail, widen to associates and neighbors: witnesses, sureties, the census page's families, fellow migrants.
+- Capture a widened search's record as a card of its own when it answers an in-scope person's gap. Widening for the target then also earns that person's points.
 - Make one or two requests a second at most, and back off after a 429 or 5xx answer.
 
 ## Finish a gap
