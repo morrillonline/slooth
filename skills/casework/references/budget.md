@@ -17,6 +17,7 @@ Read this when you set the case's budget, and when you decide whether to stop an
 - Never spend more than half of a card's budget on one record that you still cannot read: record what it needs as a lead, and go to the next record or to the family.
 - Charge a search made only for a biography that the goal does not ask for to the family's steps.
 - Try a new angle, not a stop, when two relatives in a row give nothing.
+- Keep steps for the record that tells a found record's person from a same-name rival, and read it before you open a new avenue. A pointer in an index you hold costs few steps, and a report may recommend only what the budget could not reach.
 
 ## A long session
 

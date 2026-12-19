@@ -1,6 +1,6 @@
 # The standards a research report incorporates
 
-A research report meets every standard that the BCG rubric for a report names: Board for Certification of Genealogists, "Rubrics for Evaluating New Applications for BCG Certification, Part 2," Requirement 6, Research Report Prepared for Another Person (rev. 1 July 2025).
+A research report meets every standard that the BCG rubric for a report names: Board for Certification of Genealogists, "Rubrics for Evaluating New Applications for BCG Certification, Part 2," Requirement 6, Research Report Prepared for Another Person (rev. 1 July 2025, updated 19 October 2025).
 The standards are those of *Genealogy Standards*, 2nd ed., rev. (Nashville: Ancestry, 2021).
 Read this file to check a finished report, or when an instruction seems to conflict with the profession.
 
@@ -8,13 +8,13 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: A clearly defined, focused question; the request fulfilled, or why not.
 - Standards: 10; 74 (bullets 3–5, 9).
-- In the skill: The objective as a question; whether the request was met, or why not.
+- In the skill: The request (the kind of research and the case's person, or the owner's question word for word); the objective as focused questions; whether the request was met, or why not.
 
 ## RR2 Extent and efficiency
 
 - Shows: Sources relevant to the problem, and those that might challenge the findings, searched in a logical order; efficient next steps proposed.
 - Standards: 9, 11–19, 41; 58 (bullets 1–2); with DNA, 51, 53.
-- In the skill: The research itself is done before the report; the report shows its sources in order and proposes the next records, including any that could prove a conclusion wrong.
+- In the skill: The research itself is done before the report. Casework reads the record that tells a same-name rival apart while budget remains. The report shows its sources in order and proposes the next records, including any that could prove a conclusion wrong.
 
 ## RR3 Citations
 
@@ -32,7 +32,7 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: Positive and negative findings in enough detail that no search is repeated; record contents kept apart from comment.
 - Standards: 23–27; 74 (bullets 7–8).
-- In the skill: Each source searched, each search that found nothing, quotation or abstract before comment, old terms explained.
+- In the skill: Each source searched, each search that found nothing, quotation or abstract before comment (abstracts by `slooth:document-reading`), old terms explained, and each record read in its setting.
 
 ## RR6 Quality of evidence
 
@@ -68,10 +68,20 @@ Read this file to check a finished report, or when an instruction seems to confl
 
 - Shows: Each image complete, cited and cross-referenced; the report's parts safe from separation.
 - Standards: 8, 28, 71; 74 (bullet 10).
-- In the skill: A figure under each record found for the subject whose image was saved, with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
+- In the skill: Figures under each record found for the subject whose image was saved, together showing the whole entry, each with a full citation and named in the text (figures.md). The report is one folder: `report.md` and its figures, each section titled.
 
 ## RR12 Privacy
 
 - Shows: The client's permission to share; the privacy of DNA testers.
 - Standards: Code of Ethics, "To protect the client," bullet 10; with DNA, "To protect people who provide DNA samples," bullet 2.
-- In the skill: The fixed "Method and ethics" paragraph that ends each report's Conclusion: who prepared it, that every fact rests on a cited record, the independent review, and the Code of Ethics.
+- In the skill: The fixed "Method and ethics" paragraph that ends each report's Conclusion: who prepared it, that every fact rests on a cited record, the independent review, and the Code of Ethics. No living person's private details unless that person is the client or has given permission.
+
+## The other rubrics
+
+The same rubrics test other work that Slooth does. Each skill below meets these indicators:
+
+- Document work, DW1–DW4 (transcription and abstract; Standards 23, 29–32): `slooth:document-reading`.
+- DW5–DW7 and DW9–DW10 (citation, reliability, background, relevance, evidence): this skill's checks and `slooth:evidence-grading`.
+- DW8 and DW11 (one focused question and an efficient plan; Standards 1, 9–16): `slooth:casework`, steps 1 and 2.
+- Case study, CS1–CS7 (conflicting, indirect or negative evidence): the proof argument of `slooth:proposal-authoring`, `slooth:identity-correlation` and `slooth:proposal-review`.
+- Kinship determination, KD1–KD9 (a descending narrative lineage; Standards 72–73): `slooth:family-history-writing` and the descendants purpose of `slooth:research-purpose`.

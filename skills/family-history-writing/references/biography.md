@@ -9,6 +9,7 @@ Write the biography as a professional genealogist writes a sketch for a journal:
 - Let the story, never the citations, decide what each paragraph says.
 - Let a paragraph, not a record, set where a note ends. A life told in single lines is not a narrative.
 - Make each paragraph informative and interesting, and let the paragraphs make one story: who the person was and where he lived, his work and land, his service, his faith and community, his last years and estate.
+- Place each couple in their time and place: the community, the church, the economy and the events that shaped their lives (Standard 73). Rest each such sentence on a history or reference work captured as a finding, and state only what it states.
 - Name the person once at the start, then write `he` or `she`.
 - Let a paragraph open with one sentence that says what its records show (`He served the town in arms and in office`). That sentence adds no fact, motive or feeling that the records do not state.
 - For a famous person, such as a politician, sum up the fame in the story, because readers find it important and interesting. Keep the whole biography no longer than a newspaper's obituary of a famous person.

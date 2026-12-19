@@ -19,7 +19,7 @@ Read [references/biography.md](references/biography.md) before you write a biogr
 
 ## What a note may say
 
-- Write only the life: occupation, residence, service, migration, property, offices, faith, family, and the last years and estate. For a root person of the study's surname whose parents are unproven, the question of his origin is part of his story ([references/biography.md](references/biography.md)).
+- Write only the life: occupation, residence, service, migration, property, offices, faith, family, the last years and estate, and their setting. For a root person of the study's surname whose parents are unproven, the question of his origin is part of his story ([references/biography.md](references/biography.md)).
 - Make the person the subject of each sentence: `In 1850 he farmed at Epping`, never `The census lists him as a farmer`.
 - State only what the cited extract plainly states, and keep each of its qualifiers (`about`, `said to`, `probably`). A dropped qualifier becomes a false certainty.
 - Add no speech, feeling, motive or event that no record states.

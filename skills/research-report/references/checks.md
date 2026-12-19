@@ -1,6 +1,6 @@
 # Checks before you finish
 
-Review the finished report as an independent reviewer would: read it through once for each check below, and fix what you find. These apply *Genealogy Standards* (Standards 23–27, 35–50, 58–59 and 67–70) and the rubric indicators in [standards.md](standards.md).
+Review the finished report as an independent reviewer would: read it through once for each check below, and fix what you find. These apply *Genealogy Standards* (Standards 12, 23–27, 29–32, 35–50, 58–59 and 67–70) and the rubric indicators in [standards.md](standards.md).
 
 ## 1. What a record says, and what you infer
 
@@ -49,7 +49,7 @@ Review the finished report as an independent reviewer would: read it through onc
 ## 8. Figures
 
 - Each original record (or image copy) found for the subject whose image was saved has its figure under it ([figures.md](figures.md)); no figure shows a derivative, an authored work or a relative's record.
-- Each figure is cropped to its point, sits under its record, and is named in the text.
+- Each figure, or each set of figures for one record, shows the whole entry, sits under its record, and is named in the text.
 
 ## 9. The earlier research
 
@@ -60,3 +60,12 @@ Review the finished report as an independent reviewer would: read it through onc
 ## 10. Every record weighed
 
 - Give every record found its weight: its source class, its information and the evidence it gives. "Weight as above" is enough only for a record of the same kind as the one above it.
+
+## 11. The record in its setting
+
+- Weigh each record against its jurisdiction and that jurisdiction's bounds on the record's date, the law and custom that made the record, and the history of the place (Standards 12, 24 and 41).
+- Before you read a change of place, an odd officer or an odd form as a fact about the person, ask whether a boundary change, a new county or the record's legal form explains it.
+
+## 12. Abstracts
+
+- Check each abstract by `slooth:document-reading`: every significant fact from every part of the record, each ambiguous word quoted, only boilerplate left out, and each comment of yours in square brackets.

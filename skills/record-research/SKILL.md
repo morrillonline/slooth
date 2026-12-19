@@ -19,6 +19,12 @@ Read each file at its moment, and follow it.
 | Planning a gap | [record-selection.md](references/record-selection.md), the gap's section; [locality-analysis.md](references/locality-analysis.md) for a new place or period, and before you treat absence as evidence |
 | A gap in Massachusetts or New Hampshire before about 1800 | [new-england-colonial.md](references/new-england-colonial.md), then [new-england-films.md](references/new-england-films.md) for the film of a volume |
 | A gap after 1850, or an index entry that looks complete | [collections-by-place.md](references/collections-by-place.md) |
+| A census, or a gap a census could answer | [us-census.md](references/us-census.md) |
+| A person born abroad, or a naturalization | [immigration-naturalization.md](references/immigration-naturalization.md) |
+| Land, a grant, a deed or a homestead | [land-records.md](references/land-records.md) |
+| Military service or a pension | [military-records.md](references/military-records.md) |
+| A person enslaved, or a free person of color, before 1865 | [enslaved-and-free-people-of-color.md](references/enslaved-and-free-people-of-color.md) |
+| A Native American ancestor | [native-american-records.md](references/native-american-records.md) |
 | A FamilySearch name search that finds nothing, or too much | [familysearch-searches.md](references/sources/familysearch-searches.md) |
 | Choosing a source | [source-catalog.md](references/source-catalog.md), then the source's own file below |
 | Reading a record | `slooth:document-reading` |
@@ -64,6 +70,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 
 - Write each finding as soon as you have read its record, by [findings.md](references/findings.md). A finding on disk survives a stop, and a record you hold only in context is read again on every turn.
 - Write one subject in each finding, and bind each person it names with `find_person` or `match_record`.
+- When a same-name rival stays standing, make your next search the record that tells them apart: the other entries of the same index, a deed that names a wife, a tax list. Widen to the family, associates and namesakes of the place as far as the problem needs.
 - Write a finding only with the command your task names; with none, with GedFire's `validate_finding` and its `write` option. It computes the finding's id and refuses a duplicate or an invalid finding.
 - Never change a finding you wrote. A correction is a new capture, or an edit through GedFire's `correlate_finding`.
 

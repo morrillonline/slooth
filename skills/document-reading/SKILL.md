@@ -27,6 +27,16 @@ A model reads ordinary handwriting well. Its errors fall on names, dates and age
 - Keep the original text beside a translation, so that another researcher can check it.
 - Treat a handwritten name, date or age that no independent record confirms as a lead. Agreement among independent records, such as a marriage record and a gravestone, is what makes a reading safe.
 
+## Transcribe and abstract
+
+These are the profession's conventions (*Genealogy Standards*, Standards 23 and 29–32).
+
+- Copy every part of the document: headings, insertions and words written between the lines, crossed-out words, endorsements, docket notes, and a deed's acknowledgment and recording. Say where each part stands on the page.
+- Put each comment of your own in square brackets, so no reader can take it for the record's words. Add `[sic]` only where a reader could take the record's spelling for your error.
+- Write the long s as s. Keep "ye" and "yt" as written: the y stands for the old letter thorn (th). Keep abbreviations as written, such as Wm and Jno.
+- Name each blot, tear, fade or binding loss that hides words, such as `[torn]` or `[ink blot over two words]`.
+- In an abstract, give every significant fact from every part of the record, quote each ambiguous word or phrase, leave out only boilerplate, and mark each comment of yours as yours.
+
 ## Check a machine transcript
 
 A machine transcript is a first reader and a draft. Its names, dates and printed text are usually right; its reading order, hyphens, crossed-out words and one writer's spellings are often wrong.

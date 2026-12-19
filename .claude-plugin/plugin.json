@@ -1,7 +1,7 @@
 {
   "name": "slooth",
   "displayName": "Slooth",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "A family sleuth for Claude: sets up your family-history project, grades genealogical evidence and scores research gaps by professional standards.",
   "author": { "name": "Jeff Morrill" },
   "homepage": "https://github.com/morrillonline/slooth",

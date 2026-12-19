@@ -17,11 +17,13 @@ Everything the case found about other people goes in one "Additional Findings" s
 
 **Date:** <the date of the report>
 
+**Request:** <the kind of research the project does and the person this case is about, such as "a surname study; this case concerns Ezra Holt, born 1748". For a one-question project, give the owner's question word for word, in quotation marks.>
+
 **Subject:** <the subject's full name, born <date> at <place>, and died <date> at <place>; leave out a fact not known>
 
 **Scope:** <the relatives worked, and any limit on time, sources or access>
 
-**Problem:** <The question: the person, the place, the period, and the relationship or fact sought.>
+**Problem:** <The questions, each about one identity, relationship or event: the person, the place, the period, and the relationship or fact sought.>
 
 **Background:** <What was known before this research, with its sources, credited to whoever did the work:>
 

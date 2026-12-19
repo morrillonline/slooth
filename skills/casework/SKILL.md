@@ -40,7 +40,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 
 ## 1 — Intake: the goal, the cards and the price
 
-- Ask only what the request leaves open, then say the goal again in one sentence, with a name, a date range and a place.
+- Ask only what the request leaves open, then restate the goal as focused questions, each about one identity, relationship or event, with a name, dates and a place. Split a biography card into such questions ("Where did he live from 1740 to 1766?"), because a whole life cannot be planned or tested.
 - Treat "find", "check" and "look into" as a request for an answer, and "add", "fix" and "record" as a request for a change to the tree too.
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, within the purpose's scope (`slooth:research-purpose`, "The scope in GedFire"). It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
@@ -60,7 +60,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Read every record for every person on it, because one record often answers the cards of several people.
 - Work the relatives' open cards, planned with the subject's cards, as far as the scope allows, until the budget is spent or no lead remains.
 - Stop an avenue by the rules in [budget.md](references/budget.md): never spend the whole budget on one record.
-- Write each record as a finding at once, and each search that found nothing as a dead end.
+- Write each record as a finding at once, and each search that found nothing as a dead end. When a same-name rival could be a record's person, search next for the record that tells them apart, because a record tied to no one proves nothing.
 
 ## 4 — Correlate
 

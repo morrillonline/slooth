@@ -10,15 +10,15 @@ These rules apply *Genealogy Standards* Standards 8, 28 and 71 and rubric indica
 - Give each record found for the subject a figure when its image was saved and its source class is `original` or `image copy`: the record itself, or an unaltered image of it, such as a register page, a will in a probate book, a deed or a gravestone.
 - Never show a derivative or an authored work, whatever it says: an index, a database entry, an abstract, a transcription, a printed book of vital records, a compiled genealogy or a county history. Quote or abstract it in the text, and show the original record when you have it.
 - Show figures of the subject's records only, never of a record presented only in Additional Findings.
-- Show several crops of one record only when each makes a different point, such as a will's opening, a key bequest and its signature.
-- Never show a search results page or a screen that shows a search found nothing. A handwritten court docket is an original record, and may be shown.
+- Show the whole item of interest: the entire entry, from its heading to its signatures, acknowledgment and recording. When it runs over pages or is too long for one view, show it in several figures, in order, that together leave nothing out.
 - Never show the same passage twice.
 
 ## Where and how
 
 - Choose the view from the page images the research saved: Slooth keeps each one a searcher read in `page-views/<agent>/`, listed in its `views.json` with the address and film image it shows. Prefer a zoomed view of the entry that keeps enough of the page (its heading or folio) to place it.
 - Copy it into the report's folder as `figure-<N>`, keeping its file type; every figure file is kept in the report's folder.
-- Crop the copy to the passage that makes the point, keeping the folio or heading when it places the entry, and say in the caption that it is cropped. Never mark, retouch or alter what the record shows.
+- Crop away only what is not the entry: margins and other people's entries. Keep the folio or heading that places it, and say in the caption that it is cropped. Never mark, retouch or alter what the record shows.
+- Never show a search results page or a screen that shows a search found nothing. A handwritten court docket is an original record, and may be shown.
 - Put every figure in Research and Findings, directly under the record it shows in the subject's "Records found", after the record's citation and its quotation; never in the Introduction or the Conclusion.
   A record the earlier research held that a figure shows is listed there too.
 - Write its caption as `Figure <N>.` and the record's full citation, with the film or image number.

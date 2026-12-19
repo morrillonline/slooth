@@ -21,6 +21,11 @@ The settings are under `researchTargets` in `project.json`.
 - The scope is the `ancestor` and `spouse`, the descendants that `research_brief` lists for the ancestor with `generations` `{ "direction": "descendants", "count": <generations, or 30 when it is null>, "surnames": <surnames, when not empty> }`, and their spouses.
 - A family is complete when GedFire deals it no New child card within the scope, or when no avenue is left.
 
+## The standard
+
+- Research each parent-child link broadly enough to prove it: the family, the associates and the namesakes of the place, and every jurisdiction and source that could confirm or challenge it (BCG rubric KD1).
+- Present the result in a descending format the field accepts, the Register or the NGSQ system, with each couple placed in their time and place (Standards 72–73).
+
 ## Status: not supported yet
 
 This purpose's loop is not built yet.

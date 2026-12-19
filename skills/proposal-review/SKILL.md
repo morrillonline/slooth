@@ -21,6 +21,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 1. Check every citation against its fact, event by event: its classes, its QUAY and its verbatim extract. Each fact must rest on its own cited words.
 2. Verify the anchors, the identity call and the exclusions in each argument. A wrong identity spoils every fact built on it.
    - A score margin does not exclude a rival who came near; when none came near, no exclusion is owed.
+   - A new parent-child link that rests on one source is proved only when the argument shows that the other sources that could confirm or challenge it were searched. Otherwise deny it incomplete, and name those sources.
 3. Read each note and commentary as the family page prints it, and test every sentence against `slooth:family-history-writing`. The family page is a published compiled genealogy, so a sentence that breaks one of its rules denies the changeset.
    - Read the whole biography area, including paragraphs the changeset does not write, because a new note may repeat them.
 4. Re-run validation and plausibility on every changeset, unless your task names a command that runs them: `validate_changeset` with the changeset's cards (and `studySurnames` in a surname study), then `check_plausibility` with every cited finding as `findingPaths`. Resolve every warning explicitly.
