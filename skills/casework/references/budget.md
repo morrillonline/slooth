@@ -23,4 +23,4 @@ Read this when you set the case's budget, and when you decide where to spend it.
 ## A long session
 
 - Hand a long search to a fresh researcher, because each turn reads the whole context again and a long session costs more for each step.
-- Slooth refuses a searching agent's further search after 35 searches, or once its context reaches 150k tokens. The agent then reports a hand-over, and you dispatch a fresh one ([agents.md](agents.md)).
+- Slooth refuses a searching agent's further search after 35 searches, or once its context reaches 300k tokens. The agent then reports a hand-over, and you dispatch a fresh one ([agents.md](agents.md)).

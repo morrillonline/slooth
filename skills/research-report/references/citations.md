@@ -5,11 +5,11 @@ Write each citation from the finding's fields; never copy the finding's locator 
 
 ## Rules
 
-- Give a full citation the first time a source appears, and a short form after it. Put the finding's id in brackets after the full citation.
+- Give each source one full citation, in its note. Use the short form only where a table or a figure caption names a source already cited.
 - Put the layers in order: the record itself (jurisdiction, series, volume and page, the item and its date); then where you saw it (image or database, the website in italics, its address, "accessed" and the date); then the film and image number.
 - Write the access date out: "accessed 16 December 2026", never "2026-12-16".
 - Write a volume and page as "359:433" in a full citation of a record book, and as "1:255" for a multi-volume book.
-- Leave out an element no file records, such as an access date or a page; never supply it, and say so where it matters.
+- Leave out an element no file records, such as an access date, a page or a printed work's publisher, and say so where it matters.
 - Use a source's own title, as the finding or the family file gives it. Never expand or shorten a title from memory.
 
 ## Forms for common sources

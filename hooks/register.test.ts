@@ -222,6 +222,14 @@ test("the case budget reads the household brief in the purpose's scope and retur
   expect(budget.researcher).toContain("- child, Asa Holt (@I3@): New spouse 10");
 });
 
+test("the notes tool numbers a report in its folder and refuses a folder outside research-reports/", async ($, on) => {
+  const { files } = folder(on, { "/p/research-reports/ezra-holt-1748-1823-01/report.md": "He came.[^a]\n\n## Notes\n\n[^a]: A source.\n" });
+  const { result } = await $.tool.call({ tool: "mcp__slooth__number_notes", folder: "ezra-holt-1748-1823-01" });
+  expect(result).toBe("/p/research-reports/ezra-holt-1748-1823-01/report.md: 1 note numbered");
+  expect(files["/p/research-reports/ezra-holt-1748-1823-01/report.md"]).toBe("He came.<sup>1</sup>\n\n## Notes\n\n1. A source.\n");
+  expect(JSON.stringify(await $.tool.call({ tool: "mcp__slooth__number_notes", folder: "../elsewhere" }))).toContain("folder must be one folder name");
+});
+
 test("every session is told that only GedFire edits a GEDCOM file", async ($, on) => {
   expect(await start($, on)).toContain("Never edit a GEDCOM file by hand");
 });

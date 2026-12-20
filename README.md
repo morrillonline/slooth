@@ -70,7 +70,7 @@ Before a search reaches a record site, Slooth makes the agent read that site's i
 
 Slooth keeps a copy of every page image a searcher reads, in `page-views/`, so a reading can be checked later without opening the source again, and a research report can show it as a figure.
 
-A searching subagent hands its work to a fresh one after 35 searches, or once its context reaches 150k tokens: every turn rereads the whole context, so a long search session grows dearer with each step.
+A searching subagent hands its work to a fresh one after 35 searches, or once its context reaches 300k tokens: every turn rereads the whole context, so a long search session grows dearer with each step.
 
 Once a case has written its first finding, Slooth keeps it going: a turn that ends to ask whether to continue is sent back, until the question is answered, the budget is spent or the case waits on you for a sign-in, the save or a decision.
 

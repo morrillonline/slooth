@@ -32,4 +32,4 @@ The question is one case, so the loop runs once.
 
 - The question is answered when the reviewer approves a conclusion that meets the Genealogical Proof Standard.
 - The question is not yet answered when a reasonably exhaustive search finds no answer. Report it so, with each search that found nothing and the records that could still answer it.
-- In both cases, the research report ends the work.
+- In both cases, the research report ends the work, and it is the session's summary: a one-question session needs no other.

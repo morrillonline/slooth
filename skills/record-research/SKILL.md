@@ -54,10 +54,10 @@ Read a source's file before your first call to it in each session; Slooth refuse
 - Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
 - Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
-- Spend no more than a quarter of the budget in guides: the points are in the original, since a compiled source alone cannot add a person and is the weakest support for any other card.
-- Start from the anchors, not from a national name search: a national search buries the person among namesakes.
+- Spend no more than a quarter of the budget in guides: a compiled source alone cannot add a person and is the weakest support for any other card.
+- Start from the anchors, not from a national name search: it buries the person among namesakes.
 - Try maiden and married surnames and the spellings the study lists.
-- Read the full record before you reject a candidate; a snippet is not a record.
+- Read the full record on its page image before you rely on it or reject it: a snippet or machine-read text only points to it.
 - Sweep a structured source to exhaustion, in parts below its result limit.
 - Go past the indexes: most records are not indexed. When an index finds nothing for the place and period, browse the record itself, on film or in scans (the FamilySearch Catalog, an archive's images).
 - Seek also the record that could prove the working answer wrong, such as a death before the event or a second person of the name, because a conclusion stands only after it has been tested.

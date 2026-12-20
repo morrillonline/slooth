@@ -29,7 +29,7 @@ test("a subagent's search is refused once one of its turns reads MAX_CONTEXT tok
   const stream = $.turn.step({ turnId: "t", index: 0, model: "claude-test", messageCount: 1, agentId: "r3" });
   let step = await stream.next();
   while (step.done !== true) step = await stream.next();
-  expect((await $.tool.call(search("r3"))).deny).toContain("150k tokens a turn");
+  expect((await $.tool.call(search("r3"))).deny).toContain(`${MAX_CONTEXT / 1000}k tokens a turn`);
 });
 
 test("the main session is never refused", async ($, on) => {

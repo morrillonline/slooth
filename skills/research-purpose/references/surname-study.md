@@ -29,11 +29,11 @@ Each case is one person and the household around them, with every card GedFire d
   1. People the owner names for the session, or in `sourceNotes`. When the owner names a list instead (a file of people in order), take its next people whose last column is empty, and write the session's date in that column for each person worked.
      - Make the card types the list names each person's goal: pass them to `case_budget` as `goalCardTypes`.
      - Keep the household's cards in the case. A record that answers the goal often opens points for the family.
-  2. The people that the last session's applies added to the tree, from the study summary's "Next" list: new bearers are the freshest leads.
+  2. The people that the last session added to the tree, as its session summary names them: new bearers are the freshest leads.
   3. A person whose last research report names a record not yet searched in its recommendations, when that record is on a site the project lists as available.
   4. A new draw.
 - Draw with GedFire's `select_targets`: `people: 7`, `surnames` and `studySurnames` both set to every surname and each of its spellings. Work the 7 people one after another, then draw again.
-- Score a named person, or a person from "Next", with `select_targets` and `xrefs`, and the same `studySurnames`.
+- Score a named person, or a person the last session added, with `select_targets` and `xrefs`, and the same `studySurnames`.
 - Take the draw as given: re-ranking by hand makes points incomparable across sessions. A person GedFire draws again is a new case, which starts from everything the earlier cases found.
 - Skip a person whose last case found nothing and left no record to search, unless a finding newer than that case names a new lead. Their findings folder and research report show it.
 - A card is in scope when its person bore a study surname, or is the spouse of a bearer (for the spouse's own facts only). GedFire withholds every other card and lists it in `suppressedCards`: report those and do not work them.
@@ -43,19 +43,15 @@ Each case is one person and the household around them, with every card GedFire d
 
 1. Work the next case with `slooth:casework`, with the person's cards as its goal.
 2. Apply the case's approved changesets before the next case begins, so each case starts from the tree the one before it left. The owner's request to run the study approves the save of each changeset an independent reviewer approved: do not stop to ask.
-3. Add each person the apply created to the study summary's "Next" list.
+3. Note each person the apply created, for the session summary.
 4. Select the next case, until the session's budget is spent or the owner says to stop.
 
-A new session starts from the tree, the findings and the study summary, so the work needs no other list.
+A new session starts from the tree, the findings and the last session summary, so the work needs no other list.
 
-## The study summary
+## The session summary
 
-Write it to `research-reports/<project>-surname-study/summary.md`, and update it at the end of each session. It is the record of the study's progress, for the owner and for whoever improves the method.
-
-- A table with one row for each session: the date, the cases worked, and the points possible and earned for the goals' cards and for the families' cards, from the line that ends each case.
-- Under the table, three to five sentences on the session: what it found, and why its points rose or fell against the sessions before it. Name the step that left points unearned before you blame the records.
-- "Next": the people the session's applies added, with each one's xref, for the next session to work first.
-- Under each session's sentences, a table of its cases in the order worked: the person, with birth and death years; the cards and their points, possible and earned; the outcome in a few words; and a link to the case's research report (`../<case folder>/report.md`).
+Write each session's summary (`slooth:research-purpose`, "The session summary") to `research-reports/<project>-surname-study/`.
+Add to it the session's points, possible and earned, for the goals and for the families, from the line that ends each case, and how they compare with the session before.
 
 ## When the work is done
 

@@ -3,8 +3,8 @@
 Federal land patents and warrants for the public-land states, and some state volumes. Read [land-records.md](../land-records.md) for what a patent shows and where the case file is.
 
 - **Search** in the browser at `https://glorecords.blm.gov/s/advanced-search?searchTerm=<encoded>`, where `<encoded>` is the URL-encoded text `/search?q=<terms>&page=1&pageSize=25`. The address form `#/search?q=` ignores the terms and returns every record.
-- **Quote** the full name (`"Abraham Lincoln"`). An unquoted search matches any one word and returns hundreds of thousands of results. A quoted search still returns spelling variants (`MORRELL` for `MORRILL`) and other people's documents: read every name.
-- **Narrow** by state in the same address: add `&geostatecodes=<two-letter code>` after the terms, such as `/search?q="John Morrill"&geostatecodes=IL&page=1&pageSize=25`.
+- **Quote** the full name (`"Abraham Lincoln"`). An unquoted search matches any one word and returns hundreds of thousands of results. A quoted search still returns spelling variants (`HOLTE` for `HOLT`) and other people's documents: read every name.
+- **Narrow** by state in the same address: add `&geostatecodes=<two-letter code>` after the terms, such as `/search?q="Ezra Holt"&geostatecodes=IL&page=1&pageSize=25`.
 - **Use** the **Filter by** panel for County, Land Office, Document Category, Patent Doc Type and the dates. Open its section, tick the boxes, then click **Update**.
 - **Expect** the panel to list only the values in the current results, and County to open only after a state is set. It has no patentee name field.
 - **Read** the results inside the page's embedded frame (`glo-entry-prod.blm.gov`). The frame does not work as a page by itself.

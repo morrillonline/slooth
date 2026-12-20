@@ -25,9 +25,9 @@ Everything the case found about other people goes in one "Additional Findings" s
 
 **Problem:** <The questions, each about one identity, relationship or event: the person, the place, the period, and the relationship or fact sought.>
 
-**Background:** <What was known before this research, with its sources, credited to whoever did the work:>
+**Background:** <What was known before this research, credited to whoever did the work:>
 
-- <Each fact the client's family file recorded, with its source.>
+- <Each fact the client's family file recorded, with a keyed note for its source, or "no source" in the text.>
 
 <What earlier searches had found, or that none is recorded. No figure goes in the Introduction.>
 
@@ -52,13 +52,11 @@ word for word as the family file holds it, in date order, introduced by one sent
 
 <Each record found for the subject, in date order, each in its own section, including any the earlier research already held that a figure shows.>
 
-##### Record <N>: <the record in a few words, such as "Will of Jacob Morrill, 1784">
+##### Record <N>: <the record in a few words, such as "Will of Ezra Holt, 1823">
 
-<Full *Evidence Explained* citation>. [F-…]
+<What the record says, quoted or abstracted, with any old term or abbreviation explained, and a keyed note for its citation.>[^<key>]
 
-<The record's words, quoted or abstracted, with any old term or abbreviation explained.>
-
-<Its weight: original, image copy, derivative or authored source; primary, secondary or undetermined information; direct, indirect or negative evidence; and how it bears on the question.>
+<What it is worth, in plain words: who made it, when, and how close the maker was to the event; then how it bears on the question.>
 
 ![Figure <N>. <the record's full citation, with the film or image number>](figure-<N>.jpg)
 
@@ -76,11 +74,11 @@ Use a table where one record or one kind of record serves many people, such as a
 
 #### <One record, or one kind of record>: <the people it shows>
 
-<The record's citation and weight, once; then for each person what it shows, with the finding id, the strength of each conclusion, and each conflict and how it was resolved.>
+<The record's keyed note, then what it is worth, once; then for each person what it shows, the strength of each conclusion, and each conflict and how it was resolved.>
 
-| Person | What the record shows | Finding |
-| --- | --- | --- |
-| <name (dates)> | <the record's words, quoted or abstracted> | <F-…> |
+| Person | What the record shows |
+| --- | --- |
+| <name (dates)> | <the record's words, quoted or abstracted> |
 
 ### Searches that found nothing
 
@@ -94,11 +92,11 @@ and what its silence does and does not show. Use a table where one kind of searc
 
 ### Conclusions
 
-<The main points again, each at the strength the evidence supports (proved; probable; possible; or not answered): first the subject's, then, briefly, the family's from the Additional Findings. The reviewer's verdict on the changes to the family file, stated separately.>
+<The main points again, each at the strength the evidence supports (proved; probable; possible; or not answered): first the subject's, then, briefly, the family's from the Additional Findings.>
 
 ### Open questions
 
-- <Each question left open, for the subject and the family, with any denial and its reason and what would answer it.>
+- <Each question left open, for the subject and the family, and what would answer it.>
 
 ### Recommendations for future research
 
@@ -111,4 +109,10 @@ and what its silence does and does not show. Use a table where one kind of searc
 This report was prepared by an AI research assistant working at the client's direction. Every statement of fact in it rests on a record cited here, which the assistant read; no fact was drawn from the assistant's memory, and no source, search or result was invented.
 Before any change was made to the client's family file, a second, independent AI reviewer evaluated the evidence and reasoning for it against the Genealogical Proof Standard.
 The work follows the Board for Certification of Genealogists' *Genealogy Standards* and Code of Ethics, and, like any researcher's, its conclusions stand or fall on the evidence cited for them.
+
+## Notes
+
+<One note for each source, marked in the text with a short key of your choosing, such as [^lancaster] or [^will-1732], and written once here as a line "[^key]: <its full *Evidence Explained* citation>", in any order. The `number_notes` tool turns the keys into numbers in the order of first use and this section into a numbered list.>
+
+[^<key>]: <Full citation>.
 ```

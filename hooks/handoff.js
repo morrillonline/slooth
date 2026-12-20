@@ -7,8 +7,11 @@
 // A search is a browser call, a web fetch or search, or a shell command that fetches. The context is what the agent's
 // last request to the model read: its input tokens, cache reads and cache writes.
 
+// These limits are tuned to the agents of late 2026 and are not principles: revisit them as agents improve. MAX_CONTEXT was
+// 150k until a researcher began at about 75k before its first search and handed over after a few turns of page images,
+// losing what it had learned; 300k is about where the longest sessions peaked before any limit.
 export const MAX_STEPS = 35;
-export const MAX_CONTEXT = 150000;
+export const MAX_CONTEXT = 300000;
 
 const SHELLS = new Set(["Bash", "PowerShell"]);
 const FETCHES = /\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod)\b|\bfetch\(/i;

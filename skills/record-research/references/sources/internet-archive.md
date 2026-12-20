@@ -8,7 +8,7 @@
 - **Stop** at a lending item: its `_djvu.txt` answers 401. Cite the search excerpt only, and never borrow or bypass.
 - **Open** a page image at `https://archive.org/download/<id>/page/leaf<N>_w900.jpg`, with `leafNum` from `<id>_page_numbers.json`.
 - **Search** inside the item when that file holds no numbers: `https://<server>/fulltext/inside.php?item_id=<id>&doc=<id>&path=<dir>&q=<word>`, with server and dir from `/metadata/<id>`.
-- **Read** the page image when the OCR text separates dates from names, as in printed journals and church records.
+- **Read** on the page image every passage a finding quotes: the OCR text finds the page, but it misreads names, numbers and dates, and separates dates from names in printed journals and church records.
 - **Use** town reports, with their tax lists, payrolls and lists of deaths, to place a person year by year. Voters' and taxpayers' directories, school yearbooks and alumni magazines do the same for the 19th and 20th centuries.
 - **Do not count** two scans of one typescript compilation as two sources: they share one compiler. Typed gravestone compilations misread worn digits; check the stone.
 - **Read** a local historical society's web page in full: its tags and headings can name the wrong man, a father for his son. Check for Jr. and Sr. in the text before you bind it.

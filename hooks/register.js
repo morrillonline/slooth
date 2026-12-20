@@ -2,7 +2,7 @@
 // compaction of a session (not for subagents) it tells Claude whether the project is set up and what its research
 // purpose is, writing nothing. It states, and enforces for the file tools, the one rule that binds every session:
 // GedFire alone edits a GEDCOM file, and lets the plugin's GedFire server stand aside for a project that runs its own. It refuses a call to a record source until the agent has read that source's
-// record-research reference. It hands a long search session to a fresh subagent (handoff.js), keeps an open case going until its question is answered or its budget is spent (keep-going.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the five tools the skills call: research_purpose, init_project, pedigree_chart, descendants_outline and case_budget.
+// record-research reference. It hands a long search session to a fresh subagent (handoff.js), keeps an open case going until its question is answered or its budget is spent (keep-going.js), and keeps a copy of each page image a searcher reads (page-views.js). It shows a line above the prompt for each running subagent. It also serves the six tools the skills call: research_purpose, init_project, pedigree_chart, descendants_outline, case_budget and number_notes.
 
 import { registerHandoff } from "./handoff.js";
 import { registerKeepGoing } from "./keep-going.js";
@@ -13,6 +13,7 @@ import { initProject, projectListsGedfire, readPurpose } from "./project.js";
 import { writePedigree } from "./pedigree.js";
 import { writeDescendantsOutline } from "./descendants.js";
 import { caseBudgetTool } from "./case-budget.js";
+import { numberReportNotes } from "./notes.js";
 
 const GEDCOM_RULE = "Never edit a GEDCOM file by hand, with a file tool or a script; make every edit through the GedFire MCP tools, because they check a change before they write it.";
 
@@ -112,6 +113,19 @@ export const register = (on) => {
         },
       },
     });
+    await $.tool.register({
+      name: "number_notes",
+      description: "Numbers the notes of research-reports/<folder>/report.md in place: each [^key] in the text becomes <sup>n</sup> in the order of first use, and the \"[^key]: citation\" lines become a numbered list under ## Notes. Refuses a key with no note or a note given twice, and drops a note never used. Used by the slooth:research-report skill when the report is finished.",
+      isReadOnly: false,
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["folder"],
+        properties: {
+          folder: { type: "string", description: "The report folder's name under research-reports/, such as \"ezra-holt-1748-1823-01\"." },
+        },
+      },
+    });
     return next(e);
   });
 
@@ -151,6 +165,14 @@ export const register = (on) => {
   on("tool.run", { tool: "mcp__slooth__case_budget" }, async ($, e) => {
     try {
       return { result: await caseBudgetTool($, e) };
+    } catch (err) {
+      return { deny: err.message };
+    }
+  });
+
+  on("tool.run", { tool: "mcp__slooth__number_notes" }, async ($, e) => {
+    try {
+      return { result: await numberReportNotes($, e) };
     } catch (err) {
       return { deny: err.message };
     }

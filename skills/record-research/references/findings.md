@@ -26,6 +26,8 @@ Read this before you write a finding. A finding is GedFire's finding file: one r
 
 - Copy the whole entry into `extract` by `slooth:document-reading`. It must hold what identifies the person: a birth date or year, a residence, a named relative. A name, a place and a fitting date alone do not identify anyone.
 - Put the collection's title in `source.name`, never a person's name, and in `source.locator` where in the work the record is, with its URL when it has one. Write the citation as the *Chicago Manual of Style* writes it.
+- Give a printed work's author or compiler, place, publisher and year as its title page gives them, because a citation without them cannot be completed later.
+- Note in `meta.notes` what you learned of the record's setting (its jurisdiction on that date, the law behind it, the place's history) and the reference you learned it from, because the report may use only what the files give.
 - Put the right source's xref in `source.ref` when the tree holds more than one source of that title, so that GedFire does not cite the wrong one.
 - Treat a record that the owner gives you as a source: keep a copy, find the published version for a citable URL, and say in `meta.notes` how you received it.
 

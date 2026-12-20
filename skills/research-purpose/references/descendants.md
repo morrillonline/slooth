@@ -55,6 +55,7 @@ A new session starts from the tree and the findings, so the work needs no list o
 
 - The study is done when every family within `generations` is complete or has no avenue left. With no limit, it is never done: each session ends at its budget.
 - At the end of each session, write the casework research report for each case. Then call `mcp__slooth__descendants_outline`, and write the descendants report from it.
+- End with the session summary (`slooth:research-purpose`, "The session summary") in the outline's folder, adding the families completed this session and the children still to find.
 
 ## The descendants report
 

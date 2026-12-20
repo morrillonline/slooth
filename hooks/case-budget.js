@@ -2,6 +2,8 @@
 // sizes a case or drops its household by hand. It returns the goal's cards, the family's cards, the steps for each with
 // the arithmetic, and the lines to give the first researcher unchanged. It reads the tree only through GedFire's server.
 
+// The budget's numbers come from casework's budget.md. They are tuned to the agents of late 2026 and are not principles:
+// revisit them, with budget.md, as agents improve.
 export const STEPS_PER_POINT = 5;
 export const GOAL_MIN = 10;
 export const GOAL_MAX = 60;

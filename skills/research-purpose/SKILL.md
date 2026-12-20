@@ -48,6 +48,17 @@ Every purpose runs the same steps. Its file gives what differs: whom to select a
 4. Apply each case's approved changesets only when the owner says to save, unless the purpose file says that the owner's request already approves it.
 5. Test whether the work is done by the purpose file, and start the loop again if it is not. A session's budget is the number of cases the owner sets; with none set, work 7 cases.
 6. Write the research report by `slooth:research-report`.
+7. End the session with its summary ("The session summary").
+
+## The session summary
+
+Every session ends by reporting what it did, whatever the purpose. Never say who or what comes next: the summary reports this session only, and the next session makes its own selection. Write it to `<date>-session-<NN>.md` in the purpose's report folder, where `NN` is the session's number that day.
+Write it as the research report is written (`slooth:research-report`): in language familiar to the owner, about the people, never about the research's internal mechanics.
+
+- The session in a sentence or two: whom it worked on, and the result.
+- For each person or family worked: what the session found, what it added to the family file, and what is still unknown, with a link to its research report. Name each person the session added to the family file, with birth and death years.
+- What the purpose file adds to its summary.
+- End the session's last message with a markdown link to the summary, so that the owner can open it at once.
 
 ## The scope in GedFire
 

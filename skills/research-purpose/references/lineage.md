@@ -38,6 +38,7 @@ Each link is one case, worked in order from the applicant.
 - The proof is done when every link from the applicant to the `ancestor` rests on a citation at QUAY 3 that states or clearly implies it. Each person on the line must also have a documented birth, marriage and death, and the society's own requirements must be met.
 - The proof stops early when a link has no avenue left. Report it with each search that found nothing and the records that could still prove it.
 - In both cases, write the lineage report ("The lineage report"). It is the product of the proof. The research report that casework writes for each link stays with the case, as the record of how the link was researched.
+- End each session with the session summary (`slooth:research-purpose`, "The session summary") in `research-reports/<applicant>-lineage/`, adding the links proved this session and the links that remain unproved.
 
 ## The lineage report
 
