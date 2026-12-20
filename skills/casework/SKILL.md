@@ -82,10 +82,9 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Lead with the answer, labeled preliminary until the reviewer approves it, then say what the family file held and which of it has no source: an unsourced fact is part of the question, never support for the answer.
 - Give each conclusion the strength its evidence supports, and state why each rival is excluded. Never call a list complete, a probable fact proved, or a denied or unreviewed conclusion established, and draft nothing on a probable identity.
 - Rest each conclusion on the exact words of its strongest record, such as the person's own act in a primary record, and test each source's independence. Leave a record unassigned while a same-name relative of age could be its person, and use an authored work that cites no record only as a lead.
-- Ask the owner whether to save the approved changesets, and apply them only when the owner says so.
-- Apply them unchanged, in one `apply_changeset` call with a `plan` that gives each changeset with its finding files and a report path, then verify the tree by `slooth:gedcom-editing` and tell the owner what changed.
+- Ask the owner whether to save. When the owner says so, apply the approved changesets in one `apply_changeset` call: a `plan` of each with its finding files and report path, and `earned: true` with the purpose's scope. Verify the tree by `slooth:gedcom-editing` and tell the owner what changed.
 
 ## 8 — Report
 
 - Write the case's research report by `slooth:research-report` when the owner has decided about the save, whether or not anything was applied. Its subject is the case's subject, and the family's work is in it.
-- End your last message with one line that names the goal's cards, the family's cards and their points.
+- End your last message with one line that names the goal's cards, the family's cards and the points earned (the plan's `earnedTotal`, summed).

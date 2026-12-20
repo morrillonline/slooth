@@ -44,9 +44,10 @@ VS Code Copilot.
 ## Design requirement: GedFire is the only way to edit a GEDCOM file
 
 Slooth never edits a GEDCOM file by hand: not with a file-writing tool, a
-script or mod code. Every edit goes through the GedFire MCP tools. Creating
-the master tree during setup is not an edit: `init_project` does it with the
-`gedfire` command, because the MCP server needs a tree to start on.
+script or mod code. Every edit goes through the GedFire MCP tools. Neither
+Slooth nor a mod creates the master tree: GedFire's server makes an empty
+`master.ged` when it starts without one, and casework adds the first person
+by changeset.
 
 The mod states this rule at session start and refuses a file tool's write to
 a `.ged` file. Do not repeat the rule in a skill.

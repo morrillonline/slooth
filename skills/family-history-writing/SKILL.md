@@ -1,6 +1,6 @@
 ---
 name: family-history-writing
-description: Write what a family page prints, as a Register-style compiled genealogy prints it — a person's cited biography as notes, and the commentary in a fact's footnote that weighs its records. Use when writing or revising a biography, a life story, a family sketch or a biography note; when turning what records say about a life (occupation, residence, service, land, wills, immigration) into prose; when writing or fixing citation commentary, such as commentary on records that disagree; or when checking whether a note or a commentary would print in a compiled genealogy.
+description: Write what a family page prints, as a Register-style compiled genealogy prints it — a person's cited biography as notes, and the commentary in a fact's footnote that weighs its records. Use when writing or revising a biography, a life story, a family sketch or a biography note; when turning what records say about a life (occupation, residence, service, land, wills, immigration) into prose; when writing or fixing citation commentary, such as commentary on records that disagree; when checking whether a note or a commentary would print in a compiled genealogy; or when the owner asks to see a family as a Register-style genealogy prints it.
 ---
 
 # Family History Writing
@@ -49,3 +49,7 @@ Read [references/biography.md](references/biography.md) before you write a biogr
 - Read each sentence against the extract it cites: each statement must be plainly in it.
 - Read the notes and commentary as the family page prints them, and test each sentence against each rule of this skill, one rule at a time. A reviewer denies a whole changeset for one sentence that breaks one rule.
 - Ask of each sentence: would a Register-style compiled genealogy print it? If not, write it again or leave it out.
+
+## Show a family's Register document
+
+- When the owner asks to see a family's Register document, call `get_record` with the family's xref and `register: true`, then open `registerWrittenTo` in the browser, or give the owner its path when you have no browser. It is the sketch the family page prints.

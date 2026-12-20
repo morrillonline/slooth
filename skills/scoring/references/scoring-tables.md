@@ -1,6 +1,6 @@
 # Scoring tables
 
-Read this when you price a card by hand.
+Read this when you price a card by hand. GedFire prices every card a changeset earns, drawn or not: `validate_changeset` and `apply_changeset` with `earned: true` and the study's scope list them in `earned` with `earnedTotal`, so price by hand only what GedFire cannot.
 
 ## Card types
 
@@ -10,7 +10,7 @@ Read this when you price a card by hand.
 | New-Spouse | No recorded spouse family, and the person did not die under 17. | 5 per spouse, or full points for a proven negative |
 | New-Child | The draw deals it for a spouse family with no children, where the husband bears a study surname. A child added to any family of the person pays, drawn or not. | 5 per child found |
 | Enrich-Person | A birth, marriage or death date or place is not exact or has no source, or a name part is unknown. | 1 per date or place made exact, 1 per first source, plus the bonus once; 2 per found name part |
-| Biography | A person in scope, even with existing notes. The draw deals it only to a man: in a random draw only beside another of his cards; always when he is named by xref. A woman's is claimed as extra credit and pays the same. | 3 plus the bonus, once per person per changeset |
+| Biography | A person in scope, even with existing notes. The draw deals it only to a man: in a random draw only beside another of his cards; always when he is named by xref. A woman's is never dealt, but pays the same when earned. | 3 plus the bonus, once per person per changeset |
 
 - **Partial-name spouse:** a marriage record naming the spouse by one name part closes New-Spouse. The missing part is its own Enrich-Person +2.
 - **Proven negative:** New-Spouse closes for full points only when a record made at or after the death states the person single or never married (a death record's marital status, "died unmarried") and the changeset writes it as the fact `NMR 0`. A census entry gives only that year's status, and a failed search is not a negative.
@@ -27,11 +27,10 @@ collected = 1 per listed gap that the changeset closes, + the bonus (once)
 
 - A date closes its gap when it becomes exact or an honest range, and a place when it becomes exact. A fact with nothing recorded counts 3.
 - Partial credit pays. A value that is still inexact, a restated value, a residence, a burial that does not stand for the death, the marriage of a family the changeset creates and a note pay nothing toward Enrich-Person. A cited residence, a cited burial of that kind and a cited biography note are Biography credit. Nothing written pays nothing, bonus included.
-- `validate_changeset` prices it: pass `{xref, class: "enrich-person", gap: "enrich-fact", points: 1, bonus: <score − nominalPoints>}` in `cards` and read `pointsPreview.closed[]`.
 
 ## The Biography card
 
-One repeatable card per person for new cited biography: military service, occupation, education, migration, community life, property, probate. The draw deals it only to a man: in a random draw it is offered only beside another of his cards, and a man named by xref always gets it. A woman's Biography card is never drawn: claim it as extra credit, priced the same way, and it pays the same. No gap name.
+One repeatable card per person for new cited biography: military service, occupation, education, migration, community life, property, probate. The draw deals it only to a man: in a random draw it is offered only beside another of his cards, and a man named by xref always gets it. A woman's Biography card is never dealt, but it is earned, priced the same way, and pays the same. No gap name.
 
 ```
 card      = 3 + difficulty bonus      (3, 8, 13 or 18)
@@ -43,7 +42,7 @@ collected = card, once per person per changeset, when the changeset adds a cited
 - Pays nothing: an uncited fact; a name, a sex, a birth, a death or a marriage, which are not biography; a burial that closes the death gap (paid as the death); a change to only the quotation, QUAY or commentary of a citation; a deletion alone; a note that restates information his notes already hold, in any wording (the reviewer denies it as a duplicate); an identical replay; a note without `purpose: "biography"`.
 - Several qualifying facts and notes for one person still pay once; a later changeset with more new information pays again. Fact cards pay alongside it.
 - Capture opportunistically from records already open; charge fresh searches to the family's allowance.
-- In a finding, write the fact in `draft.facts` with its grade, and give the note `"purpose": "biography"` with its `cites`; `draft_changeset` carries both to their ops. `select_targets` (a draw of `people`, or `xrefs`) and `research_brief` list the card with its `score` after the man's other cards. `validate_changeset` prices it: pass `{xref, class: "biography", points: <score>}` in `cards` and read `pointsPreview.closed[]`.
+- In a finding, write the fact in `draft.facts` with its grade, and give the note `"purpose": "biography"` with its `cites`; `draft_changeset` carries both to their ops. `select_targets` (a draw of `people`, or `xrefs`) and `research_brief` list the card with its `score` after the man's other cards.
 
 ## Difficulty
 

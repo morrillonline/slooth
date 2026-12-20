@@ -24,7 +24,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
    - A new parent-child link that rests on one source is proved only when the argument shows that the other sources that could confirm or challenge it were searched. Otherwise deny it incomplete, and name those sources.
 3. Read each note and commentary as the family page prints it, and test every sentence against `slooth:family-history-writing`. The family page is a published compiled genealogy, so a sentence that breaks one of its rules denies the changeset.
    - Read the whole biography area, including paragraphs the changeset does not write, because a new note may repeat them.
-4. Re-run validation and plausibility on every changeset, unless your task names a command that runs them: `validate_changeset` with the changeset's cards (and `studySurnames` in a surname study), then `check_plausibility` with every cited finding as `findingPaths`. Resolve every warning explicitly.
+4. Re-run validation and plausibility on every changeset, unless your task names a command that runs them: `validate_changeset` with the changeset's cards and the study's scope (`studySurnames`, or `earned: true` with `scopeXrefs`), then `check_plausibility` with every cited finding as `findingPaths`. Resolve every warning explicitly.
 5. Check that each changeset is its recorded draft when your task supplies drafts, and deny a stale one incomplete with "redraft and re-review".
 6. Check new people against the tree and sibling packages, and check name expansions, source metadata, and that each note restates its citations faithfully.
 7. Never approve a person or card that the study's scope scores zero.
