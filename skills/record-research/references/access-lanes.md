@@ -2,10 +2,15 @@
 
 Read this before the first search, and again before you call a source blocked.
 
+## Sites that refuse Claude
+
+- Read a site's robots.txt before your first call to it, in any lane. Use no page of a site whose robots.txt disallows `Claude-User` by name: that agent is Claude reading a page for a person, so the site refuses this research.
+- Treat a rule that names only a training or search crawler (`ClaudeBot`, `anthropic-ai`, `GPTBot`, `Claude-SearchBot`) as no refusal: it governs crawling, not one person's research.
+
 ## Direct-fetch hygiene
 
 - Send `Mozilla/5.0 (compatible; GenealogyResearch/1.0)` on every request. Identify the bot honestly, and never pretend to be a real browser to get past detection.
-- Check robots.txt before your first fetch from a new source. Use the browser lane when it disallows `*` or AI agents, even when a direct fetch would succeed.
+- Make a direct request only to a path that robots.txt allows for `*`. Read a path that it disallows in the browser, a page at a time.
 - Confirm three things before you call a source blocked: you sent that User-Agent, you retried a bare reset over IPv4, and you backed off and retried slower after a 429 or 5xx answer. Record the diagnosis and the date in your notes.
 
 ## Browser lane mechanics

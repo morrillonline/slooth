@@ -69,6 +69,6 @@ Access mechanics are in [source-catalog.md](source-catalog.md) and its per-sourc
 - **Chronicling America and other newspaper archives.** Use them for obituaries, marriage notices, and probate notices through 1963. Skip them when the person had no local notice, or before the paper existed in that place.
 - **Internet Archive published vital records and town histories.** Use them for New England and other published town records before civil registration, and for town-history leads. Skip them for a person outside the town or period covered; check the volume's own coverage line.
 - **Registry of deeds portals.** Use them for residence, land descriptions, heirs' conveyances, and dower releases. Skip them for a person who owned no land.
-- **Find a Grave, BillionGraves, cemetery transcriptions.** Use them for death and burial dates and family-plot groupings. Treat user-entered relationships as leads. Skip them as a parent or spouse source.
+- **Memorial indexes and cemetery transcriptions** (the Find a Grave Index, USGenWeb cemetery lists). Use them for death and burial dates and family-plot groupings. Treat user-entered relationships as leads. Skip them as a parent or spouse source.
 - **Ancestry, AmericanAncestors (subscription).** Use them for images and indexes the free lanes lack (New England clerk-book images, wills and probate indexes). Skip them when the free lanes have the same record.
 - **Published genealogies and member trees.** Use them only to find the records they cite.

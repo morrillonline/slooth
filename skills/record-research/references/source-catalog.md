@@ -11,9 +11,9 @@ To choose which record to seek for a gap, read [record-selection.md](record-sele
 | evidence needed | open | with account |
 | --- | --- | --- |
 | Census household | FamilySearch index | Ancestry (index + images) |
-| Burial / gravestone | USGenWeb, BillionGraves | Find a Grave Index (FamilySearch or Ancestry); Find a Grave photo (browser lane) |
-| Obituary / marriage / probate notice (to ~1963) | Chronicling America, state newspaper projects, Fulton History | GenealogyBank, Newspapers.com |
-| Obituary (modern, ≈1990s–present) | web search → Legacy.com, obit portals, funeral-home sites | GenealogyBank, Newspapers.com (covers the 1963–1990s gap too) |
+| Burial / gravestone | USGenWeb | Find a Grave Index (FamilySearch or Ancestry) |
+| Obituary / marriage / probate notice (to ~1963) | Chronicling America, state newspaper projects, Fulton History | GenealogyBank |
+| Obituary (modern, ≈1990s–present) | web search → obit portals, funeral-home sites; RootsWeb Obituary Daily Times (index, 1995–) | GenealogyBank (covers the 1963–1990s gap too) |
 | Town clerk / church originals | Internet Archive / archive.org (transcriptions) | FamilySearch Catalog microfilm; Ancestry town records; NEHGS |
 | Birth/death/marriage index | FamilySearch collections | Ancestry; NEHGS (esp. MA 1841–1910) |
 | Probate / wills | FamilySearch Catalog and probate image collections | Ancestry wills & probate |
@@ -24,7 +24,7 @@ To choose which record to seek for a gap, read [record-selection.md](record-sele
 | Immigration / naturalization | NARA Catalog + AAD, FamilySearch collections | Ancestry passenger lists & naturalizations |
 | Canadian vitals (New Brunswick) | PANB vital statistics (index + images) | Ancestry Canada |
 | Canadian census (1851–1931) | FamilySearch (index) | Ancestry Canada |
-| Published town history, genealogy, printed vital records | Internet Archive, HathiTrust | Google Books |
+| Published town history, genealogy, printed vital records | Internet Archive, HathiTrust | — |
 | Items held by libraries and archives across the US | DPLA (leads to the holding archive) | — |
 | County transcriptions: cemeteries, wills, town records | USGenWeb county sites | — |
 

@@ -45,7 +45,7 @@
 ## Following a person
 
 - **Search** a multiply married woman by maiden and known married surnames on the open web. After resolving any record to her tree person, follow **Attached To** and **Similar Records** to find marriage, divorce, death, and burial records under later surnames.
-- **Open** the live memorial when Find a Grave Index dates or places conflict with stronger identity evidence. Check spouse, parents, birthplace, and geocoding before rejecting the match.
+- **Check** spouse, parents, birthplace and place in other records when Find a Grave Index dates or places conflict with stronger identity evidence, before you reject the match.
 - **Treat** incompatible record clusters on a tree profile as a suspected merge, and verify every **Attached in Tree to** claim against the underlying record.
 
 ## Keys and citation

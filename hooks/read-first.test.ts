@@ -38,3 +38,15 @@ test("a call that reaches no listed source, or only names one, runs", async ($, 
   expect((await $.tool.call({ tool: "Bash", command: "echo https://www.familysearch.org/ >> notes.txt", agentId: "r4" })).deny).toBeUndefined();
   expect((await $.tool.call({ tool: "Bash", command: "curl -s https://www.familysearch.org/", agentId: "r4" })).deny).toContain(FAMILYSEARCH);
 });
+
+test("each tested site is held until its reference is read", async ($, on) => {
+  calls(on);
+  const sites = [
+    ["https://fultonhistory.com/Fulton.html", "sources/state-newspapers.md"],
+    ["https://obituaries.rootsweb.com/obits/searchObits", "sources/usgenweb.md"],
+  ];
+  for (const [url, file] of sites) {
+    const refused = await $.tool.call({ tool: "mcp__Claude_Browser__navigate", url, agentId: "r5" });
+    expect(refused.deny).toContain(file);
+  }
+});

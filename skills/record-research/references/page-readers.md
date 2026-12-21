@@ -8,7 +8,7 @@ Read this before you read a FamilySearch results page, or search a long page for
 | --- | --- | --- |
 | FamilySearch record-search results (`…/search/record/results`) | `fs-results` | The hit count, the page number, then one line per record: its ark and its row text |
 | Any page where you look for names, places or phrases: a long record, a transcript, a probate or newspaper page, a catalog page | `page-find` | A short window around each hit of each term |
-| One FamilySearch record (`…/ark:/61903/1:1:…`), or a Find a Grave search or memorial | none | Use `get_page_text` |
+| One FamilySearch record (`…/ark:/61903/1:1:…`) | none | Use `get_page_text` |
 | A record image (`3:1:`) | none | Use the viewer ([film-images.md](film-images.md)) |
 | Any other page | none | Use `get_page_text` |
 
@@ -43,7 +43,6 @@ It prints `PAGE <title> | <n> characters`, then for each term `[term] <n> hits` 
 - **Copy, do not paraphrase.** The digest keeps the page's own labels and values; quote the record from it.
 - **Search `page-find` for a rare term,** such as a place, a given name with a surname, or a date. A surname on every line gives a few short windows and saves little.
 - **A result row is not a record.** Open each candidate record page and read it with `get_page_text`; confirm places on the record page, not in the row.
-- **A Find a Grave family list or contributor text is never proof:** capture it as a lead ([sources/find-a-grave.md](sources/find-a-grave.md)).
 
 ## Hard limits
 

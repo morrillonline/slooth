@@ -1,4 +1,4 @@
-# GenealogyBank / Newspapers.com (subscription)
+# GenealogyBank (subscription)
 
 - **Use** the owner's subscription.
 - **Research** obituaries and notices outside Chronicling America, including deep New England runs.

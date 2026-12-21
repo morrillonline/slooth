@@ -20,10 +20,10 @@
 - **Search** HathiTrust as a companion corpus when IA lacks a volume.
 - **GET** scripted catalog data from `https://catalog.hathitrust.org/api/volumes/brief/oclc/<n>.json`.
 - **Use** the browser for `babel.hathitrust.org`: full-text search and Full view pages load there. A security check may show first; wait and read the page once more, and never bypass one that stays.
-- **Treat** a check that stays as HathiTrust being closed for the session: search the same title in Internet Archive or Google Books instead.
+- **Treat** a check that stays as HathiTrust being closed for the session: search the same title in Internet Archive instead.
 - **List** a HathiTrust read as an owner fetch request (the exact volume, term, and what to extract) only when the browser cannot load it.
 - **Prefer** an IA copy when page text is available there.
 - **Set** HathiTrust `recordKey` to the record id (`htid`) plus page.
 - **Record** page text as unobtained when only owner-fetched snippets exist.
 - **Check** every edition and supplement for a public-domain Full view copy via the catalog API.
-- **Cross-check** HathiTrust and Google Books hit counts before treating a hit list as complete.
+- **Cross-check** HathiTrust and Internet Archive hit counts before treating a hit list as complete.

@@ -1,14 +1,44 @@
 {
   "name": "slooth",
   "displayName": "Slooth",
-  "version": "1.0.0",
-  "description": "A family sleuth for Claude: sets up your family-history project, grades genealogical evidence and scores research gaps by professional standards.",
+  "version": "1.0.1",
+  "description": "A family sleuth for Claude: searches historical records, weighs each one the way a professional genealogist does, and adds to your family tree only what the evidence supports.",
   "author": { "name": "Jeff Morrill" },
   "homepage": "https://github.com/morrillonline/slooth",
   "repository": "https://github.com/morrillonline/slooth",
+  "documentationUrl": "https://github.com/morrillonline/slooth#readme",
+  "supportUrl": "https://github.com/morrillonline/slooth/issues",
+  "privacyPolicyUrl": "https://github.com/morrillonline/slooth#privacy",
   "license": "MIT",
   "mcpServers": {
     "gedfire": { "command": "gedfire", "args": ["mcp", "--input", "${CLAUDE_PROJECT_DIR}/master.ged"] }
+  },
+  "network": {
+    "hosts": [
+      "familysearch.org", "*.familysearch.org",
+      "ancestry.com", "*.ancestry.com",
+      "americanancestors.org", "*.americanancestors.org",
+      "genealogybank.com", "*.genealogybank.com",
+      "archive.org", "*.archive.org",
+      "hathitrust.org", "*.hathitrust.org",
+      "loc.gov", "*.loc.gov",
+      "archives.gov", "*.archives.gov",
+      "dp.la", "*.dp.la",
+      "masslandrecords.com", "*.masslandrecords.com",
+      "salemdeeds.com", "*.salemdeeds.com",
+      "nhdeeds.com", "*.nhdeeds.com",
+      "fultonhistory.com", "*.fultonhistory.com",
+      "wikitree.com", "*.wikitree.com",
+      "cyndislist.com", "*.cyndislist.com",
+      "genealogycenter.info", "*.genealogycenter.info",
+      "usgenweb.org", "*.usgenweb.org",
+      "usgenwebsites.org", "*.usgenwebsites.org",
+      "usgwarchives.net", "*.usgwarchives.net",
+      "rootsweb.com", "*.rootsweb.com",
+      "lva.virginia.gov", "*.lva.virginia.gov",
+      "archives.gnb.ca", "glorecords.blm.gov", "glo-entry-prod.blm.gov",
+      "github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com", "api.nuget.org"
+    ]
   },
   "keywords": ["genealogy", "family-history", "evidence", "genealogical-proof-standard"]
 }

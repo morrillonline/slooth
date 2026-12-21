@@ -6,7 +6,7 @@
     {
       "name": "slooth",
       "source": "./",
-      "description": "Genealogy research skills: evidence grading and research-gap scoring."
+      "description": "Genealogy research for Claude: record searching, evidence grading, proof arguments and reviewed changes to your family tree."
     }
   ]
 }

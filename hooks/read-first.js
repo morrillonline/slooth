@@ -13,15 +13,10 @@ export const RULES = [
   { file: "sources/familysearch.md", hosts: ["familysearch.org"] },
   { file: "film-images.md", hosts: ["familysearch.org"], paths: ["/search/film/", "/search/image/", "/ark:/61903/3:1:"] },
   { file: "page-readers.md", hosts: ["familysearch.org"], paths: ["/search/record/", "/ark:/61903/1:1:"] },
-  { file: "sources/find-a-grave.md", hosts: ["findagrave.com"] },
-  { file: "page-readers.md", hosts: ["findagrave.com"] },
   { file: "sources/internet-archive.md", hosts: ["archive.org", "hathitrust.org"] },
   { file: "sources/chronicling-america.md", hosts: ["loc.gov"] },
   { file: "sources/nara-dpla.md", hosts: ["archives.gov", "dp.la"] },
   { file: "nara-catalog.md", hosts: ["catalog.archives.gov"] },
-  { file: "sources/google-books.md", hosts: ["books.google.com"] },
-  { file: "sources/google-books.md", hosts: ["googleapis.com", "google.com"], paths: ["/books"] },
-  { file: "sources/modern-obituaries.md", hosts: ["legacy.com"] },
   { file: "sources/registry-of-deeds.md", hosts: ["masslandrecords.com", "salemdeeds.com", "nhdeeds.com"] },
   { file: "sources/state-newspapers.md", hosts: ["fultonhistory.com"] },
   { file: "sources/tree-sites.md", hosts: ["wikitree.com", "cyndislist.com", "genealogycenter.info"] },
@@ -31,8 +26,7 @@ export const RULES = [
   { file: "sources/library-of-virginia.md", hosts: ["lva.virginia.gov"] },
   { file: "sources/ancestry.md", hosts: ["ancestry.com"] },
   { file: "sources/american-ancestors.md", hosts: ["americanancestors.org"] },
-  { file: "sources/billiongraves.md", hosts: ["billiongraves.com"] },
-  { file: "sources/newspaper-subscriptions.md", hosts: ["genealogybank.com", "newspapers.com"] },
+  { file: "sources/newspaper-subscriptions.md", hosts: ["genealogybank.com"] },
 ];
 
 const FILES = [...new Set(RULES.map((rule) => rule.file))];
