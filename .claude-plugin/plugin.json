@@ -1,7 +1,7 @@
 {
   "name": "slooth",
   "displayName": "Slooth",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A family sleuth for Claude: searches historical records, weighs each one the way a professional genealogist does, and adds to your family tree only what the evidence supports.",
   "author": { "name": "Jeff Morrill" },
   "homepage": "https://github.com/morrillonline/slooth",
@@ -11,7 +11,7 @@
   "privacyPolicyUrl": "https://github.com/morrillonline/slooth#privacy",
   "license": "MIT",
   "mcpServers": {
-    "gedfire": { "command": "gedfire", "args": ["mcp", "--input", "${CLAUDE_PROJECT_DIR}/master.ged"] }
+    "gedfire": { "command": "gedfire", "args": ["mcp"] }
   },
   "network": {
     "hosts": [
@@ -36,8 +36,7 @@
       "usgwarchives.net", "*.usgwarchives.net",
       "rootsweb.com", "*.rootsweb.com",
       "lva.virginia.gov", "*.lva.virginia.gov",
-      "archives.gnb.ca", "glorecords.blm.gov", "glo-entry-prod.blm.gov",
-      "github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com", "api.nuget.org"
+      "archives.gnb.ca", "glorecords.blm.gov", "glo-entry-prod.blm.gov"
     ]
   },
   "keywords": ["genealogy", "family-history", "evidence", "genealogical-proof-standard"]

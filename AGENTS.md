@@ -23,17 +23,20 @@ file, so each skill states only what the rule requires of its own work, in
 its own terms. Check a change to a rule of method against *Evidence
 Explained* before you make it.
 
-## Design requirement: a self-contained install
+## Design requirement: one prerequisite, installed by the user
 
-The user installs the skills package and then runs setup. Setup completes the
-installation. That's it.
+Slooth follows the plugin directory's standard practice for a local MCP
+server: the user installs the server's program, and the plugin starts it.
 
-- **Never add a prerequisite.** Claude Code is the only one. No change may require the user to install or
-  configure anything before installing Slooth or before running setup: no
-  runtime, SDK, tool or configuration file.
-- Ask the user to install nothing by hand after setup either.
-- Anything else Slooth needs ships in the package, or setup installs and
-  configures it after the user agrees.
+- **GedFire is the one prerequisite besides Claude Code.** The README's
+  Prerequisites section says how to install it and which version Slooth was
+  tested with. Raise that version, and the one setup's step 7 checks, when
+  Slooth needs a newer GedFire.
+- **Never install software from Slooth:** not from a skill, a hook or the
+  mod. Setup checks for GedFire and, when it is missing, sends the user to
+  the README's install steps.
+- **Never add another prerequisite.** Anything else Slooth needs ships in the
+  package, as code in the mod.
 
 ## Design requirement: Claude Code only
 

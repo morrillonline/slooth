@@ -12,10 +12,28 @@ weighs evidence by the rules Elizabeth Shown Mills sets out in her books,
 above all *Evidence Explained*, and writes prose, family documentation and
 citations in Register style and the *Chicago Manual of Style*.
 
-## Install
+## Prerequisites
 
 Slooth needs Claude Code 2.1.286 or later (desktop app) or 2.1.287 or later
-(terminal). Install it in your genealogy
+(terminal), and [GedFire](https://github.com/morrillonline/GedFire) 4.2.31 or
+later on your `PATH`. GedFire is the program that reads and changes your
+family-tree file; Slooth does all its work on the tree through it.
+
+Install GedFire with one of these:
+
+- **With the .NET 10 SDK:** `dotnet tool install --global GedFire`
+- **Windows, without .NET** (PowerShell):
+  `irm https://raw.githubusercontent.com/morrillonline/GedFire/main/install.ps1 | iex`
+- **macOS or Linux, without .NET:**
+  `curl -fsSL https://raw.githubusercontent.com/morrillonline/GedFire/main/install.sh | sh`
+
+Then confirm the install with `gedfire --version`, and restart Claude Code. To
+update GedFire later, run `dotnet tool update --global GedFire`, or run the
+installer again.
+
+## Install
+
+Install Slooth in your genealogy
 project folder only, not for all your projects: in a folder with no
 `project.json`, Slooth starts its setup. In a terminal, in that folder:
 
@@ -41,7 +59,7 @@ Then paste a record and ask:
 
 | Skill | What it does |
 |---|---|
-| `slooth:setup` | Describes your project — name, a GEDCOM file or GEDZIP archive to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder. Then installs [GedFire](https://github.com/morrillonline/GedFire) if you agree, merges the file to import into the master tree `master.ged` that GedFire keeps, loads your research purpose and begins the research. It starts by itself in a folder that has no `project.json`; run it again whenever the project changes. |
+| `slooth:setup` | Describes your project — name, a GEDCOM file or GEDZIP archive to import once into the master tree (read only, never changed), research targets (the kind of research — my ancestors, descendants, a surname study, a lineage proof or one question — with the people it starts from, an optional generations limit and surname restriction), and your FamilySearch account — on a Welcome to Slooth page in Claude's browser, and saves it to `project.json` at the root of the project folder. Then checks that [GedFire](https://github.com/morrillonline/GedFire) is installed, merges the file to import into the master tree `master.ged` that GedFire keeps, loads your research purpose and begins the research. It starts by itself in a folder that has no `project.json`; run it again whenever the project changes. |
 | `slooth:research-purpose` | Loads the instructions for your project's kind of research — only that one kind — which set who is in scope and when the work is done. Each kind runs the same research loop around casework, with its own way of choosing targets and its own test of when the work is done. |
 | `slooth:casework` | Works one research question or case from start to finish, as a research genealogist would: sets the goal and prices the gaps, plans the records, searches them, correlates and grades what is found, writes the proof, has it reviewed independently, gives you the answer, saves the change only when you say so, and writes the research report. |
 | `slooth:record-research` | Searches record sources for one research gap — vital records, census, probate, deeds, newspapers, cemeteries, pension files and published genealogies, open or behind your own logins — as a professional plans and logs a search, and captures each discovery as a verbatim finding for correlation and review. |
@@ -96,7 +114,7 @@ Slooth stays away from every site that refuses Claude. This is what it does:
 ## What Slooth runs and reaches
 
 - **Slooth's own code** is a mod that runs inside Claude Code; you install no other runtime for it. It works on files in your project folder, and on a tree file that you ask it to import, and makes no network requests.
-- **GedFire** is a separate program that reads and changes your family-tree file. Setup installs it only if you agree, with `dotnet tool install --global GedFire` or the installer in the [GedFire repository](https://github.com/morrillonline/GedFire), which download it from NuGet or GitHub. It runs on your computer, makes no network requests and sends no telemetry.
+- **GedFire** is a separate program that reads and changes your family-tree file. You install it yourself, as Prerequisites shows; Slooth installs nothing. It runs on your computer, makes no network requests and sends no telemetry.
 - **Record sites** are reached by Claude, in its built-in browser or by a direct request, as the section above describes: the sites on your setup page, the sites you add there, and the pages a web search for an obituary leads to.
 - **Commands.** For a direct request Claude may run a command such as `curl`. Claude Code asks your permission for a command as your settings direct.
 
@@ -116,8 +134,9 @@ Slooth has no server, no account and no telemetry, and it sends nothing to its a
 | Claude says the project is not set up | Say "Set up Slooth for my family history project." |
 | Claude says `project.json` cannot be used | Run setup again; it corrects the file. |
 | The setup page says it cannot find your project folder | Close the page and ask Claude to run setup again. |
-| The GedFire tools are missing just after setup | Start a new session once: GedFire was installed after this session began. |
-| The GedFire tools are still missing | Run `gedfire --version` in a terminal. If the command is not found, install GedFire as shown above, then start a new session. |
+| Setup says GedFire is not installed, or too old | Install or update it as Prerequisites shows, start a new session, and run setup again. |
+| The GedFire tools are missing just after you installed GedFire | Start a new session once: GedFire was installed after this session began. |
+| The GedFire tools are still missing | Run `gedfire --version` in a terminal. If the command is not found, install GedFire as Prerequisites shows, then start a new session. |
 | Slooth's GedFire server "stands aside" | Your project runs its own GedFire server in `.mcp.json`. Slooth uses that one, so that two servers never write one tree. |
 | A search stops for a sign-in, a captcha or a security check | Open Claude's Browser pane, sign in or pass the check yourself, then tell Claude to continue. |
 | Slooth does not load | Check `claude --version` against the version under Install, and update Claude Code. |

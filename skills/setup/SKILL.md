@@ -27,15 +27,15 @@ Setup shows a Welcome to Slooth page in Claude's browser and saves what the user
    For saved settings, say in one sentence that the page shows the current plan, and to change it, click **Apply changes**, and say **done**. Then stop and wait.
 5. **Read the result.** When the user says done, run `sloothSettings(0)` with the browser's javascript tool. It returns `<k>/<n> <text>`: run `sloothSettings(1)`, `sloothSettings(2)` and so on until `k` equals `n`, and join the texts in order. The joined text is the plan as JSON. If it returns `not applied`, the user has not pressed Apply, or changed the page after it (the button reads **Apply changes**): say so and wait again.
 6. **Check and save.** Check the JSON against [references/settings.md](references/settings.md). When it passes, write it to `project.json` in the project folder with two-space indents. Keep the page and the `.slooth` folder for step 8.
-7. **Check GedFire.** Run `gedfire --version`. If it is not installed, ask to install it, and tell the user these three things in plain words:
+7. **Check GedFire.** Run `gedfire --version`. If it is not installed, or its version is older than 4.2.31, stop setup and tell the user these things in plain words:
    - GedFire is required, not optional: Slooth does all its work on the family tree through it, so without it Slooth will not work.
-   - GedFire runs on this computer, makes no network requests and sends no telemetry, so GedFire sends none of their data to anyone.
-   - Claude reads the parts of the tree that it works on, and those go to Anthropic like the rest of the conversation.
+   - To install or update it, they follow the Prerequisites section of Slooth's README (https://github.com/morrillonline/slooth#prerequisites), then start a new Claude Code session and run setup again. Their answers on the page are saved.
+   - GedFire runs on this computer, makes no network requests and sends no telemetry, so GedFire sends none of their data to anyone. Claude reads the parts of the tree that it works on, and those go to Anthropic like the rest of the conversation.
 
-   If the user agrees, run `dotnet tool install --global GedFire`, or without the .NET SDK the one-line installer at https://github.com/morrillonline/GedFire. If the user declines, say that setup cannot finish and that they can run it again, and stop.
+   Never install GedFire yourself.
 8. **Merge a file to import.** Call the `mcp__slooth__init_project` tool. GedFire's server made `master.ged`, empty, when the session started, and this tool merges a pending import into it through that server; the research adds every other person by a reviewed changeset. Tell the user what it reported, including a failure. After an import, read `project.json` again and run `sloothOpen` as in step 3 with it, so the page shows the file as processed; then tell the user that the people GedFire left out and the facts that differ are listed in `import-report.json`. Then delete the `.slooth` folder.
 9. **Load the research purpose.** Run the research-purpose skill, on every run of setup. Its instructions replace any purpose file read earlier in this session, because the kind of research may have changed.
-10. **Confirm and begin.** Tell the user what was saved and describe the project in one sentence. Then begin the research at once, by the purpose file the research-purpose skill loaded: never ask the user to start a new session. If the GedFire tools are not available, because GedFire was installed in step 7 after this session started, ask the user to start a new session once, and stop.
+10. **Confirm and begin.** Tell the user what was saved and describe the project in one sentence. Then begin the research at once, by the purpose file the research-purpose skill loaded: never ask the user to start a new session. If the GedFire tools are not available although `gedfire --version` works, GedFire was installed after this session started: ask the user to start a new session once, and stop.
 
 ## When the browser cannot open the page
 

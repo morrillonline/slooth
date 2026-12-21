@@ -14,7 +14,7 @@ Slooth serves the GedFire MCP server on the master tree, `master.ged` in the pro
 
 - Read and change an existing document only through MCP, not by grepping, parsing or hand-editing a `.GED` (copies included). GedFire keeps thousands of cross-references intact; a hand edit can silently break one.
 - `--read-only` blocks only `apply_changeset`. Drafting and reporting may still write output files. Omit it when this session needs apply authority.
-- If the tools are missing, run `slooth:setup` again; if the CLI is missing, install it with `dotnet tool install --global GedFire`. If the connection fails, report the exact error and stop. Do not substitute a CLI edit loop or direct file access.
+- If the tools are missing, run `slooth:setup` again; it checks for GedFire and tells the user how to install it. If the connection fails, report the exact error and stop. Do not substitute a CLI edit loop or direct file access.
 
 ## Tools to reach for
 
