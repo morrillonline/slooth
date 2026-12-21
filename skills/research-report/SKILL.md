@@ -53,6 +53,7 @@ Read [the citation forms](references/citations.md) before you write the first ci
   A source is a book, a database, a record book or a file: give every page or entry the report uses from it in its one note. Say "no source" in the text; never write a note for the absence of one.
 - Mark each note with a short key, as the template shows, and run the `number_notes` tool when the report is finished: it numbers the notes in the order the text uses them, so you never number them by hand.
 - Write in the voice of a historian: clear, narrative and honest about uncertainty, never florid, in correct grammar, spelling and punctuation. Call the owner's tree the client's family file.
+- Last, read the finished report once for each indicator, RR1–RR12, and correct each failure before you link it, because no other reviewer reads a report.
 
 ## Never
 

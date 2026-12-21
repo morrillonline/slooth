@@ -50,6 +50,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 - Use the plain form for new prose, a new argument, a conflict to weigh, or a sentence with sound content in unsound words.
 - Judge a reasoned departure from a skill's default on its evidence; deny it only when the evidence falls short or a hard limit is broken (unapproved writes, unvalidated or implausible changesets, invented evidence, access violations).
 - Never deny a person because they may be living. Privacy is enforced only at publication.
+- Never deny a better source for a fact the tree already holds because it pays no points or changes no value.
 
 Write one bullet per changeset under the exact `## Adjudication` heading:
 

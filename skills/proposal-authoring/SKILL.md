@@ -24,6 +24,7 @@ Build, draft and present with the commands your task names. With none, draft the
 - Make one changeset for each anchor person, with all of that person's findings.
 - Split off into its own changeset the part that rests on a record still needed, so that a denial of that part cannot hold back the settled facts.
 - Include the findings behind each extra-credit card that the research claims.
+- Include each finding that gives a better source for a fact the tree already holds, also when it closes no card.
 - Check this package and its sibling packages for duplicate people and facts before you draft.
 - Leave out a finding that the package cannot use, and name the work it needs in a `work:` note.
 

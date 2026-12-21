@@ -56,7 +56,7 @@ Every session ends by reporting what it did, whatever the purpose. Never say who
 Write it as the research report is written (`slooth:research-report`): in language familiar to the owner, about the people, never about the research's internal mechanics.
 
 - The session in a sentence or two: whom it worked on, and the result.
-- For each person or family worked: what the session found, what it added to the family file, and what is still unknown, with a link to its research report. Name each person the session added to the family file, with birth and death years.
+- For each person or family worked: what the session found, what it added to the family file, and what is still unknown, with a link to its research report and a link to each Register sketch in that report's folder (`slooth:casework`, "Report"). List every case of the session, also one that found nothing. Name each person the session added to the family file, with birth and death years.
 - What the purpose file adds to its summary.
 - End the session's last message with a markdown link to the summary, so that the owner can open it at once.
 

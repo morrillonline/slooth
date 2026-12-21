@@ -1,6 +1,6 @@
 # New England colonial records
 
-Read this when a gap lies in Massachusetts or New Hampshire before about 1800. These records name whole families, so work them before any index or compiled genealogy.
+Read this when a gap lies in Massachusetts or New Hampshire before about 1800. These records name whole families, so after you read what is already published, work them before any index.
 Find the film of a volume, with its page offsets, in [new-england-films.md](new-england-films.md), and read each film by [film-images.md](film-images.md).
 
 ## The order of work

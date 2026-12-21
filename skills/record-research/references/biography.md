@@ -15,6 +15,11 @@ Read this when a record tells how a person lived. Biography is cited prose about
 - **Community life.** Church, school, lodge, militia, newspaper items and published town histories.
 - **Anything else a record says.** Judge by one question: does this record show how the person lived?
 
+## Where to look
+
+- Read what is already published about the person first: a biographical sketch, a town, church or college history, a family genealogy. It gives the known life and its context.
+- Then search the original records of the places and offices that the life touched: town meeting, church, court, deed, probate, tax and military records. The person's own acts there often tell what no published work printed.
+
 ## How to capture
 
 1. Write one finding for each record, with the person as the `subject` in `record.persons`.

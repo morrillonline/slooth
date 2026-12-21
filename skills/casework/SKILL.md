@@ -34,6 +34,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Let the project's research purpose (`slooth:research-purpose`) set the scope: who is in it, and how far the case may follow the family. For one question, work and propose only what bears on it, and tell the owner of other discoveries.
 - Settle the case's work in the case: leave open only a record that you could not get, named in the finding's `work:` note or the report's open questions. A record that you could reach but did not read is work left undone, never a next step.
 - Keep every finding as evidence: it stays citable, used or not. Before you cite an earlier finding, Grep `cases/` for its id, and cite none that a review denied as wrong.
+- Take a better source for a fact the tree already holds whenever the research turns it up at little cost, whatever it pays, and carry it through capture, correlation, proposal and review. A tree is only as sound as its citations.
 - Never add an unanchored person, a person outside the scope, or a claim from an online tree that cites no record. DNA is a lead, never evidence.
 - Record a negative result as a dead end, never in the tree or a note: a person's notes hold only the life story, as a Register-style genealogy prints it.
 - Put a problem in the tree that the case cannot settle in the report's open questions, never in a note.
@@ -52,6 +53,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Start from what is known: read the findings folder of the subject and of each relative. It holds their records found and their dead ends, and a finding already held can answer a card with no search.
 - Read each earlier research report on the subject in `research-reports/`, because its open questions, recommendations and searches that found nothing can show the next search.
 - Before the first search, write the plan by `slooth:record-research`: the records each card calls for, why each should exist, and its series, years, holder and the office of the event's year (such as a province, never today's county), because records are filed under the office that kept them.
+- Plan each case in two parts, and give a researcher both: the published work that shows what is already known, and the original series that can test it and go beyond it. A case that stops at published work only repeats what others found.
 
 ## 3 — Research
 
@@ -87,4 +89,6 @@ When a tool or a source fails, work around it, and name any record that you coul
 ## 8 — Report
 
 - Write the case's research report by `slooth:research-report` when the owner has decided about the save, whether or not anything was applied. Its subject is the case's subject, and the family's work is in it.
+- Then write the Register-style sketch of the subject's married family into the report's folder, from the tree as it stands after the save: GedFire's `get_record` on each family in which the subject is a spouse, with `register: true`, `registerSubject` the subject, `registerPath` `register.html` there (`register-<spouse>.html` for each when there are several) and `overwrite: true`. Link it beside the report, and when the subject has no such family, say so.
+- Read each sketch before you link it, and tell the owner about each sentence that says more than its record, because GedFire words the sentence of each fact and no reviewer saw it.
 - End your last message with one line that names the goal's cards, the family's cards and the points earned (the plan's `earnedTotal`, summed).

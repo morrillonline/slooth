@@ -45,7 +45,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 1. **State the question as a researcher would.** Name the person, the place, the period and the evidence already in hand: "Sarah, wife of Amos Chase of Gilmanton, born about 1812: who were her parents?"
 2. **Start from what is known.** Read the tree's record of the person and the family with `research_brief`, `get_record` and `find_person`, and read the findings your task lists. A finding already held can answer the gap with no search.
 3. **Survey the place and period.** Find which records were kept there, by whom, and which survive: the jurisdiction and its boundary changes, the law, the churches and the migrations of the time ([locality-analysis.md](references/locality-analysis.md), the FamilySearch Research Wiki).
-4. **Write the plan before the first search.** List the records the gap calls for, each with the reason it should exist and the site that holds it best ([source-catalog.md](references/source-catalog.md)). A plan written after the search tends to justify what the search happened to find.
+4. **Write the plan before the first search.** List the records the gap calls for, both the published works and the original series, each with the reason it should exist and the site that holds it best ([source-catalog.md](references/source-catalog.md)). A plan written after the search tends to justify what the search happened to find.
 5. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan.
 
 ## Search
@@ -53,6 +53,8 @@ Read a source's file before your first call to it in each session; Slooth refuse
 - Climb the record ladder for each gap in the person's place and period.
 - Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
 - Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
+- Balance published work with original records, as a professional genealogist does. Read the published work on the person and the family first, for what is already known, its context and the records it rests on, so that no search rediscovers it.
+- Then work the original records, to test what the published work says and to find what it does not. A biography needs them as much as a vital fact does.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
 - Spend no more than a quarter of the budget in guides: a compiled source alone cannot add a person and is the weakest support for any other card.
 - Start from the anchors, not from a national name search: it buries the person among namesakes.
@@ -67,6 +69,7 @@ Read a source's file before your first call to it in each session; Slooth refuse
 - Capture each in-scope person on a record you read who has an open gap ([family.md](references/family.md)). One record often pays several people's points.
 - When direct searches fail, widen to associates and neighbors: witnesses, sureties, the census page's families, fellow migrants.
 - Capture a widened search's record as a card of its own when it answers an in-scope person's gap. Widening for the target then also earns that person's points.
+- Capture a better record for a fact the tree already holds whenever a search surfaces it at little cost, also when no card names the fact, but plan no search only to find one.
 - Make one or two requests a second at most, and back off after a 429 or 5xx answer.
 
 ## Finish a gap
