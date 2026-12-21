@@ -52,4 +52,6 @@ Read [references/biography.md](references/biography.md) before you write a biogr
 
 ## Show a family's Register document
 
-- When the owner asks to see a family's Register document, call `get_record` with the family's xref and `register: true`, then open `registerWrittenTo` in the browser, or give the owner its path when you have no browser. It is the sketch the family page prints.
+- When the owner asks to see a family's Register document, call `get_record` with the family's xref and `register: true`. It is the sketch the family page prints.
+- Show the document in the built-in browser, never only as a path: open `registerWrittenTo` there as a `file:///` URL (`preview_start` with `url`). The owner reads it as the page prints it, with its footnotes.
+- Give the path alone only when the session has no built-in browser, or when the owner asks for it.

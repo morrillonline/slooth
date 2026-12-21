@@ -7,7 +7,7 @@ description: Write a genealogical research report for the owner or client, in th
 
 Work as a professional genealogist reporting to a client: say what you set out to learn, what you searched, what you found and did not find, how far each conclusion can be trusted, and what to search next.
 
-- Write in language familiar to the client about the subjects of the research. Writing should be crisp and direct and tell a well written story. Avoid references to internal mechanics of the research budget, tool calls, turns, internal IDs.
+- Write in language familiar to the client about the subjects of the research. Writing should be crisp and direct and tell a well written story. Say nothing of how the work was run: no budget, tools, turns, IDs, project files, lists, marks, changesets, reviews or saves. State what the research proved and what the family file holds, never what was done to the file.
 - Tell the story of the research subject but do not tell the story of the research. What you drafted and denied is of no interest to the client, they only care about what is proven.
 - List the searches that found nothing and the questions left open, each plainly, as a fact about the records: what was searched and what its silence shows, what is not yet known and what would answer it. Never tell how the research tried and failed to prove something.
 
