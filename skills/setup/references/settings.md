@@ -46,9 +46,7 @@ Never rename or move either file, and never look for them anywhere else.
   },
   "webResources": [
     { "name": "FamilySearch", "url": "https://www.familysearch.org/", "group": "account", "available": true },
-    { "name": "Internet Archive", "url": "https://archive.org/", "group": "free", "available": true },
-    { "name": "National Archives Catalog", "url": "https://catalog.archives.gov/", "group": "unconfirmed", "available": false },
-    { "name": "Find a Grave", "url": "https://www.findagrave.com/", "group": "blocked", "available": false }
+    { "name": "Internet Archive", "url": "https://archive.org/", "group": "free", "available": true }
   ],
   "sourceNotes": [
     "The Ashby wills of 1700-1800 are printed in full in The Ashby Family, vol. 1 (archive.org: ashbyfamily01)"
@@ -56,7 +54,7 @@ Never rename or move either file, and never look for them anywhere else.
 }
 ```
 
-The example shows four of the page's sites; a saved file lists every site on the page, then every site the user added.
+The example shows two of the page's sites; a saved file lists every site on the page, then every site the user added.
 
 A **person** is `null` or `{ "name", "born", "died" }`: `name` is a required string, the person's names in the order first, middle, last, a woman under her birth surname; `born` and `died` are each a date or `null`.
 
@@ -84,7 +82,7 @@ A **date** is one of these forms, always spelled exactly so: `YEAR`, `MON YEAR` 
 | `researchTargets.surnames` | array | Each `name` is required; `spellings` is an array of other spellings, which may be empty. For `ancestors` and `descendants` it is a surname restriction: Slooth researches only people born with these surnames, and their spouses, and an empty array follows every line. For `surnameStudy` it lists the surnames studied. |
 | `researchTargets.region` | string or `null` | A surname study: where the study looks for bearers, as the user wrote it (for example `North America`). Slooth also researches where each immigrant into the region came from. `null` for bearers anywhere. |
 | `researchTargets.society` | string or `null` | A lineage proof: the lineage society the proof is for, as the user wrote it (for example `Sons of the American Revolution`). Required for `lineage`. |
-| `webResources` | array | Every web site on the setup page, in page order, then every site the user added, each `{ "name", "url", "group", "available" }`. `name` is not empty and `url` is a full `http` or `https` address. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `unconfirmed` (still being tested), `blocked` (refuses automated searching, or asks AI agents to stay away) or `added` (a site the user added with **Add a website**; if it needs a login, the user signs in to it in Claude's browser). `available` is `true` for every `free` and `added` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
+| `webResources` | array | Every web site on the setup page, in page order, then every site the user added, each `{ "name", "url", "group", "available" }`. `name` is not empty and `url` is a full `http` or `https` address. `group` is `account` (needs the user's own account), `free` (works with Slooth without an account), `added` (a site the user added with **Add a website**; if it needs a login, the user signs in to it in Claude's browser). `available` is `true` for every `free` and `added` site and for an `account` site the user has an account for and signs in to in Claude's browser; it is `false` for every other site. Search only the sites with `available` `true`. |
 | `sourceNotes` | array | The user's notes on where the study's records are, one string to a note, each not empty: a book that prints the family's wills, the page of an index where the study's surname begins. `[]` when there are none. Slooth gives them to each search as leads to records, never as evidence. |
 
 Each purpose uses these fields and no others:

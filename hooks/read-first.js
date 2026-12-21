@@ -26,7 +26,6 @@ export const RULES = [
   { file: "sources/state-newspapers.md", hosts: ["fultonhistory.com"] },
   { file: "sources/tree-sites.md", hosts: ["wikitree.com", "cyndislist.com", "genealogycenter.info"] },
   { file: "sources/new-brunswick-archives.md", hosts: ["archives.gnb.ca"] },
-  { file: "sources/library-archives-canada.md", hosts: ["bac-lac.gc.ca"] },
   { file: "sources/usgenweb.md", hosts: ["usgenweb.org", "usgenwebsites.org", "usgwarchives.net", "rootsweb.com"] },
   { file: "sources/blm-glo.md", hosts: ["glorecords.blm.gov", "glo-entry-prod.blm.gov"] },
   { file: "sources/library-of-virginia.md", hosts: ["lva.virginia.gov"] },

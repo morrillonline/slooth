@@ -80,6 +80,18 @@ A descendant study works family by family, and judges a family complete by a rec
 
 While a subagent works, a line above the message box shows its task, how long it has run and what it last did, so a long search does not look like a stall. It uses no tokens.
 
+## How Slooth treats record sites
+
+Slooth uses each site as a human researcher would: one search at a time, for one person, reading the records it finds. It never harvests, mirrors or scrapes a site.
+
+Slooth does not stay away from every site that restricts automated tools. This is what it does:
+
+- **Direct requests.** Slooth fetches some open sites directly, outside the browser. Before its first such request to a site, it reads the site's `robots.txt`. Each request names itself as a research tool, never as a person's browser, and Slooth sends one or two a second at most. Where `robots.txt` shuts out automated clients or AI agents, or the site refuses the request, Slooth makes no more direct requests to that site.
+- **The browser.** Slooth reads such a site, and every site that needs your account, only in Claude's built-in browser, a page at a time, as you would read it yourself. A `robots.txt` rule against AI agents does not keep Slooth from reading a site this way.
+- **A refusal in the browser is final.** At a captcha, a security check, a paywall, a rate limit or a lockout, Slooth stops and tells you. It never solves a captcha, defeats bot detection or goes around a paywall.
+- **Your accounts.** You sign in to each site yourself. Slooth never sees or types a password, and it searches only under your own sign-ins. When it knows of a site rule that could put your account at risk, it tells you, and then follows your direction.
+- **Your responsibility.** Each site's terms of use apply to your account, and some restrict automated tools. Slooth does not check a site's terms for you. To keep Slooth away from a site that needs your account, leave it unticked on the setup page.
+
 ## Update
 
 ```

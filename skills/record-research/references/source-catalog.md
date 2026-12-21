@@ -23,7 +23,7 @@ To choose which record to seek for a gap, read [record-selection.md](record-sele
 | Military / pension | NARA Catalog + AAD | Fold3; FamilySearch |
 | Immigration / naturalization | NARA Catalog + AAD, FamilySearch collections | Ancestry passenger lists & naturalizations |
 | Canadian vitals (New Brunswick) | PANB vital statistics (index + images) | Ancestry Canada |
-| Canadian census (1851–1921) | Library and Archives Canada (index + images) | Ancestry Canada; FamilySearch |
+| Canadian census (1851–1931) | FamilySearch (index) | Ancestry Canada |
 | Published town history, genealogy, printed vital records | Internet Archive, HathiTrust | Google Books |
 | Items held by libraries and archives across the US | DPLA (leads to the holding archive) | — |
 | County transcriptions: cemeteries, wills, town records | USGenWeb county sites | — |
