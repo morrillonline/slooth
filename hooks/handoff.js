@@ -1,15 +1,13 @@
 // A subagent that searches for long hands its work to a fresh one. Every turn reads the whole context again, so a search
-// session grows dearer with each step: one researcher that ran to 294k tokens cost a third of a session. A skill can tell a
-// searcher to hand over; it cannot skip a refused call. This refuses a subagent's further search once it has taken
+// session grows dearer with each step. A skill can tell a searcher to
+// hand over; it cannot skip a refused call. This refuses a subagent's further search once it has taken
 // MAX_STEPS searches, or once one of its turns reads MAX_CONTEXT tokens, and lets every other call run, so the searcher can
 // still write its findings and report back.
 //
 // A search is a browser call, a web fetch or search, or a shell command that fetches. The context is what the agent's
 // last request to the model read: its input tokens, cache reads and cache writes.
 
-// These limits are tuned to the agents of late 2026 and are not principles: revisit them as agents improve. MAX_CONTEXT was
-// 150k until a researcher began at about 75k before its first search and handed over after a few turns of page images,
-// losing what it had learned; 300k is about where the longest sessions peaked before any limit.
+// Capped to save tokens: every turn rereads the whole context.
 export const MAX_STEPS = 35;
 export const MAX_CONTEXT = 300000;
 

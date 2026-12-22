@@ -25,6 +25,8 @@ A film has no page index, and its page numbers and image numbers drift apart, so
 
 Read by `slooth:document-reading`. In the viewer:
 
+- Take each screenshot at `scale: 0.5` to find your place, because a full-size view stays in your context for the rest of the search.
+- Read and quote text only from a `zoom` on the entry, because a name or a figure read from a whole page is often wrong.
 - Read each image in one batch: jump, wait, then zoom on four regions that together cover it (the upper and the lower half of each page of an open book). Add the next image to the same batch when the entry runs on to it.
 - When a region zoom does not magnify or the hand stays unreadable, use the viewer's own controls, found by reference (`find`): Zoom In, Zoom Out, Next Image and the image-number box. Some browsers ignore clicks and drags by position on the viewer, so do not try a position again after it fails once.
 - Make the viewer window large (`resize_window`, for example 1400 by 1000) before you judge an image. It can show a blank image for about four seconds, so read once more before you judge it blank, and stop after one retry.

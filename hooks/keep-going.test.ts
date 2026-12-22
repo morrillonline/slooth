@@ -19,3 +19,14 @@ test("an open case sends the first stop of a turn back, lets the second end it, 
   await $.tool.call({ tool: "Write", file_path: "C:\\p\\research-reports\\ann-1800-1850-01\\report.md", content: "x" });
   expect((await stop($)).block).toBeUndefined();
 });
+
+test("an open case does not send a stop back while an agent is still at work", async ($, on) => {
+  const agents = [{ id: "a1", status: "running" }];
+  on("tool.call", () => ({ result: {} }));
+  on("agent.list", () => ({ value: agents }));
+  on("classic.Stop", () => ({}));
+  await $.tool.call({ tool: "mcp__plugin_slooth_gedfire__validate_finding", write: { folder: "findings/I1-a" } });
+  expect((await stop($)).block).toBeUndefined();
+  agents[0].status = "completed";
+  expect((await stop($)).block).toContain("this case is still open");
+});
