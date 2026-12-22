@@ -218,8 +218,8 @@ test("the case budget reads the household brief in the purpose's scope and retur
   const { result } = await $.tool.call({ tool: "mcp__slooth__case_budget", xref: "@I1@", followFamily: true, studySurnames: ["Holt"] });
   expect(calls[0]).toMatchObject({ tool: "research_brief", args: { xref: "@I1@", household: true, studySurnames: ["Holt"] } });
   const budget = JSON.parse(result);
-  expect([budget.goal.steps, budget.family.steps, budget.totalSteps]).toEqual([40, 6, 46]);
-  expect(budget.researcher).toContain("- child, Asa Holt (@I3@): New spouse 10");
+  expect([budget.goal.steps, budget.family.steps, budget.totalSteps]).toEqual([40, 50, 90]);
+  expect(budget.researcher).toContain("- 50 steps: child, Asa Holt (@I3@): New spouse 10");
 });
 
 test("the notes tool numbers a report in its folder and refuses a folder outside research-reports/", async ($, on) => {

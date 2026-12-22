@@ -5,10 +5,10 @@
 // The budget's numbers come from casework's budget.md. They are tuned to the agents of late 2026 and are not principles:
 // revisit them, with budget.md, as agents improve.
 export const STEPS_PER_POINT = 5;
-export const GOAL_MIN = 10;
-export const GOAL_MAX = 60;
-export const STEPS_PER_RELATIVE = 6;
+export const CASE_MIN = 10;
 export const CASE_MAX = 100;
+export const PERSON_MIN = 2;
+export const GOAL_SHARE_MIN = 1 / 3;
 export const RECORDS_IN_HAND = 10;
 
 const cardOf = (c) => ({ cardType: c.cardType, points: c.score ?? c.nominalPoints ?? 0 });
@@ -36,28 +36,32 @@ export function caseBudget(brief, { goalCardTypes = [], followFamily = true } = 
     .map((c) => ({ xref: c.xref, name: c.name, cardType: c.cardType, reason: c.reason }));
 
   const goalPoints = sum(goalCards);
-  const goalAsked = goalPoints * STEPS_PER_POINT;
-  const goalSteps = goalCards.length ? Math.min(GOAL_MAX, Math.max(GOAL_MIN, goalAsked)) : 0;
   const familyPoints = people.reduce((total, p) => total + sum(p.cards), 0);
-  const familyAsked = people.length * STEPS_PER_RELATIVE;
-  const familySteps = Math.min(familyAsked, CASE_MAX - goalSteps);
+  const allPoints = goalPoints + familyPoints;
+  const pool = allPoints ? Math.min(CASE_MAX, Math.max(CASE_MIN, allPoints * STEPS_PER_POINT)) : 0;
+  const share = (points, steps, of) => (points ? Math.max(PERSON_MIN, Math.round((steps * points) / of)) : 0);
+  const floor = familyPoints ? Math.round(pool * GOAL_SHARE_MIN) : pool;
+  const goalSteps = goalPoints ? Math.max(floor, share(goalPoints, pool, allPoints)) : 0;
+  for (const p of people) p.steps = share(sum(p.cards), pool - goalSteps, familyPoints);
+  const familySteps = people.reduce((total, p) => total + p.steps, 0);
   const totalSteps = goalSteps + familySteps;
 
   const arithmetic = [
-    `goal: ${goalPoints} points × ${STEPS_PER_POINT} = ${goalAsked} steps, held to ${GOAL_MIN}–${GOAL_MAX}: ${goalSteps}`,
+    `case: ${allPoints} points × ${STEPS_PER_POINT} = ${allPoints * STEPS_PER_POINT} steps, held to ${CASE_MIN}–${CASE_MAX}: ${pool}, shared by points`,
+    `goal: ${goalPoints} points: ${goalSteps} steps`,
     followFamily
-      ? `family: ${people.length} people with open cards × ${STEPS_PER_RELATIVE} = ${familyAsked} steps, held to the case's ${CASE_MAX} less the goal's ${goalSteps}: ${familySteps}`
+      ? `family: ${familyPoints} points: ${familySteps} steps`
       : "family: not followed, because the purpose keeps the case to its question",
-    `case: ${goalSteps} + ${familySteps} = ${totalSteps} steps, and up to ${RECORDS_IN_HAND} more to read records already located`,
+    `up to ${RECORDS_IN_HAND} more steps to read records already located`,
   ];
 
   const researcher = [
-    `GOAL (${goalPoints} points): ${subject.name} (${subject.xref}): ${listed(goalCards)}.`,
+    `GOAL (${goalPoints} points, ${goalSteps} steps): ${subject.name} (${subject.xref}): ${listed(goalCards)}.`,
     ...(people.length
-      ? [`FAMILY (${familyPoints} points): capture each of these cards that a record you read answers, and search for them too.`,
-        ...people.map((p) => `- ${p.relation}, ${p.name} (${p.xref}): ${listed(p.cards)}`)]
+      ? [`FAMILY (${familyPoints} points, ${familySteps} steps): capture each of these cards that a record you read answers, and search for them too.`,
+        ...people.map((p) => `- ${p.steps} steps: ${p.relation}, ${p.name} (${p.xref}): ${listed(p.cards)}`)]
       : []),
-    `BUDGET: ${totalSteps} steps for all these cards, and up to ${RECORDS_IN_HAND} more to read records already located. Spend them to capture as many points as possible: some cards are hard or cannot be answered, and the points are in the ones that can.`,
+    `BUDGET: ${totalSteps} steps for every researcher together, and up to ${RECORDS_IN_HAND} more to read records already located. Each line's steps are that person's share: work the lines in order of points, never spend one person's share on another, never search a captured card, and move on when a share is spent.`,
   ].join("\n");
 
   return {

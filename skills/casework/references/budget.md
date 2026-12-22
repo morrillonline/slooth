@@ -5,15 +5,16 @@ Read this when you set the case's budget, and when you decide where to spend it.
 ## The size
 
 - Count one step for each network round-trip: a page, a search or a fetch. A browser batch costs one step for each page that it opens.
-- Give each of the subject's cards 5 steps for each of its points. Raise the cards' total to 10, or cut it to 60, in proportion.
-- Give the family 6 steps for each relative with an open card in scope, when the research purpose lets the case follow the family. Cap the case at 100 steps.
+- Give the case 5 steps for each point of every card, the family's included when the research purpose lets the case follow it, held to 10 at least and 100 at most.
+- Give the goal its share by points but never less than a third, and share the rest among the relatives by points, so that neither crowds out the other.
 - Count the steps of every researcher on the case together, because a hand-over never renews the budget. A fresh researcher never repeats an avenue that came back empty.
 - Treat work that needs more than one budget as two cases: answer what this case can answer, and name the next case in the report's recommendations.
 
 ## Spend the budget
 
-- Spend the budget to capture as many points as possible, the family's extra credit included. The goal's cards and the family's are one pool: some are hard or cannot be answered, and the points are in the ones that can.
-- Give priority to the research that will capture the card worth the most points, and once it is captured, stop work on it and move to another.
+- Spend each person's share on that person, in order of points, and give every researcher the shares and the steps left.
+- Move the rest of a share only when its cards are captured or no avenue is left.
+- Never search a captured card.
 
 ## Records in hand
 
