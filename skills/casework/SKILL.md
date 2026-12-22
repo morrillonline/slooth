@@ -18,6 +18,16 @@ Terms: a **card** is one scored research gap (`slooth:scoring`). A **finding** i
 | The owner | Every step below, in the case folder of [case-folder.md](references/case-folder.md). |
 | A task that names its own files and commands, such as a research pipeline | The steps that the task names, with its files and commands in place of the defaults here. |
 
+## The research budget comes first
+
+The research in a case has one total budget of steps, and you must divide it between the subject's cards and the extra-credit cards. Capture as many total points as possible within the budget you are given, even if that leaves open questions and avenues of further research.
+
+1. **Total.** Set it with the `case_budget` tool, because a budget sized by hand drops the household, which often holds most of the points.
+2. **Split.** The subject gets a share by points, never less than a third, and each relative gets a share of the rest. Move a share only when each of its cards has met a give-up trigger (`slooth:record-research`, "Work the cards").
+3. **Hand-over.** A researcher stops at 35 searches. Give every researcher, first or fresh, each person's cards and steps left, with each record in hand under its person. A hand-over never renews the budget. A hand-over note also names avenues of further research, but they never outrank maximum point capture.
+
+[budget.md](references/budget.md) gives the size of the research budget and the rules for records in hand.
+
 ## Hard limits
 
 1. Change the tree only by applying, through GedFire, an unchanged changeset that an independent reviewer approved.
@@ -32,7 +42,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 ## Principles
 
 - Let the project's research purpose (`slooth:research-purpose`) set the scope: who is in it, and how far the case may follow the family. For one question, work and propose only what bears on it, and tell the owner of other discoveries.
-- Settle the case's work in the case: leave open only a record that you could not get, named in the finding's `work:` note or the report's open questions. A record that you could reach but did not read is work left undone, never a next step.
+- Once a card meets a give-up trigger, leave its open questions open, and name the best record left in a `work:` note or the report's open questions. A record in hand that you could read but did not is work left undone.
 - Keep every finding as evidence: it stays citable, used or not. Before you cite an earlier finding, Grep `cases/` for its id, and cite none that a review denied as wrong.
 - Take a better source for a fact the tree already holds whenever the research turns it up at little cost, whatever it pays, and carry it through capture, correlation, proposal and review. A tree is only as sound as its citations.
 - Never add an unanchored person, a person outside the scope, or a claim from an online tree that cites no record. DNA is a lead, never evidence.
@@ -45,7 +55,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Treat "find", "check" and "look into" as a request for an answer, and "add", "fix" and "record" as a request for a change to the tree too.
 - Find the subject with `find_person`, but do not assume that the tree holds the subject. Read a subject in the tree with `research_brief` and `household: true`, within the purpose's scope (`slooth:research-purpose`, "The scope in GedFire"). It gives the cards of the subject and of the household, with their points.
 - Name the cards that the goal represents. Price a card that the brief does not deal with `price_cards`, or with `slooth:scoring` when GedFire cannot price it.
-- Set the budget with the `case_budget` tool, and give its GOAL, FAMILY and BUDGET lines to the first researcher unchanged. A budget sized by hand drops the household, which often holds most of the points.
+- Set the research budget and its split ("The research budget comes first"), and give the tool's GOAL, FAMILY and BUDGET lines to the first researcher unchanged.
 - Tell the owner the goal, the cards and the budget, and start; never ask whether to start. Before the first search of a site that needs a sign-in, check the sign-in yourself ([agents.md](references/agents.md)). Keep no ledger and no plan file ([case-folder.md](references/case-folder.md)).
 
 ## 2 — Plan
@@ -61,7 +71,7 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Dispatch the `slooth:researcher` agent for a search that is large or needs a sign-in, so that its pages and images stay out of your context ([agents.md](references/agents.md)).
 - Read every record for every person on it, because one record often answers the cards of several people.
 - Work the relatives' open cards with the subject's, as far as the scope allows. They are the case's extra credit, often most of its points, and the records found for the subject usually name them.
-- Spend the budget by [budget.md](references/budget.md): capture as many points as possible, the family's included. Before research ends, read every record that a finding or a hand-over already points to ([budget.md](references/budget.md), "Records in hand").
+- Before research ends, read every record that a finding or a hand-over already points to ([budget.md](references/budget.md), "Records in hand").
 - Write each record as a finding at once, and each search that found nothing as a dead end with its terms, filters, range and the part read. A dead end shows only that the part read holds no entry, never that the event did not happen.
 
 ## 4 — Correlate

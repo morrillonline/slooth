@@ -34,7 +34,7 @@ Read each file at its moment, and follow it.
 | A FamilySearch results page, or a long page to search for names | [page-readers.md](references/page-readers.md) |
 | A record that tells how the person lived | [biography.md](references/biography.md) |
 | Writing a finding | [findings.md](references/findings.md) |
-| Before you finish a gap | [family.md](references/family.md) |
+| Before you leave a card | [family.md](references/family.md) |
 
 Source files: [FamilySearch](references/sources/familysearch.md), [Chronicling America](references/sources/chronicling-america.md), [Internet Archive and HathiTrust](references/sources/internet-archive.md), [National Archives and DPLA](references/sources/nara-dpla.md) with the [National Archives Catalog](references/nara-catalog.md), [USGenWeb and RootsWeb](references/sources/usgenweb.md), [registries of deeds](references/sources/registry-of-deeds.md), [BLM land patents](references/sources/blm-glo.md), [Library of Virginia chancery](references/sources/library-of-virginia.md), [state newspapers and Fulton History](references/sources/state-newspapers.md), [Provincial Archives of New Brunswick](references/sources/new-brunswick-archives.md), [modern obituaries](references/sources/modern-obituaries.md); with your subscription, [Ancestry](references/sources/ancestry.md), [AmericanAncestors](references/sources/american-ancestors.md) and [GenealogyBank](references/sources/newspaper-subscriptions.md); and, for leads only, [tree sites](references/sources/tree-sites.md).
 
@@ -48,34 +48,55 @@ Read a source's file before your first call to it in each session; Slooth refuse
 4. **Write the plan before the first search.** List the records the gap calls for, both the published works and the original series, each with the reason it should exist and the site that holds it best ([source-catalog.md](references/source-catalog.md)). A plan written after the search tends to justify what the search happened to find.
 5. **Revise the plan when a find points somewhere new,** and write the change and its reason into the plan.
 
+## Work the cards
+
+- Search first for the open card worth the most points that has a record to search.
+- Give up a card at the first of these triggers, and take the next one, because more research is almost always possible and takes steps from other points:
+  1. **Captured:** a finding answers it strongly enough to pass review. Never search it again for more certainty.
+  2. **Dry:** two searches in a row for it give no record and no new lead.
+  3. **Costly:** the best search left needs more than five steps or more than the share has left, or is unlikely to answer it.
+  4. **Spent:** the person's share of the budget is used.
+
 ## Search
+
+### Choose where to search
 
 - Climb the record ladder for each gap in the person's place and period.
 - Search each record where it is best held, not where you searched last. FamilySearch is broad but not first for every record: land patents are at the BLM, pensions at the National Archives, newspapers at Chronicling America, printed histories at Internet Archive.
 - Leave a site when two searches there in a row find nothing for the gap, and go to the next site the plan names. A budget spent on one site has searched one place, not the ladder.
+- Move to the next source on the ladder when a source fails, and note the blocker.
+- Make one or two requests a second at most, and back off after a 429 or 5xx answer.
+
+### Published work and original records
+
 - Balance published work with original records, as a professional genealogist does. Read the published work on the person and the family first, for what is already known, its context and the records it rests on, so that no search rediscovers it.
 - Then work the original records, to test what the published work says and to find what it does not. A biography needs them as much as a vital fact does.
 - Treat a compiled genealogy, a town history or an index as a guide: go to the original record it rests on, and capture that record ([record-selection.md](references/record-selection.md), "Read the original").
 - Spend no more than a quarter of the budget in guides: a compiled source alone cannot add a person and is the weakest support for any other card.
+- Go past the indexes: most records are not indexed. When an index finds nothing for the place and period, browse the record itself, on film or in scans (the FamilySearch Catalog, an archive's images).
+- Read the full record on its page image before you rely on it or reject it: a snippet or machine-read text only points to it.
+
+### Search thoroughly
+
 - Start from the anchors, not from a national name search: it buries the person among namesakes.
 - Try maiden and married surnames and the spellings the study lists.
-- Read the full record on its page image before you rely on it or reject it: a snippet or machine-read text only points to it.
 - Sweep a structured source to exhaustion, in parts below its result limit.
-- Go past the indexes: most records are not indexed. When an index finds nothing for the place and period, browse the record itself, on film or in scans (the FamilySearch Catalog, an archive's images).
 - Seek also the record that could prove the working answer wrong, such as a death before the event or a second person of the name, because a conclusion stands only after it has been tested.
-- Record every search in a finding: a search that found nothing as a dead end, and the search that found a record in that record's finding ([findings.md](references/findings.md)). A search that failed or was blocked found nothing about the record: name it as work left undone.
-- Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)). A word search of a book's machine-read text does not examine it whole: name it as a word search in the finding.
-- Move to the next source on the ladder when a source fails, and note the blocker.
-- Capture each in-scope person on a record you read who has an open gap ([family.md](references/family.md)). One record often pays several people's points.
+
+### Widen and capture
+
 - When direct searches fail, widen to associates and neighbors: witnesses, sureties, the census page's families, fellow migrants.
+- Capture each in-scope person on a record you read who has an open gap ([family.md](references/family.md)). One record often pays several people's points.
 - Capture a widened search's record as a card of its own when it answers an in-scope person's gap. Widening for the target then also earns that person's points.
 - Capture a better record for a fact the tree already holds whenever a search surfaces it at little cost, also when no card names the fact, but plan no search only to find one.
-- Make one or two requests a second at most, and back off after a 429 or 5xx answer.
 
-## Finish a gap
+### Log each search
 
-- Search first for the open card worth the most points that has a record to search.
-- Leave a card as soon as the records capture it, or when others would capture more points, and take the next one, because more detail on a captured card takes steps from the others.
+- Record every search in a finding: a search that found nothing as a dead end, and the search that found a record in that record's finding ([findings.md](references/findings.md)). A search that failed or was blocked found nothing about the record: name it as work left undone.
+- Treat a search that finds nothing as negative evidence only where the record should exist and was examined whole ([locality-analysis.md](references/locality-analysis.md)). A word search of a book's machine-read text does not examine it whole: name it as a word search in the finding.
+
+## Report each card
+
 - Say what the records show when they answer "no": a household that lists no child, or a death record that says the person never married.
 - Name the work left undone: an index entry whose image you could not open, a collection behind a paywall, an archive that needs a visit. An index entry, a catalog description and an examined document are different results, and the report says which each one is.
 - Claim a gap closed only at the evidence bar of `slooth:evidence-grading` and `slooth:identity-correlation`. Write "not closed" when you are unsure.

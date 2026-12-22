@@ -20,7 +20,7 @@ A case keeps no ledger and no plan file. The tree holds what is proved, the find
 
 ## The cards
 
-- Give each card one status when its work ends: `answered: F-…`, `searched, nothing found: F-…` with its dead ends, `no avenue left: <why>`, or `out of steps at <used>/<budget>`.
+- Give each card one status when its work ends: `answered: F-…`, `given up, dry: F-…` with its dead ends, `given up, costly: <the record left>`, or `out of steps at <used>/<budget>`.
 - Tell the owner each status, and name the cards and their points in the line that ends your last message.
 - Add a card that the records open when you begin to work it, with its price.
 - Put in the report's open questions each `work:` note that you or a review add after a finding is written, because GedFire does not change a finding's notes.

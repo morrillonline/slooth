@@ -1,6 +1,6 @@
 # The family
 
-Read this before you finish a gap. A record usually names more people than the gap asks about, and each supported card it opens is paid work (`slooth:scoring`).
+Read this before you leave a card. A record usually names more people than the gap asks about, and each supported card it opens is paid work (`slooth:scoring`).
 
 ## Rules
 
