@@ -34,7 +34,7 @@ An owner who opens a session may not know what Slooth does or what to ask. When 
 - If the work has begun, say in one sentence where it stands, from the purpose's summary in `research-reports/`.
 - Give the few requests the owner can make, each one sentence they can say back:
   - "Go", or "run the research": work the purpose's next cases, then report.
-  - "Research <a person>", or a question about one person: one case, for that person alone.
+  - "Research `<a person>`", or a question about one person: one case, for that person alone.
   - "Wrap up": finish the case in hand and write the summary.
 - Never start research the owner has not asked for.
 
@@ -50,15 +50,21 @@ Every purpose runs the same steps. Its file gives what differs: whom to select a
 6. Write the research report by `slooth:research-report`.
 7. End the session with its summary ("The session summary").
 
-## The session summary
+## The session summary report
 
-Every session ends by reporting what it did, whatever the purpose. Never say who or what comes next: the summary reports this session only, and the next session makes its own selection. Write it to `<date>-session-<NN>.md` in the purpose's report folder, where `NN` is the session's number that day.
-Write it as the research report is written (`slooth:research-report`): in language familiar to the owner, about the people, never about the research's internal mechanics.
+A session summary report summarizes the work that was done in the session, consisting of several instances of casework toward the goal of the research project. End the session's last message with a markdown link to the summary, so that the owner can open it at once.
 
-- The session in a sentence or two: whom it worked on, and the result.
-- For each person or family worked: what the session found, what it added to the family file, and what is still unknown, with a link to its research report and a link to each Register sketch in that report's folder (`slooth:casework`, "Report"). List every case of the session, also one that found nothing. Name each person the session added to the family file, with birth and death years.
-- What the purpose file adds to its summary.
-- End the session's last message with a markdown link to the summary, so that the owner can open it at once.
+* File name: Write it to `<date>-session-<NN>.md` in the purpose's report folder, where `NN` is the session's number that day.
+* Title: Session Summary, `<date>`, `<NN>`
+* It should have one section after the title summarizing the project with the following property list
+	* Project Type
+	* Project Title
+	* Session Request (the user's instruction that launched this session, briefly summarized if long)
+	* Project Progress (the state of progress toward the project goal, as the purpose file says under "How to Describe Session Progress")
+* It should have one table with a row for every case given to casework, with the following columns
+	* Subject (the person that is the subject of the casework)
+	* Research Score (the total number of card points captured, including extra credit)
+	* Documents (links to the casework documents, namely the Research Report and the Register Document(s) )
 
 ## The scope in GedFire
 

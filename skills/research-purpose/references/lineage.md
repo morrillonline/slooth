@@ -38,7 +38,7 @@ Each link is one case, worked in order from the applicant.
 - The proof is done when every link from the applicant to the `ancestor` rests on a citation at QUAY 3 that states or clearly implies it. Each person on the line must also have a documented birth, marriage and death, and the society's own requirements must be met.
 - The proof stops early when a link has no avenue left. Report it with each search that found nothing and the records that could still prove it.
 - In both cases, write the lineage report ("The lineage report"). It is the product of the proof. The research report that casework writes for each link stays with the case, as the record of how the link was researched.
-- End each session with the session summary (`slooth:research-purpose`, "The session summary") in `research-reports/<applicant>-lineage/`, adding the links proved this session and the links that remain unproved.
+- End each session with the session summary (`slooth:research-purpose`, "The session summary") in `research-reports/<applicant>-lineage/`, with its Project Progress ("How to Describe Session Progress").
 
 ## The lineage report
 
@@ -68,3 +68,10 @@ The societies share these provisions. Meet them even before you read the standar
 - Document the spouse of each person on the line, not only the person.
 - A generation the society has already approved (in an earlier member's application, or in a society's published genealogy such as the Mayflower *Silver Books*) may not need proof again. Check for one first, and prove only the links below it.
 - DNA can support one link at most. It never replaces the records for the line.
+
+## How to Describe Session Progress
+
+- Give the number of links of the line that are proved, out of the total number of links.
+- Give the number of links proved this session, and name each link that remains unproved.
+- Give the number of individuals and the number of families that changed during the session.
+- Count each person and family once, whether the session changed or added them, from the "stamped CHAN" lines in the logs of the changesets that the session applied.

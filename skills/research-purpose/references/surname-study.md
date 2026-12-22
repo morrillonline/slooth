@@ -51,8 +51,14 @@ A new session starts from the tree, the findings and the last session summary, s
 ## The session summary
 
 Write each session's summary (`slooth:research-purpose`, "The session summary") to `research-reports/<project>-surname-study/`.
-Add to it the session's points, possible and earned, for the goals and for the families, from the line that ends each case, and how they compare with the session before.
+Describe its Project Progress as "How to Describe Session Progress" says.
 
 ## When the work is done
 
-A surname study is never complete, because records go on giving up new bearers. Measure progress by the points earned in each session, and stop a session at its budget, not at a goal.
+A surname study is never complete, because records go on giving up new bearers. Stop a session at its budget, not at a goal.
+
+## How to Describe Session Progress
+
+- Give the total number of individuals and the total number of families in the family file, from GedFire's `get_document_stats` at the end of the session.
+- Give the number of individuals and the number of families that changed during the session.
+- Count each person and family once, whether the session changed or added them, from the "stamped CHAN" lines in the logs of the changesets that the session applied.

@@ -55,7 +55,7 @@ A new session starts from the tree and the findings, so the work needs no list o
 
 - The study is done when every family within `generations` is complete or has no avenue left. With no limit, it is never done: each session ends at its budget.
 - At the end of each session, write the casework research report for each case. Then call `mcp__slooth__descendants_outline`, and write the descendants report from it.
-- End with the session summary (`slooth:research-purpose`, "The session summary") in the outline's folder, adding the families completed this session and the children still to find.
+- End with the session summary (`slooth:research-purpose`, "The session summary") in the outline's folder, with its Project Progress ("How to Describe Session Progress").
 
 ## The descendants report
 
@@ -75,3 +75,10 @@ Write it to `research-reports/<ancestor>-descendants/descendants.md`, in the out
 
 - Research each parent-child link broadly enough to prove it: the family, the associates and the namesakes of the place, and every jurisdiction and source that could confirm or challenge it (BCG rubric KD1).
 - Present the result in a descending format the field accepts, the Register or the NGSQ system, with each couple placed in their time and place (Standards 72–73).
+
+## How to Describe Session Progress
+
+- Give the total number of descendants and the total number of their families, from the outline.
+- Give the number of families that are complete, and the number of children still to find.
+- Give the number of individuals and the number of families that changed during the session.
+- Count each person and family once, whether the session changed or added them, from the "stamped CHAN" lines in the logs of the changesets that the session applied.

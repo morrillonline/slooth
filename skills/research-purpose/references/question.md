@@ -33,3 +33,9 @@ The question is one case, so the loop runs once.
 - The question is answered when the reviewer approves a conclusion that meets the Genealogical Proof Standard.
 - The question is not yet answered when a reasonably exhaustive search finds no answer. Report it so, with each search that found nothing and the records that could still answer it.
 - In both cases, the research report ends the work, and it is the session's summary: a one-question session needs no other.
+
+## How to Describe Session Progress
+
+- Say whether the question is answered, and give the strength of the answer: proved, probable, possible or not answered.
+- Give the number of individuals and the number of families that changed during the session.
+- Count each person and family once, whether the session changed or added them, from the "stamped CHAN" lines in the logs of the changesets that the session applied.

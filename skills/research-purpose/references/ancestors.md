@@ -43,7 +43,7 @@ A new session starts from the tree and the findings, so the work needs no list o
 - The study is done when every line has reached `generations`, or has no avenue left. With no limit, it is never done: each session ends at its budget.
 - At the end of each session, write the casework research report for each case. Then write the ancestor summary ("The ancestor summary").
 - Then draw the pedigree chart: call `mcp__slooth__pedigree_chart` with the starting person's xref, `generations` (30 when it is null) and the summary's folder name. Open the file that it returns in Claude's browser.
-- End with the session summary (`slooth:research-purpose`, "The session summary") in the same folder, adding the parent links proved this session and the lines that have no avenue left.
+- End with the session summary (`slooth:research-purpose`, "The session summary") in the same folder, with its Project Progress ("How to Describe Session Progress").
 
 ## The ancestor summary
 
@@ -52,3 +52,10 @@ Write it to `research-reports/<starting person>-ancestors/summary.md`, and updat
 - Number the generations from the starting person, generation 1, and list each ancestor of each generation by line: name, birth and death with dates and places, and the spouse.
 - For each parent link, name the record that proves it and its QUAY, or say that it rests on the owner's statement.
 - List the frontier at the end: each person whose parents are not yet found, with the next record to search.
+
+## How to Describe Session Progress
+
+- Give the number of ancestors in the family file, and the number possible within `generations` when it is set.
+- Give the number of parent links proved this session, and the number of lines that have no avenue left.
+- Give the number of individuals and the number of families that changed during the session.
+- Count each person and family once, whether the session changed or added them, from the "stamped CHAN" lines in the logs of the changesets that the session applied.
