@@ -115,7 +115,7 @@ export const register = (on) => {
     });
     await $.tool.register({
       name: "number_notes",
-      description: "Numbers the notes of research-reports/<folder>/report.md in place: each [^key] in the text becomes <sup>n</sup> in the order of first use, and the \"[^key]: citation\" lines become a numbered list under ## Notes. Refuses a key with no note or a note given twice, and drops a note never used. Used by the slooth:research-report skill when the report is finished.",
+      description: "Numbers the notes of research-reports/<folder>/report.md in place: each [^key] in the text becomes <sup>n</sup> in the order of first use, and the \"[^key]: citation\" lines become a numbered list under ## Notes. Refuses a key with no note or a note given twice, or a record under Records found with no figure and no \"No figure:\" line, and drops a note never used. Used by the slooth:research-report skill when the report is finished.",
       isReadOnly: false,
       inputSchema: {
         type: "object",

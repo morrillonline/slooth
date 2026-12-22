@@ -12,6 +12,7 @@ These rules apply *Genealogy Standards* Standards 8, 28 and 71 and rubric indica
 - Show figures of the subject's records only, never of a record presented only in Additional Findings.
 - Show the whole item of interest: the entire entry, from its heading to its signatures, acknowledgment and recording. When it runs over pages or is too long for one view, show it in several figures, in order, that together leave nothing out.
 - Show a figure only when the entry can be read on it, because a figure the reader cannot read looks like evidence and is not. When no saved image shows the entry legibly, show none and say why.
+- Where a record has no figure, write a line under it that starts "No figure:" and gives the reason, because the `number_notes` tool refuses the report without one.
 - Never show the same passage twice.
 
 ## Where and how

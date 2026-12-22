@@ -1,5 +1,5 @@
 import { expect, test } from "claude-code/testing";
-import { numberNotes } from "./notes.js";
+import { checkFigures, numberNotes } from "./notes.js";
 
 const report = [
   "# Report",
@@ -36,4 +36,24 @@ test("a key with no note, or a note given twice, is refused", () => {
 test("a report already numbered is left as it is", () => {
   const done = "He came.<sup>1</sup>\n\n## Notes\n\n1. A source.\n";
   expect(numberNotes(done)).toEqual({ text: done, count: 0, unused: [] });
+});
+
+test("each record found needs a figure that exists, or a stated reason", () => {
+  const text = [
+    "#### Records found",
+    "##### Record 1: Will",
+    "![Figure 1. Will](figure-1.jpg)",
+    "##### Record 2: Marriage",
+    "No figure: a printed book.",
+    "##### Record 3: Inventory",
+    "Read on the image.",
+    "##### Record 4: Account",
+    "![Figure 2. Account](figure-2.jpg)",
+    "#### Analysis",
+    "##### Not a record",
+  ].join("\n");
+  expect(checkFigures(text, (file) => file === "figure-1.jpg")).toEqual([
+    'Record 3: Inventory: no figure and no "No figure:" line',
+    "Record 4: Account: figure-2.jpg is not in the report's folder",
+  ]);
 });

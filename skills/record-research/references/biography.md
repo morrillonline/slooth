@@ -18,7 +18,8 @@ Read this when a record tells how a person lived. Biography is cited prose about
 ## Where to look
 
 - Read what is already published about the person first: a biographical sketch, a town, church or college history, a family genealogy. It gives the known life and its context.
-- Then search the original records of the places and offices that the life touched: town meeting, church, court, deed, probate, tax and military records. The person's own acts there often tell what no published work printed.
+- Then search the original records of the places and offices that the life touched. The person's own acts there often tell what no published work printed.
+- Search the person's will and probate file, then military records, before the deeds, because each tells more of the life than a deed does. Then search deeds, town meeting, church, court and tax records for what they leave open.
 
 ## How to capture
 

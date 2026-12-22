@@ -40,12 +40,40 @@ export function numberNotes(text) {
   return { text: order.length ? `${tidy(out)}\n` : String(text), count: order.length, unused };
 }
 
+// Each record under "Records found" shows a figure or says why not, because writers skip figures that only a rule asks for.
+export function checkFigures(text, figureExists) {
+  const problems = [];
+  let found = false;
+  let record = null;
+  const close = () => {
+    if (!record) return;
+    const files = [...record.body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
+    if (!files.length && !/^No figure: \S/m.test(record.body)) problems.push(`${record.name}: no figure and no "No figure:" line`);
+    for (const file of files) if (!figureExists(file)) problems.push(`${record.name}: ${file} is not in the report's folder`);
+    record = null;
+  };
+  for (const line of String(text).split(/\r?\n/)) {
+    const [, marks, title] = line.match(/^(#{1,6})\s+(.*?)\s*$/) ?? [];
+    if (marks && marks.length <= 5) close();
+    if (marks && marks.length <= 4) found = /^Records found$/i.test(title);
+    else if (marks?.length === 5 && found) record = { name: title, body: "" };
+    else if (record) record.body += `${line}\n`;
+  }
+  close();
+  return problems;
+}
+
 // Numbers the notes of research-reports/<folder>/report.md in place and says what it did.
 export async function numberReportNotes($, { folder }) {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(String(folder))) throw new Error(`folder must be one folder name of letters, digits, dot, dash or underscore, not ${JSON.stringify(folder)}`);
   const path = `${await $.session.root()}/research-reports/${folder}/report.md`;
   if (!(await $.fs.exists(path))) throw new Error(`${path} does not exist`);
-  const { text, count, unused } = numberNotes(await $.fs.read(path));
+  const source = await $.fs.read(path);
+  const figures = new Map();
+  for (const [, file] of source.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) figures.set(file, await $.fs.exists(path.replace(/report\.md$/, file)));
+  const problems = checkFigures(source, (file) => figures.get(file));
+  if (problems.length) throw new Error(`the report is not finished (figures.md): ${problems.join("; ")}. Put a figure under each record seen on an image; "No figure: <reason>" is only for an index, a printed book or an image that no saved view shows legibly.`);
+  const { text, count, unused } = numberNotes(source);
   if (!count) return `${path}: no keyed notes ([^key]) to number`;
   await $.fs.write(path, text);
   return `${path}: ${count} ${count === 1 ? "note" : "notes"} numbered` + (unused.length ? `; dropped, never used: ${unused.map((k) => `[^${k}]`).join(", ")}` : "");

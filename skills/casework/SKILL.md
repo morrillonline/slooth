@@ -24,7 +24,8 @@ The research in a case has one total budget of steps, and you must divide it bet
 
 1. **Total.** Set it with the `case_budget` tool, because a budget sized by hand drops the household, which often holds most of the points.
 2. **Split.** The subject gets a share by points, never less than a third, and each relative gets a share of the rest. Move a share only when each of its cards has met a give-up trigger (`slooth:record-research`, "Work the cards").
-3. **Hand-over.** A researcher stops at 35 searches. Give every researcher, first or fresh, each person's cards and steps left, with each record in hand under its person. A hand-over never renews the budget. A hand-over note also names avenues of further research, but they never outrank maximum point capture.
+3. **Hand-over.** A researcher stops at 35 searches. The first researcher works the subject's cards, and every later one gets only the relatives' cards, most points per step first, because a researcher that is given the subject pursues the subject.
+4. **Each task.** Give each researcher the cards and steps left of each of its people, with each record in hand under its person. A hand-over never renews the budget, and its suggested avenues never outrank maximum point capture.
 
 [budget.md](references/budget.md) gives the size of the research budget and the rules for records in hand.
 

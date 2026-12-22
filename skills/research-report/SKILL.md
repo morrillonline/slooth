@@ -41,6 +41,7 @@ When your task gives a facts file gathered from the work's files, read it first,
 
 Read [what a report must show](references/standards.md) before you write. Read [the template](references/template.md) before you write.
 Read [the citation forms](references/citations.md) before you write the first citation. Read [the figure rules](references/figures.md) before you choose a figure.
+Make the figures before you write "Records found", from the images in `page-views/`, because a report without them hides its evidence.
 
 Write one report per case or research question, with these sections in this order. The template gives the exact headings and form.
 

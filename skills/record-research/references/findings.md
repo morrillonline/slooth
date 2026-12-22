@@ -75,6 +75,7 @@ Each of these costs a refused write and a retry. Write it right the first time.
 - One quoted text carries one grade across facts, relations and cites: give each differently graded item its own `excerpt`.
 - A birth from a death, census, marriage or gravestone record is QUAY 1, information secondary. A derivative with secondary information is QUAY 1 at most; a derivative with primary information is QUAY 2 at most.
 - A text fact (`OCCU`, `RELI`, `PROP`, `DSCR`) with a `value` takes no place, and its date names a year, never a day.
+- Never write `PROP` for the holdings that an inventory, deed or will lists; keep them in the extract for the biography, because a family page prints each `PROP` in its opening paragraph, ahead of the life.
 - An event without its own tag is `EVEN` with a `value` and `substructures: [{"tag": "TYPE", "value": "<kind>"}]`, such as "Military service". Put no date or place on the value.
 - `meta.sourceDate` is one date or one year, never a range such as `BET 1917 AND 1918`.
 - `source.name` holds no person's name and no parentheses: put a volume or years in `source.locator`.
