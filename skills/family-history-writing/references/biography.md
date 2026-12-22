@@ -8,10 +8,12 @@ Write the biography as a professional genealogist writes a sketch for a journal:
 
 - Let the story, never the citations, decide what each paragraph says.
 - Let a paragraph, not a record, set where a note ends. A life told in single lines is not a narrative.
+- Tell each fact at the date of the record that gives it, and never move a later fact into an earlier paragraph to introduce the person, because the life then reads out of order and the note must cite one more record.
+- Begin a new paragraph where the life moves on by years to another matter, such as from a gift of land to the will and estate, so that each footnote prints beside its own text.
 - Make each paragraph informative and interesting, and let the paragraphs make one story: who the person was and where he lived, his work and land, his service, his faith and community, his last years and estate.
 - Place each couple in their time and place: the community, the church, the economy and the events that shaped their lives (Standard 73). Rest each such sentence on a history or reference work captured as a finding, and state only what it states.
 - Name the person once at the start, then write `he` or `she`.
-- Let a paragraph open with one sentence that says what its records show (`He served the town in arms and in office`). That sentence adds no fact, motive or feeling that the records do not state.
+- Let a paragraph open with one sentence that says what its records show (`He served the town in arms and in office`). That sentence adds no fact, cause, motive or feeling that the records do not state.
 - For a famous person, such as a politician, sum up the fame in the story, because readers find it important and interesting. Keep the whole biography no longer than a newspaper's obituary of a famous person.
 - For a root person of the study's surname whose parents are unproven, tell the question of his origin as part of his story, as the *Register* does: what the records show and do not show, each proposed parentage and who proposed it, and why each claim stands or fails, myths included. Give each claim to its source and keep each source's hedges. Name and refute a myth without a source of its own, because its fault is that no record supports it. The discussion may close with the records that could still settle the question. This belongs in the note, not in commentary. A spouse or an in-law gets no such discussion.
 
