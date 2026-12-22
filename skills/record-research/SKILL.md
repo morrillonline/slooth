@@ -74,7 +74,8 @@ Read a source's file before your first call to it in each session; Slooth refuse
 
 ## Finish a gap
 
-- Finish a gap when the records answer it, or leave it open when other cards would capture more points with the steps left.
+- Search first for the open card worth the most points that has a record to search.
+- Leave a card as soon as the records capture it, or when others would capture more points, and take the next one, because more detail on a captured card takes steps from the others.
 - Say what the records show when they answer "no": a household that lists no child, or a death record that says the person never married.
 - Name the work left undone: an index entry whose image you could not open, a collection behind a paywall, an archive that needs a visit. An index entry, a catalog description and an examined document are different results, and the report says which each one is.
 - Claim a gap closed only at the evidence bar of `slooth:evidence-grading` and `slooth:identity-correlation`. Write "not closed" when you are unsure.

@@ -30,8 +30,9 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 7. Never approve a person or card that the study's scope scores zero.
 8. For a conflict, check both trails and the weighing, and that the tree holds the better value with both citations and commentary; decide a fully presented conflict.
 
-## Spot check — one per proposal
+## Spot check — one, in the first review only
 
+- Do no spot check in the review of a fix pass, because the first review made it.
 - Verify one finding against the live source itself, never the raw cache: open the URL in its `draft.source.locator` in the signed-in browser and confirm that the record exists and supports the extract. Only the live source shows that the record exists.
 - Read the record by `slooth:document-reading`, and hold the extract to it.
 - Take the finding your task names, or a random one; take another when its locator has no URL or the source is unreachable.

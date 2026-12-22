@@ -13,6 +13,7 @@ Read this when you set the case's budget, and when you decide where to spend it.
 ## Spend the budget
 
 - Spend the budget to capture as many points as possible, the family's extra credit included. The goal's cards and the family's are one pool: some are hard or cannot be answered, and the points are in the ones that can.
+- Give priority to the research that will capture the card worth the most points, and once it is captured, stop work on it and move to another.
 
 ## Records in hand
 

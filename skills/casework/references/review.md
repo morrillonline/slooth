@@ -6,7 +6,7 @@ Read this at the case's review, and whenever a review returns a denial.
 
 - Dispatch `slooth:adjudicator` with a task that names the proposal, its changeset files, its finding files and its dead ends. It writes one verdict for each changeset under `## Adjudication` in the proposal, by `slooth:proposal-review`.
 - The verdicts are **approve**, **deny — wrong**, which ends the changeset, and **deny — incomplete**, which names the missing work. A denial marked `no re-review` names an exact correction that needs no second review.
-- Treat a review without its spot-check bullet as incomplete, and dispatch it again.
+- Treat a first review without its spot-check bullet as incomplete, and dispatch it again. The review of a fix pass makes no spot check.
 - On a **FABRICATION ALERT**, apply nothing, and tell the owner at once the finding and what its source shows.
 - When the case has nothing to draft, write the proposal as `cases/<case>/proposal/proposal.md`: the question, each numbered conclusion with its proof argument and citations, and the searches that found nothing.
 - Tell the adjudicator in its task to rule on each numbered conclusion as on a changeset. A conclusion that the question is not yet answered can be approved when the searches support it.
