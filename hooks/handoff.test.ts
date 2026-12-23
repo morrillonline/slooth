@@ -1,5 +1,5 @@
 import { expect, test } from "claude-code/testing";
-import { MAX_CONTEXT, MAX_STEPS } from "./handoff.js";
+import { MAX_CONTEXT, MAX_STEPS, stepsOf } from "./handoff.js";
 
 // Every call runs, and no subagent is listed, so only the handoff rule decides.
 function calls(on) {
@@ -35,4 +35,27 @@ test("a subagent's search is refused once one of its turns reads MAX_CONTEXT tok
 test("the main session is never refused", async ($, on) => {
   calls(on);
   for (let i = 0; i < MAX_STEPS + 3; i += 1) expect((await $.tool.call({ tool: "WebFetch", url: "https://example.org/x" })).deny).toBeUndefined();
+});
+
+const browser = (name, input) => ({ tool: `mcp__Claude_Browser__${name}`, agentId: "b1", ...input });
+const press = (action, text) => browser("computer", { action, text });
+
+test("only a network round-trip counts as a step", () => {
+  expect(stepsOf(browser("navigate", { url: "https://example.org" }))).toBe(1);
+  expect(stepsOf(press("key", "Return"))).toBe(1);
+  for (const call of [press("left_click"), press("screenshot"), press("wait"), press("type", "Morrill"), press("key", "ctrl+a"),
+    browser("get_page_text", {}), browser("tabs_close", { tabId: "t" })]) expect(stepsOf(call)).toBe(0);
+  const batch = browser("browser_batch", { actions: [
+    { name: "navigate", input: { url: "https://example.org/1" } }, { name: "computer", input: { action: "wait" } },
+    { name: "get_page_text", input: {} }, { name: "navigate", input: { url: "https://example.org/2" } } ] });
+  expect(stepsOf(batch)).toBe(2);
+});
+
+test("past the limit a subagent can read what is open and close its tab, but not load more", async ($, on) => {
+  calls(on);
+  for (let i = 0; i < MAX_STEPS; i += 1) await $.tool.call(browser("navigate", { url: "https://example.org" }));
+  for (const call of [browser("get_page_text", {}), press("screenshot"), browser("tabs_close", { tabId: "t" })])
+    expect((await $.tool.call(call)).deny).toBeUndefined();
+  for (const call of [browser("navigate", { url: "https://example.org" }), press("left_click"), press("key", "Return")])
+    expect((await $.tool.call(call)).deny).toContain("Hand over now");
 });

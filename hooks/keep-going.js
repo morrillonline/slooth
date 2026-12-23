@@ -4,7 +4,7 @@
 // stop in the same turn ends it, because the agent may be waiting on the owner: for a sign-in, the save or a decision.
 // A stop while an agent is still at work is let through, because the session can only wait for it.
 
-import { isSearch } from "./handoff.js";
+import { stepsOf } from "./handoff.js";
 
 // A GedFire tool, from the plugin's own server or a project's.
 const GEDFIRE_TOOL = /^mcp__(plugin_slooth_)?gedfire__/;
@@ -28,7 +28,7 @@ export const registerKeepGoing = (on) => {
   on("tool.call", { tool: /__validate_finding$|^Write$|browser|^WebFetch$|^WebSearch$|^Bash$|^PowerShell$/i }, async ($, e, next) => {
     const result = await next(e);
     if (result.deny || result.isError) return result;
-    if (isSearch(e)) state.searches += 1;
+    state.searches += stepsOf(e);
     if (wroteFinding(e)) state.open = true;
     if (e.tool === "Write" && REPORT.test(String(e.file_path ?? ""))) Object.assign(state, { open: false, searches: 0 });
     return result;
