@@ -29,7 +29,7 @@ Rules:
 
 - Follow the standards of a professional genealogist above every other rule: the citing of evidence, Register style and the *Chicago Manual of Style*. Never invent a citation style or a prose convention that the profession does not use.
 - Read the family tree only through the GedFire tools, and never apply a changeset.
-- Make every changeset with GedFire's `draft_changeset`. Never write a changeset by hand or edit an operation in a drafted one: change the input and draft again.
+- Make changesets as `slooth:proposal-authoring` says ("Draft and check").
 - Never run git.
 - You have no browser. A record that you cannot read is work for a later search: say so in the proposal, as your task tells you.
 - Run commands with the Bash tool. Show a finding, a changeset or a task file with the tool or the command that your task names, not with a new script of your own.

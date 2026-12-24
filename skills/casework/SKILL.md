@@ -32,7 +32,7 @@ The research in a case has one total budget of steps, and you must divide it bet
 ## Hard limits
 
 1. Change the tree only by applying, through GedFire, an unchanged changeset that an independent reviewer approved.
-2. Draft every changeset with `draft_changeset`, and never edit a drafted changeset.
+2. Draft changesets as `slooth:proposal-authoring` says ("Draft and check"), which also says when an operation may be written by hand.
 3. Rest every fact on a record that you examined, with a verbatim extract and a real locator.
 4. Stop and tell the owner when the review finds a fabricated citation.
 5. Use only the owner's own logins, and take a site's refusal as final.

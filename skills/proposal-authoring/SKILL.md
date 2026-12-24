@@ -42,7 +42,7 @@ Settle each flagged conflict or caution in its finding before you draft. Send wo
 ## Draft and check
 
 1. Write each person's notes as the story of the life.
-2. Draft each changeset from the findings and the notes. Never hand-write or edit an op: change the findings or the notes, and draft again.
+2. Draft each changeset from the findings and the notes with `draft_changeset`; when a draft is wrong, change the findings or the notes and draft again. Write or edit an operation by hand only for a change that `draft_changeset` cannot express, never to get round a refusal: name its findings, validate it like any other, and tell the reviewer which operations you wrote.
 3. Read each error, warning, decision and plausibility finding. Explain each warning in the argument, or clear it with commentary.
 4. When GedFire refuses a relative that the person already has, use the tree person's xref, or name him in the relation's `notDuplicateOf` after you exclude him in writing.
 5. When GedFire refuses two new people of one name, give the person one name in every finding, or declare a true pair, such as a father and son, as same-name people.
