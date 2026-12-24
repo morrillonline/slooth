@@ -45,7 +45,7 @@ GedFire owns schema, selectors, merged citations, source reuse, placeholder allo
 
 - Cite each asserted fact with the source's exact words. Grade information about **that event** per `slooth:evidence-grading`; one record may support different facts at different grades.
 - Keep the source's precision. Use an approximate date when the evidence is approximate; a derived estimate needs its own citation and grade.
-- Resolve identity before creating or merging a person, with `match_record` or `find_person`; merge duplicates with the `mergePerson` op. Keep the reasoning and exclusion evidence in the proof argument, never in a note.
+- Resolve identity before creating or merging a person, with `match_record` or `find_person`; merge duplicate people with the `mergePerson` op, and two families of one couple with `mergeFamily`. Keep the reasoning and exclusion evidence in the proof argument, never in a note.
 - Keep the losing citation when you correct a fact, and say why one value prevails in commentary on the citations.
 - Write each note and each citation commentary by `slooth:family-history-writing`. Give a note to `draft_changeset` as a note entry (`notes` or `notesPath`) beside the findings: a finding holds no notes.
 - Use `Unknown` for an unknown name part, never a display-only underscore. Do not expand a name beyond the record without sourced disclosure.
