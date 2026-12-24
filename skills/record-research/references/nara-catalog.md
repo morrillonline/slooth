@@ -39,7 +39,7 @@ For a file with no transcription the viewer is the expensive part. Use this sequ
 - The volunteer transcription is a derivative of the image: its reading record's method is `nara-citizen-transcription`. The names line is `nara-extracted-ai` and a lead only. A page you read on the image yourself, with no transcription, is `agent-image-read` (`slooth:document-reading`).
 - Read each page you cite on its image against the transcription, by `slooth:document-reading`, before you claim a card. Volunteers misread too; record the differences.
 - `recordKey` = `<NAID>#<page>` (for example `196282339#3`). Cite: series, file id, NAID, image number, record group. Record Group and series come from the file-unit page header.
-- Put `https://catalog.archives.gov/id/<NAID>?objectPage=<n>` in `draft.source.locator`.
+- Put `https://catalog.archives.gov/id/<NAID>?objectPage=<n>` in `draft.source.itemUrl`.
 - List every family member a declaration names, including the declarant, in `record.persons`: a soldier's children appear as a household.
 - Identity: a pension file proves a soldier served and who his family was. It does not merge people across states; survey same-name soldiers in the same town before you link to a tree person.
 - Log each search with the source `nara-catalog`, the literal search terms, the filter `typeOfMaterials:Textual Records` and the total hits.

@@ -15,7 +15,7 @@ citations in Register style and the *Chicago Manual of Style*.
 ## Prerequisites
 
 Slooth needs Claude Code 2.1.286 or later (desktop app) or 2.1.287 or later
-(terminal), and [GedFire](https://github.com/morrillonline/GedFire) 4.2.37 or
+(terminal), and [GedFire](https://github.com/morrillonline/GedFire) 4.2.40 or
 later on your `PATH`. GedFire is the program that reads and changes your
 family-tree file; Slooth does all its work on the tree through it.
 

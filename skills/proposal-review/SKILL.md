@@ -33,7 +33,7 @@ Use `slooth:identity-correlation` and `slooth:evidence-grading` as your standard
 ## Spot check — one, in the first review only
 
 - Do no spot check in the review of a fix pass, because the first review made it.
-- Verify one finding against the live source itself, never the raw cache: open the URL in its `draft.source.locator` in the signed-in browser and confirm that the record exists and supports the extract. Only the live source shows that the record exists.
+- Verify one finding against the live source itself, never the raw cache: open the URL in its `draft.source.itemUrl`, or else in its `draft.source.locator`, in the signed-in browser and confirm that the record exists and supports the extract. Only the live source shows that the record exists.
 - Read the record by `slooth:document-reading`, and hold the extract to it.
 - Take the finding your task names, or a random one; take another when its locator has no URL or the source is unreachable.
 - Record a bullet under Adjudication: `- **spot check** — F-… verified against <source>: extract supported.`, or `inconclusive — <why>`.
