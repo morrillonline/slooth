@@ -23,11 +23,13 @@ An offset such as "leaf N = image N+16" was read on the film: check it with one 
 | 337-338 | 007704823 | 337 page = 2 x image - 35; 338 p. 267 = image 469 |
 | 339 | 007704824 | p. 91 = image 67 |
 | 342-344 | 007704825 | 342 p. 97 = image 81 |
-| 359 | 007704833 | p. 307 = image 469 |
+| 358-359 | 007704833 | 359 p. 307 = image 469 |
+| 360-361 | 007704834 | 360 p. 64 = image 49; two pages an image |
 | 362-364 | 007704284 | 363 starts about image 297; p. 36 = image 316 |
 | 365-367 | 007704285 | |
 | 383-385 | 007704291 | 385 p. N = image 672 + N/2 |
 | 386-387 | 007704292 | 386 p. N = image N/2 + 8 |
+| 392-393 | 007704295 | 393 p. 260 = image 448, p. 362 = image 500; two pages an image |
 | 409-411 | 007704298 | 410 p. 157 = image 383 |
 
 - The docket cites the old page numbers, not the large circled leaf numbers stamped later.

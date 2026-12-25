@@ -4,6 +4,7 @@ description: Correlates one group of genealogy findings that concern one family 
 model: sonnet
 skills:
   - slooth:identity-correlation
+  - slooth:evidence-grading
 disallowedTools:
   - mcp__gedfire__apply_changeset
   - mcp__plugin_slooth_gedfire__apply_changeset
