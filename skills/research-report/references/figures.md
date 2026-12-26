@@ -18,6 +18,7 @@ These rules apply *Genealogy Standards* Standards 8, 28 and 71 and rubric indica
 ## Where and how
 
 - Choose the view from the page images the research saved: Slooth keeps each one a searcher read in `page-views/<agent>/`, listed in its `views.json` with the address and film image it shows. Prefer a zoomed view of the entry that keeps enough of the page (its heading or folio) to place it.
+- When the saved views are too coarse to read with ease, zoom the image viewer until the entry fills the window and take a new view with no viewer button over the text, because a crop from a whole-page view loses the hand. Do not download the image or join views: a download waits for the owner to answer.
 - Copy it into the report's folder as `figure-<N>`, keeping its file type; every figure file is kept in the report's folder.
 - Crop away only what is not the entry: margins and other people's entries. Keep the folio or heading that places it, and say in the caption that it is cropped. Never mark, retouch or alter what the record shows.
 - Never show a search results page or a screen that shows a search found nothing. A handwritten court docket is an original record, and may be shown.
