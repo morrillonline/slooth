@@ -22,7 +22,7 @@ Read [references/source-types.md](references/source-types.md) before you grade a
   - Limit negative evidence to the record's own place and years, and to people it would hold: a register with no entry for a whole family may show only that the family did not use it.
 - Classify an unfamiliar source by three questions: who made it, how its informant knew, and what it says about the question.
 - Deduce an unnamed informant from the record's keeper, its signer or the people present, and say in the commentary that the informant is inferred; use undetermined only when nothing shows who knew.
-- Treat entries that span years in one hand and one ink as a later copy (derivative), as is a will copied into a probate record book; the information stays primary for events its informant saw.
+- Treat entries that span years in one hand and one ink as a later copy (derivative), as is a will or deed copied into a county record book, so never grade one QUAY 3; the information stays primary for events its informant saw.
 - Look for indirect evidence when a record is silent on the question: a fact it would never hold is not negative evidence, but its other statements may still bound the answer.
 
 ## QUAY
