@@ -2,6 +2,8 @@
 
 Read this when a man was of military age in a war, or when a record names a rank, a regiment or a pension. Service records place a man; pension files often name his whole family.
 
+- Search for the military service of each person who has a military title, such as Captain, Lieutenant or Ensign, because the title points to service and often to militia records that no war file holds.
+
 ## The kinds of record
 
 - **Compiled military service records (CSRs)** sum up each volunteer's service from the Revolution to the Philippine Insurrection: muster rolls, rank, enlistment and discharge. They seldom name family.

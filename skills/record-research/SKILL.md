@@ -24,7 +24,7 @@ Read each file at its moment, and follow it.
 | A census, or a gap a census could answer | [us-census.md](references/us-census.md) |
 | A person born abroad, or a naturalization | [immigration-naturalization.md](references/immigration-naturalization.md) |
 | Land, a grant, a deed or a homestead | [land-records.md](references/land-records.md) |
-| Military service or a pension | [military-records.md](references/military-records.md) |
+| A military title, military service or a pension | [military-records.md](references/military-records.md) |
 | A person enslaved, or a free person of color, before 1865 | [enslaved-and-free-people-of-color.md](references/enslaved-and-free-people-of-color.md) |
 | A Native American ancestor | [native-american-records.md](references/native-american-records.md) |
 | A FamilySearch name search that finds nothing, or too much | [familysearch-searches.md](references/sources/familysearch-searches.md) |

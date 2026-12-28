@@ -14,6 +14,7 @@ The point tables, difficulty bands, error corrections and examples are in [refer
 Use only these; record the specific fact beside the card, never in its type.
 
 - **New-Parent** — 10 per parent.
+  - Score New-Parent only for a parent new to the tree, and New-Child only for a child new to the tree, because a link between two people already held adds no person.
 - **New-Spouse** — 5, or full points when a record states the person never married.
 - **New-Child** — 5 per child added to a family of the person, whether or not the family already has children; each child is a card of its own.
 - **Enrich-Person** — one card per person: 1 per date or place made exact and 1 per first source on their birth, death and marriages, plus 2 per found name part.
