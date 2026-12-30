@@ -45,8 +45,9 @@ GedFire owns schema, selectors, merged citations, source reuse, placeholder allo
 
 - Cite each asserted fact with the source's exact words. Grade information about **that event** per `slooth:evidence-grading`; one record may support different facts at different grades.
 - Keep the source's precision. Use an approximate date when the evidence is approximate; a derived estimate needs its own citation and grade.
-- Resolve identity before creating or merging a person, with `match_record` or `find_person`; merge duplicate people with the `mergePerson` op, and two families of one couple with `mergeFamily`. Keep the reasoning and exclusion evidence in the proof argument, never in a note.
+- Resolve identity before creating or merging a person, with `match_record` or `find_person`; draft a `merge` relation for duplicate people or for two families of one couple. Keep the reasoning and exclusion evidence in the proof argument, never in a note.
 - Keep the losing citation when you correct a fact, and say why one value prevails in commentary on the citations.
+- Draft the correction of a held citation or source record with a finding's `corrections`.
 - Write each note and each citation commentary by `slooth:family-history-writing`. Give a note to `draft_changeset` as a note entry (`notes` or `notesPath`) beside the findings: a finding holds no notes.
 - Use `Unknown` for an unknown name part, never a display-only underscore. Do not expand a name beyond the record without sourced disclosure.
 - Keep photos and other media in `media/`, beside `master.ged`, as flat files with descriptive names (for example `AshbyJohn-1803-1887.jpg`). Add them only with a `createOrUpdateMedia` op from `draft_changeset`'s `media` or `mediaPath`, never by hand-editing an `OBJE` record. Mark a person's portrait with `portrait: true`.
