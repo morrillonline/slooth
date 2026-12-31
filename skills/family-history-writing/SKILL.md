@@ -34,6 +34,7 @@ Read [references/biography.md](references/biography.md) before you write a biogr
 - Make each paragraph one note, and cite on it every record that the paragraph rests on. The page prints a note's footnotes at its end, so the citations follow the story. Never pool them at the end of the biography, and never cut a paragraph into notes of one sentence.
 - Place a note with `after: "<start of a note>"`, rewrite a held note with `replace: "<start of its text>"`, and remove one with `{record, match: "<start>", withdraw: "<reason>"}`.
 - When a new paragraph tells of a time before a note that the page holds, withdraw the held note and write all the paragraphs again in date order. `after` cannot put a note first, and words that look back do not repair the order.
+- Treat redundancy as a sign that two paragraphs must be merged: when two tell of the same event or matter, even if one adds detail or sources, make them one note with `replace`, because repeated paragraphs do not read as a well-written story.
 - Keep the facts of each held paragraph that you rewrite, and cite them to the records that hold them. When no record you hold supports a held paragraph, leave the paragraph as it is and tell the owner.
 
 ## Commentary
