@@ -32,6 +32,8 @@ Each tool describes its own parameters; this list says only which one to pick.
 
 1. **Inspect through tools.** Find and read the relevant records, and call `describe_changeset_ops` for the running version's schema. Take op shapes from it, not from memory or an old changeset; the schema changes between versions.
 2. **Draft from findings.** Call `draft_changeset` with cited findings and an `outPath`. Supply placeholder references for new people and families, not guessed concrete xrefs. Let `draft_changeset` write every operation it can express, and write one by hand only for a change it cannot.
+   - To change or delete a held fact, citation or note by hand, give the op the item's handle in `at`, from `get_record` with `handles: true`. A retyped date or page can miss the item or match a different one.
+   - When an op refuses a handle, take the current handle from the refusal and confirm that it names the item you mean.
 3. **Prove the exact file.** Run `validate_changeset(changesetPath, items: "all")`, with `cardsPath` when supplied and `earned: true` with the study's scope, then `check_plausibility`. Validation dry-runs the selected entries without changing the GEDCOM. Read the errors, warnings, points preview and earned cards.
 4. **Keep the output small.** Pass a `reportPath` on draft, validate, and apply calls (GedFire 4.1.27+): the inline response is then a per-entry digest and the full result lands in the report file. Set `verbose: true` only when debugging.
 5. **Fix inputs, not outputs.** Correct findings and draft again with `overwrite: true`. Revalidate after every replacement and after every operation written by hand. Resolve errors and explicitly justify or fix every warning.
