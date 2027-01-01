@@ -6,7 +6,7 @@ Read this when a record tells how a person lived. Biography is cited prose about
 
 - **Occupation and residence.** A census, a death certificate, a directory, a draft card, a marriage record and an obituary all give them: the trade, the employer or the kind of work, and the place.
 - **Wealth and education.** A census can show the value of property, whether the family owned or rented, schooling and literacy; tax lists and school records add to these.
-- **Military service.** Enlistment, muster, rank, unit, discharge, bounty, pension and the regiment's history. A pension file often holds the best prose in a family.
+- **Military service.** Enlistment, muster, rank, unit, discharge, bounty, pension and the regiment's history. A pension file often holds the best prose in a family. Try to tie the service to battles: find in a published history what the unit did within the person's dates, and say whether it places the unit, the company or the person there, because a unit's fight is not proof that the person fought.
 - **Immigration.** The arrival, the port, the naturalization and, above all, the country and place of origin.
 - **Wills and probate.** For the person's own will, the inventory and who received what. For another person's will that names them, only the mention: the relationship, the bequest and the date.
 - **Public office and business.** Each office with its years and town, and each business with its kind, its place and its partners.
