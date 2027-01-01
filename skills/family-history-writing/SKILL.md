@@ -25,7 +25,8 @@ Read [references/biography.md](references/biography.md) before you write a biogr
 - Add no speech, feeling, motive or event that no record states.
 - Never write a process note: the search, a step of reasoning, a reminder to verify, a gap, a lead, a data problem, or what the tree held, kept or replaced. Tell the owner about a data problem.
 - Write no xref, finding id, grade, tool name or workflow word. Name people and records in words.
-- Say each thing once on the page. Before you write, read every paragraph that the page already prints for the person, and leave out or fold in what yours would repeat. A note that restates the person's notes is a duplicate.
+- Say each thing once on the page. Before you write, read every paragraph that the page prints for the person, and leave out or fold in what yours would repeat. A note that restates the person's notes is a duplicate.
+- Count a note on the person's name as one of those paragraphs, because it prints with the biography. `get_record` lists it apart from `notes`, as an `inlineNote` under `nameCitations`. When it repeats yours, move its facts and citation into your paragraph, and remove it with a `deleteNote` operation with `fact: "NAME"`.
 - Write plain text, with no markup.
 
 ## How notes make the biography
