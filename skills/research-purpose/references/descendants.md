@@ -46,7 +46,7 @@ The settings are under `researchTargets` in `project.json`.
 Each case is one family: its children, and the open cards of the couple and the children.
 
 1. Work the next case with `slooth:casework`. Its goal is every child of the couple, and the record of their number that proves the family complete.
-2. Apply the case's approved changesets when the owner says to save. Then call `mcp__slooth__descendants_outline` again: the children added join the outline.
+2. Call `mcp__slooth__descendants_outline` again: the children added join the outline.
 3. Select again from the outline, and work the next case, until the session's budget is spent.
 
 A new session starts from the tree and the findings, so the work needs no list of its own.

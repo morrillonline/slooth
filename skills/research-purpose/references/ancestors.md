@@ -32,9 +32,8 @@ The settings are under `researchTargets` in `project.json`.
 
 Each case is one couple of the frontier: their parents, or the open cards of one family.
 
-1. Work the next case with `slooth:casework`.
-2. Apply the case's approved changesets when the owner says to save. The parents it proves join the frontier.
-3. Select again from the tree, and work the next case, until the session's budget is spent.
+1. Work the next case with `slooth:casework`. The parents it proves join the frontier.
+2. Select again from the tree, and work the next case, until the session's budget is spent.
 
 A new session starts from the tree and the findings, so the work needs no list of its own.
 

@@ -30,7 +30,7 @@ The settings are under `researchTargets` in `project.json`.
 Each link is one case, worked in order from the applicant.
 
 1. Work the next link not yet proved with `slooth:casework`. Its goal is records that state or clearly imply that the child was the child of these parents. The goal also includes the birth, marriage and death of each of them, with dates and places.
-2. Apply the case's approved changesets when the owner says to save, then take the next link.
+2. Take the next link.
 3. When a link cannot be proved, or the records contradict it, stop the line there: report the gap or the conflict, and never search for another parent.
 
 ## Done

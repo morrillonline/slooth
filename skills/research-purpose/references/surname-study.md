@@ -42,9 +42,8 @@ Each case is one person and the household around them, with every card GedFire d
 ## The loop
 
 1. Work the next case with `slooth:casework`, with the person's cards as its goal.
-2. Apply the case's approved changesets before the next case begins, so each case starts from the tree the one before it left. The owner's request to run the study approves the save of each changeset an independent reviewer approved: do not stop to ask.
-3. Note each person the apply created, for the session summary.
-4. Select the next case, until the session's budget is spent or the owner says to stop.
+2. Note each person the case created, for the session summary.
+3. Select the next case, until the session's budget is spent or the owner says to stop.
 
 A new session starts from the tree, the findings and the last session summary, so the work needs no other list.
 

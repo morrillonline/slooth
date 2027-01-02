@@ -45,10 +45,9 @@ Every purpose runs the same steps. Its file gives what differs: whom to select a
 1. Read what is known: the tree with `research_brief`, and the findings and dead ends in `findings/`. A new session starts here, because the files hold the research, not the conversation.
 2. Select the targets by the purpose file, and get their cards from GedFire within the purpose's scope.
 3. Work each case with `slooth:casework`.
-4. Apply each case's approved changesets only when the owner says to save, unless the purpose file says that the owner's request already approves it.
-5. Test whether the work is done by the purpose file, and start the loop again if it is not. A session's budget is the number of cases the owner sets; with none set, work 7 cases.
-6. Write the research report by `slooth:research-report`.
-7. End the session with its summary ("The session summary").
+4. Test whether the work is done by the purpose file, and start the loop again if it is not. A session's budget is the number of cases the owner sets; with none set, work 7 cases.
+5. Write the research report by `slooth:research-report`.
+6. End the session with its summary ("The session summary").
 
 ## The session summary report
 

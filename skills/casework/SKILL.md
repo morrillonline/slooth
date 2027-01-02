@@ -1,6 +1,6 @@
 ---
 name: casework
-description: Work one genealogy research case from the owner's question to a proved answer — one person, or a few people of one family, and their research gaps (cards) — through intake and pricing, a research plan, record searches, identity correlation, a proposal with its proof, independent review, the answer, the change to the tree when the owner says to save, and the research report, keeping every search that found nothing as a dead end. Use when the owner asks one question about one person, family or record ("who were X's parents?", "when did X die?", "find X's will or military service", "is this record my Y?", "research X", "fix this person's name or date"), asks to correct one person or marriage, when a one-question project starts, or when a research pipeline hands over its next case.
+description: Work one genealogy research case from the owner's question to a proved answer — one person, or a few people of one family, and their research gaps (cards) — through intake and pricing, a research plan, record searches, identity correlation, a proposal with its proof, independent review, the answer, the change to the tree that the review approved, and the research report, keeping every search that found nothing as a dead end. Use when the owner asks one question about one person, family or record ("who were X's parents?", "when did X die?", "find X's will or military service", "is this record my Y?", "research X", "fix this person's name or date"), asks to correct one person or marriage, when a one-question project starts, or when a research pipeline hands over its next case.
 ---
 
 # Casework
@@ -9,7 +9,7 @@ Work as a research genealogist on one case, held to the BCG's *Genealogy Standar
 
 A **case** is one question, or a few research gaps that the same records are likely to answer: the gaps of one person, or of a few members of one family. Never put unrelated people in one case, because they share no records.
 
-A case gives findings, dead ends, a proposal whose changesets an independent reviewer ruled on, and a research report. It changes the tree only when the owner says to save.
+A case gives findings, dead ends, a proposal whose changesets an independent reviewer ruled on, and a research report. It changes the tree only by changesets that the reviewer approved.
 
 Terms: a **card** is one scored research gap (`slooth:scoring`). A **finding** is one captured record. A **dead end** is a finding that records a search that found nothing. A **proposal** argues numbered **changesets**, one for each person, each in its own file.
 
@@ -90,16 +90,16 @@ When a tool or a source fails, work around it, and name any record that you coul
 - Dispatch the `slooth:adjudicator` agent on the proposal, and pass no model. The author never reviews the case.
 - Resolve each denial by [review.md](references/review.md): set aside a wrong finding, search for a missing record, or fix the denied changeset and have it reviewed again. Ask the owner after a second denial.
 
-## 7 — Answer and save
+## 7 — Save and answer
 
 - Lead with the answer, labeled preliminary until the reviewer approves it, then say what the family file held and which of it has no source: an unsourced fact is part of the question, never support for the answer.
 - Give each conclusion the strength its evidence supports, and state why each rival is excluded. Never call a list complete, a probable fact proved, or a denied or unreviewed conclusion established, and draft nothing on a probable identity.
 - Rest each conclusion on the exact words of its strongest record, such as the person's own act in a primary record, and test each source's independence. Leave a record unassigned while a same-name relative of age could be its person, and use an authored work that cites no record only as a lead.
-- Ask the owner whether to save. When the owner says so, apply the approved changesets in one `apply_changeset` call: a `plan` of each with its finding files and report path, and `earned: true` with the purpose's scope. Verify the tree by `slooth:gedcom-editing` and tell the owner what changed.
+- Apply the approved changesets as soon as the review rules, and never ask the owner whether to save, because the review is the approval. Apply them in one `apply_changeset` call: a `plan` of each with its finding files and report path, and `earned: true` with the purpose's scope. Verify the tree by `slooth:gedcom-editing` and tell the owner what changed.
 
 ## 8 — Report
 
-- Write the case's research report by `slooth:research-report` when the owner has decided about the save, whether or not anything was applied. Its subject is the case's subject, and the family's work is in it.
+- Write the case's research report by `slooth:research-report` after the save, whether or not anything was applied. Its subject is the case's subject, and the family's work is in it.
 - Then write the Register-style sketch of the subject's married family into the report's folder, from the tree as it stands after the save: GedFire's `get_record` on each family in which the subject is a spouse, with `register: true`, `registerSubject` the subject, `registerPath` `register.html` there (`register-<spouse>.html` for each when there are several) and `overwrite: true`. Link it beside the report, and when the subject has no such family, say so.
 - Read each sketch before you link it, and tell the owner about each sentence that says more than its record, because GedFire words the sentence of each fact and no reviewer saw it.
 - End your last message with one line that names the goal's cards, the family's cards and the points earned (the plan's `earnedTotal`, summed).
